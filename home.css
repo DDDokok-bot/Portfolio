@@ -84,12 +84,6 @@ body{
   -webkit-backdrop-filter: blur(10px);
 }
 
-.home__frame{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-}
-
 .home.is-exit .home__overlay{
   opacity:0;
   transform: translateY(64px);
