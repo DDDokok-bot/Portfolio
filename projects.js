@@ -17,7 +17,7 @@ const PROJECTS = [
     bottom: "HOME PAGE",
     meta: "0 - Home",
     bg: "#4ba372",
-    img: "reference/main.jpg",
+    img: "reference/main.webp",
     work: "index.html"
   },
   {
@@ -25,7 +25,7 @@ const PROJECTS = [
     bottom: "Spatial Navigation - Unity - Gaussian Splatting",
     meta: "1 - Interactive Prototyping",
     bg: "#d6b187",
-    img: "reference/map.png",
+    img: "reference/map.webp",
     work: "work-8.html"
   },
   {
@@ -33,7 +33,7 @@ const PROJECTS = [
     bottom: "Passthrough VR · Attention Guidance · Unity",
     meta: "2 - Interactive Prototyping",
     bg: "#7f9f92",
-    img: "reference/AR4.png",
+    img: "reference/AR4.webp",
     work: "work-11.html"
   },
   {
@@ -41,7 +41,7 @@ const PROJECTS = [
     bottom: "Gaming Logic - Unity - Level Design",
     meta: "3 - Interactive Prototyping",
     bg: "#eea771",
-    img: "reference/Car.png",
+    img: "reference/Car.webp",
     work: "work-9.html"
   },
   {
@@ -49,7 +49,7 @@ const PROJECTS = [
     bottom: "Puzzle Logic - Unity - Level Design",
     meta: "4 - Interactive Prototyping",
     bg: "#8fa66d",
-    img: "reference/duck.png",
+    img: "reference/duck.webp",
     work: "work-10.html"
   },
   {
@@ -57,7 +57,7 @@ const PROJECTS = [
     bottom: "Light-Responsive - Arduino + Python - 3D Printing",
     meta: "5 - Physical Computing",
     bg: "#706e75",
-    img: "reference/flower.jpg",
+    img: "reference/flower.webp",
     work: "work-4.html"
   },
   {
@@ -65,7 +65,7 @@ const PROJECTS = [
     bottom: "Academic Planning App - Figma - UI Design",
     meta: "6 - UIUX Design",
     bg: "#fad9b9",
-    img: "reference/Timora-00.jpg",
+    img: "reference/Timora-00.webp",
     work: "work-6.html"
   },
   {
@@ -73,7 +73,7 @@ const PROJECTS = [
     bottom: "Dish-Focused Discovery - HTML - CSS - JavaScript",
     meta: "7 - UIUX Design",
     bg: "#b8736a",
-    img: "reference/Kitchen1.png",
+    img: "reference/Kitchen1.webp",
     work: "work-5.html"
   },
   {
@@ -81,7 +81,7 @@ const PROJECTS = [
     bottom: "Voice Interaction - ProtoPie - UI Design",
     meta: "8 - UIUX Design",
     bg: "#7dad71",
-    img: "reference/voice1.JPEG",
+    img: "reference/voice1.webp",
     work: "work-7.html"
   },
   {
