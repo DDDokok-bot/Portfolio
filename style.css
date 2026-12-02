@@ -1623,3 +1623,28 @@ body.cv-page{
     grid-template-columns:repeat(2, minmax(0, 1fr));
   }
 }
+
+.detail__screen{
+  margin:0;
+}
+
+.detail__mediaPlaceholder--small{
+  min-height:0;
+  aspect-ratio:16 / 10;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+}
+
+.detail__screen figcaption{
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.6;
+  color:rgba(255,255,255,.72);
+}
+
+.detail__screen figcaption b{
+  display:block;
+  margin-bottom:4px;
+  font-size:16px;
+  color:#fff;
+}
