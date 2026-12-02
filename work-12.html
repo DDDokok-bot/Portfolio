@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Captain's Table</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="detail-page">
+
+<main class="detail" id="detail">
+  <section class="detail__hero" id="detailHero">
+    <!-- TODO: replace with the final cover image -->
+    <img class="detail__bg" id="detailBg" src="reference/captain-cover.webp" alt="">
+
+    <div class="detail__veil"></div>
+    <div class="detail__noise"></div>
+
+    <div class="detail__chrome">
+      <button class="detail__back" id="btnBack" type="button">BACK</button>
+    </div>
+
+    <div class="detail__heroInner">
+      <div class="detail__eyebrow">MACHINE INTERACTIONS · FALL 2026</div>
+
+      <h1 class="detail__title">
+        The Captain's<br>
+        Table
+      </h1>
+
+      <p class="detail__lead">
+        A 2040 single-pilot regional jet with a kitchen in the tail. The pilot runs it from the cockpit
+        with an EMG wristband, a talk knob and four screens, using finger-sized movements instead of
+        keyboards, mice or touch.
+      </p>
+
+      <div class="detail__heroMeta">
+        <span>EMG Wristband</span>
+        <span>Unreal Engine</span>
+        <span>Python</span>
+        <span>Cockpit UI</span>
+      </div>
+
+      <div class="detail__scrollCue">
+        <span>SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail__contentWrap">
+    <div class="detail__content">
+
+      <section class="detail__section detail__section--intro">
+        <div class="detail__sectionLabel">Why</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">
+            How can one person supervise a complex system with the smallest possible movements,
+            without a misread gesture ever doing something that cannot be undone?
+          </p>
+          <p>
+            Cockpits keep shrinking. In the 1950s up to five people flew an airliner: two pilots, a flight
+            engineer, a navigator and a radio operator. Today there are two. With more automation and ground
+            support, many expect a single pilot by the 2040s. That pilot will spend long, quiet stretches of
+            cruise watching systems run themselves, which is when attention fades.
+          </p>
+          <p>
+            I gave that pilot a second job, running a small onboard kitchen, and used it to test a question I
+            care about beyond aviation: what does input look like when your hands should stay where they are,
+            and your body should barely move?
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Project Info</div>
+        <div class="detail__sectionBody">
+          <dl class="detail__facts">
+            <div><dt>Course</dt><dd>Machine Interactions</dd></div>
+            <div><dt>Time</dt><dd>Fall 2026 · 11 weeks</dd></div>
+            <div><dt>Role</dt><dd>Concept, interaction design, UI, wristband prototype</dd></div>
+            <div><dt>Tools</dt><dd>Unreal Engine, Python, Figma, Meta Neural Band</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Main Demo</div>
+        <div class="detail__sectionBody">
+          <!-- TODO: demo video. Hand with the wristband and the four screens in the same shot. -->
+          <div class="detail__mediaCard">
+            <div class="detail__mediaPlaceholder">Demo video coming soon</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Concept</div>
+        <div class="detail__sectionBody">
+          <p>
+            The aircraft is a Dornier 328JET: 32 seats in a 2+1 layout, built for one to two hour regional
+            flights. A tail galley with three cooks prepares fresh dishes during the flight. The pilot is the
+            head chef at the pass: they watch every order, check every plate and decide when something has to be
+            remade.
+          </p>
+          <p>
+            One rule sits above everything else: flight always comes first. The kitchen only runs in stable cruise
+            above 10,000 ft. Turbulence warnings pause it, and on descent the stoves lock automatically.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Input System</div>
+        <div class="detail__sectionBody">
+          <p>
+            Each input has one job, chosen by how much harm a mistake could do.
+          </p>
+          <div class="detail__grid">
+            <article class="detail__infoCard">
+              <h3>Wristband · point</h3>
+              <p>
+                The screens act as one desktop. Moving the hand moves a single cursor across them, and a pinch
+                opens whatever is under it. Pressing the button on the band wakes the cursor, so eating or
+                holding a cup does nothing.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Knob · talk</h3>
+              <p>
+                A physical knob on the armrest picks who to talk to: ground, kitchen or cabin. Holding it opens
+                the line, and the card the pilot is looking at is shared with whoever is listening.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Hold · commit</h3>
+              <p>
+                Anything that cannot be undone needs a deliberate hold. Locking the kitchen stops every stove, so
+                it takes a two-second pinch-and-hold, never a single pinch.
+              </p>
+            </article>
+          </div>
+
+          <table class="detail__table">
+            <thead>
+              <tr><th>Gesture</th><th>What happens</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Press the band button</td><td>Cursor wakes up</td></tr>
+              <tr><td>Move hand</td><td>Cursor travels across the screens</td></tr>
+              <tr><td>Pinch</td><td>Opens the seat, dish card or stove under the cursor</td></tr>
+              <tr><td>Pinch on empty space</td><td>Closes the detail</td></tr>
+              <tr><td>Pinch, hold and move on the 3D kitchen</td><td>Rotates the model</td></tr>
+              <tr><td>Pinch and hold 2 s on Lock kitchen</td><td>Stops every stove</td></tr>
+              <tr><td>Turn the knob / hold the knob</td><td>Choose who to talk to / talk</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Wristband Prototype</div>
+        <div class="detail__sectionBody">
+          <p>
+            Commercial EMG bands only expose a few built-in gestures, which was not enough to test my own
+            interaction language. So I built a pipeline that reads the raw signal: the Meta Neural Band streams
+            8 channels of EMG plus wrist motion to a Mac, the Mac forwards it over Wi-Fi, and a recognition app
+            I wrote in Python turns it into keyboard, mouse or OSC messages for Unreal.
+          </p>
+          <div class="detail__mediaStack">
+            <!-- TODO: screen recording of the recognition app: live EMG, recording a gesture, training result -->
+            <div class="detail__mediaCard">
+              <div class="detail__mediaPlaceholder">Recognition app recording coming soon</div>
+            </div>
+          </div>
+          <div class="detail__grid">
+            <article class="detail__infoCard">
+              <h3>Record your own gestures</h3>
+              <p>
+                A gesture is recorded 15 to 30 times. The app cuts each take automatically when the hand starts
+                moving and when it settles, so recording and live use see exactly the same thing.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Recognize, or ignore</h3>
+              <p>
+                Each take becomes 64 features: channel strength, how it changes over time, wrist rotation and
+                length. A nearest-neighbour match picks the gesture, and a recorded "background" class of
+                everyday movement is there to be rejected.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Point like a laser</h3>
+              <p>
+                In air-mouse mode the cursor goes where the wrist points. Every pinch re-anchors the band to the
+                cursor, so drift resets instead of building up.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Four Screens</div>
+        <div class="detail__sectionBody">
+          <p>
+            Each screen shows only what its reader acts on. Routine machine data stays in the background, and
+            anything the pilot can point at, rotate, turn or press has rounded corners, while pure information is
+            square like an avionics display.
+          </p>
+          <!-- TODO: image of the four cockpit screens -->
+          <div class="detail__mediaCard">
+            <div class="detail__mediaPlaceholder">Screen designs coming soon</div>
+          </div>
+          <div class="detail__grid detail__grid--four">
+            <article class="detail__infoCard">
+              <h3>Kitchen attitude</h3>
+              <p>A live 3D kitchen that tilts with the aircraft, with gimbal stoves and their limits.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Cabin</h3>
+              <p>Seat map, course flow and guest details, including allergies.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Kitchen</h3>
+              <p>Orders by station, timing rings for each cook, and plates waiting for a check.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Talk knob</h3>
+              <p>The real knob sits half-exposed at the screen edge, so turning it reads as turning this wheel.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Scenario</div>
+        <div class="detail__sectionBody">
+          <p>
+            A passenger in seat 5 orders scallops but has a shellfish allergy.
+          </p>
+          <ol class="detail__steps">
+            <li><b>Alert</b> Seat 5 glows red on the cabin screen and the knob's light ring turns red.</li>
+            <li><b>Look</b> The pilot moves the cursor to the cabin screen and pinches seat 5. The allergy detail opens.</li>
+            <li><b>Who</b> They turn the knob to Kitchen.</li>
+            <li><b>Talk</b> Holding the knob: "Seat 5, swap the scallops." The seat 5 card is shared to the kitchen while they talk.</li>
+            <li><b>Decide</b> The swap is confirmed and the ring goes back to green.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Iteration</div>
+        <div class="detail__sectionBody">
+          <p>
+            Early versions had more gestures: a wrist twist to scrub a timeline, a swipe up to go back, and
+            talking through the wristband. Every one of them was easy to trigger by accident, so I cut them and
+            kept only pointing, pinching and holding.
+          </p>
+          <p>
+            A tablet on the left arm was first used for every decision, with the rule "the wristband looks, the
+            tablet decides." In the final seat the tablet is gone, its jobs moved to the screens, and the knob moved
+            to the left armrest. The rule became simpler: anything final needs a hold.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Next</div>
+        <div class="detail__sectionBody">
+          <p>
+            The next step is measuring it: how fast and how accurately the custom gestures work across different
+            people and different ways of wearing the band, and whether EMG alone can drive precise cursor
+            movement without relying on wrist motion.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<script src="work.js"></script>
+</body>
+</html>

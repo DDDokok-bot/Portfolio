@@ -21,9 +21,17 @@ const PROJECTS = [
     work: "index.html"
   },
   {
+    top: "The Captain's Table",
+    bottom: "EMG Wristband - Unreal Engine - Cockpit UI",
+    meta: "1 - Wearable & EMG Input",
+    bg: "#3f5560",
+    img: "reference/captain-cover.webp",
+    work: "work-12.html"
+  },
+  {
     top: "Adaptive Focus Window",
     bottom: "Passthrough VR · Attention Guidance · Unity",
-    meta: "1 - Spatial & XR",
+    meta: "2 - Spatial & XR",
     bg: "#7f9f92",
     img: "reference/AR4.webp",
     work: "work-11.html"
@@ -31,7 +39,7 @@ const PROJECTS = [
   {
     top: "Personal Sound Map",
     bottom: "Spatial Navigation - Unity - Gaussian Splatting",
-    meta: "2 - Spatial & XR",
+    meta: "3 - Spatial & XR",
     bg: "#d6b187",
     img: "reference/map.webp",
     work: "work-8.html"
@@ -39,7 +47,7 @@ const PROJECTS = [
   {
     top: "Mechanical Flower",
     bottom: "Light-Responsive - Arduino + Python - 3D Printing",
-    meta: "3 - Physical Computing",
+    meta: "4 - Physical Computing",
     bg: "#706e75",
     img: "reference/flower.webp",
     work: "work-4.html"
@@ -47,7 +55,7 @@ const PROJECTS = [
   {
     top: "Duck Puzzle Adventure",
     bottom: "Puzzle Logic - Unity - Level Design",
-    meta: "4 - Interactive Systems",
+    meta: "5 - Interactive Systems",
     bg: "#8fa66d",
     img: "reference/duck.webp",
     work: "work-10.html"
@@ -55,7 +63,7 @@ const PROJECTS = [
   {
     top: "Split-Screen Racing",
     bottom: "Gaming Logic - Unity - Level Design",
-    meta: "5 - Interactive Systems",
+    meta: "6 - Interactive Systems",
     bg: "#eea771",
     img: "reference/Car.webp",
     work: "work-9.html"
@@ -63,7 +71,7 @@ const PROJECTS = [
   {
     top: "Arcade Air Battle",
     bottom: "State-Based Gameplay - p5.js - Boss Phase Logic",
-    meta: "6 - Interactive Systems",
+    meta: "7 - Interactive Systems",
     bg: "#6394d4",
     img: "reference/air.png",
     work: "work-3.html"
@@ -71,7 +79,7 @@ const PROJECTS = [
   {
     top: "Interactive Fish Pond",
     bottom: "Behavior Simulation - p5.js - Responsive Interaction",
-    meta: "7 - Interactive Systems",
+    meta: "8 - Interactive Systems",
     bg: "#62b5ce",
     img: "reference/fish.png",
     work: "work-1.html"
@@ -79,7 +87,7 @@ const PROJECTS = [
   {
     top: "Interactive Sky",
     bottom: "Time Shift - p5.js - Responsive Interaction",
-    meta: "8 - Interactive Systems",
+    meta: "9 - Interactive Systems",
     bg: "#e0a969",
     img: "reference/Edge of Light.png",
     work: "work-2.html"
@@ -87,7 +95,7 @@ const PROJECTS = [
   {
     top: "Fridge Voice Assistant",
     bottom: "Voice Interaction - ProtoPie - UI Design",
-    meta: "9 - UI/UX Design",
+    meta: "10 - UI/UX Design",
     bg: "#7dad71",
     img: "reference/voice1.webp",
     work: "work-7.html"
@@ -95,7 +103,7 @@ const PROJECTS = [
   {
     top: "TIMORA",
     bottom: "Academic Planning App - Figma - UI Design",
-    meta: "10 - UI/UX Design",
+    meta: "11 - UI/UX Design",
     bg: "#fad9b9",
     img: "reference/Timora-00.webp",
     work: "work-6.html"
@@ -103,7 +111,7 @@ const PROJECTS = [
   {
     top: "Forkcast",
     bottom: "Dish-Focused Discovery - HTML - CSS - JavaScript",
-    meta: "11 - UI/UX Design",
+    meta: "12 - UI/UX Design",
     bg: "#b8736a",
     img: "reference/Kitchen1.webp",
     work: "work-5.html"
