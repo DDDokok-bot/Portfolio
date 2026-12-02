@@ -29,8 +29,8 @@
       </h1>
 
       <p class="detail__lead">
-        I read the raw muscle signal from an EMG wristband, trained my own gestures on it, and used them to
-        run a future cockpit with finger-sized movements.
+        A 2040 single-pilot jet with a kitchen in the tail. The pilot manages it from the cockpit with an EMG
+        wristband, using gestures I trained on the band's raw muscle signal.
       </p>
 
       <div class="detail__heroMeta">
@@ -50,24 +50,22 @@
   <section class="detail__contentWrap">
     <div class="detail__content">
 
+      <!-- ===================== 1. THE PROJECT ===================== -->
+
       <section class="detail__section detail__section--intro">
-        <div class="detail__sectionLabel">Why</div>
+        <div class="detail__sectionLabel">The Project</div>
         <div class="detail__sectionBody">
-          <p class="detail__question">
-            What if a tiny pinch or flick could replace the keyboard and mouse, and you could teach the system
-            your own gestures instead of learning its?
+          <h3 class="detail__subhead">An onboard kitchen, managed by the pilot</h3>
+          <p>
+            Cockpits keep shrinking: up to five crew in the 1950s, two today, and very likely one by the 2040s.
+            That pilot will spend long, quiet stretches of cruise watching systems run themselves. The Captain's
+            Table imagines a Dornier 328JET, a 32-seat regional jet for one to two hour flights, with a small
+            galley in the tail where three cooks prepare fresh dishes in flight.
           </p>
           <p>
-            EMG wristbands read the electrical activity of the forearm muscles, so they can sense a finger move
-            before it is even visible. The ones on the market only expose a handful of built-in gestures. I wanted
-            the raw signal, so I could design and train a gesture language of my own.
+            Flight always comes first. The kitchen only runs in stable cruise above 10,000 ft, turbulence warnings
+            pause it, and on descent the stoves lock automatically.
           </p>
-          <ul class="detail__stats">
-            <li><b>8</b><span>EMG channels</span></li>
-            <li><b>2,048</b><span>samples per second</span></li>
-            <li><b>64</b><span>features per gesture</span></li>
-            <li><b>40</b><span>takes per trained gesture</span></li>
-          </ul>
         </div>
       </section>
 
@@ -81,7 +79,49 @@
         </div>
       </section>
 
-      <!-- ===================== MAIN: THE WRISTBAND ===================== -->
+      <!-- ===================== 2. THE MANAGER ===================== -->
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Manager</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">A second job, without leaving the seat</h3>
+          <p>
+            In cruise the pilot also becomes head chef at the pass: watching every order, checking every plate from
+            a scan, and sending dishes back for a remake. All of it has to happen from the seat, with the hands
+            staying where they are and nothing ever pulling attention away from flying.
+          </p>
+          <p class="detail__question">
+            How can one person supervise a complex system with the smallest possible movements, without a misread
+            gesture ever doing something that cannot be undone?
+          </p>
+          <p>
+            My answer was an EMG wristband and one rule: looking is free, anything final needs a deliberate hold.
+            A pinch opens a seat or a dish, pinch-and-drag rotates the 3D kitchen, and locking the kitchen takes a
+            two-second hold. Gestures that were easy to trigger by accident, like a wrist twist or a swipe up, were
+            cut.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== 3. THE EMG INTERACTION ===================== -->
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">EMG Interaction</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Teaching the band my own gestures</h3>
+          <p>
+            EMG wristbands read the electrical activity of the forearm muscles, so they can sense a finger move
+            before it is even visible. The ones on the market only expose a handful of built-in gestures. I wanted
+            the raw signal, so I could design and train a gesture language of my own.
+          </p>
+          <ul class="detail__stats">
+            <li><b>8</b><span>EMG channels</span></li>
+            <li><b>2,048</b><span>samples per second</span></li>
+            <li><b>64</b><span>features per gesture</span></li>
+            <li><b>40</b><span>takes per trained gesture</span></li>
+          </ul>
+        </div>
+      </section>
 
       <section class="detail__section">
         <div class="detail__sectionLabel">01 · Connecting</div>
@@ -172,26 +212,7 @@
         </div>
       </section>
 
-      <!-- ===================== CONTEXT: THE COCKPIT ===================== -->
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Where It's Used</div>
-        <div class="detail__sectionBody">
-          <h3 class="detail__subhead">A cockpit run with one hand at rest</h3>
-          <p>
-            The project imagines a 2040 single-pilot regional jet with a small kitchen in the tail. In stable
-            cruise the pilot also acts as head chef, watching orders, checking plates and sending dishes back for a
-            remake, all from the cockpit.
-          </p>
-          <p>
-            The rule for every gesture: looking is free, anything final needs a deliberate hold. A pinch opens a
-            seat or a dish, pinch-and-drag rotates the 3D kitchen, and locking the kitchen takes a two-second hold.
-            Gestures that were easy to trigger by accident, like a wrist twist or a swipe up, were cut.
-          </p>
-        </div>
-      </section>
-
-      <!-- ===================== UI DESIGN ===================== -->
+      <!-- ===================== 4. UI DESIGN ===================== -->
 
       <section class="detail__section">
         <div class="detail__sectionLabel">UI Design</div>

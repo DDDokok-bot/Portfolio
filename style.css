@@ -1648,3 +1648,7 @@ body.cv-page{
   font-size:16px;
   color:#fff;
 }
+
+.detail__sectionBody p + .detail__question{
+  margin-top:30px;
+}
