@@ -1652,3 +1652,19 @@ body.cv-page{
 .detail__sectionBody p + .detail__question{
   margin-top:30px;
 }
+
+.detail__mediaImage--natural{
+  aspect-ratio:auto;
+  height:auto;
+  background:#000;
+}
+
+.detail__screenImg{
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 10;
+  object-fit:contain;
+  background:#040706;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+}
