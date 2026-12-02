@@ -22,7 +22,7 @@ const PROJECTS = [
   },
   {
     top: "The Captain's Table",
-    bottom: "EMG Wristband - Unreal Engine - Cockpit UI",
+    bottom: "EMG Wristband - Gesture Training - Unreal Engine",
     meta: "1 - Wearable & EMG Input",
     bg: "#3f5560",
     img: "reference/captain-cover.webp",
