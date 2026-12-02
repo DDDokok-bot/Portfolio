@@ -1679,3 +1679,8 @@ body.cv-page{
     grid-template-columns:1fr;
   }
 }
+
+.detail__screenImg--natural{
+  aspect-ratio:auto;
+  height:auto;
+}
