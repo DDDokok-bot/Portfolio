@@ -29,15 +29,15 @@
       </h1>
 
       <p class="detail__lead">
-        A 2040 single-pilot regional jet with a kitchen in the tail. The pilot runs it from the cockpit
-        with an EMG wristband, using finger-sized movements instead of keyboards, mice or touch.
+        I read the raw muscle signal from an EMG wristband, trained my own gestures on it, and used them to
+        run a future cockpit with finger-sized movements.
       </p>
 
       <div class="detail__heroMeta">
         <span>EMG Wristband</span>
         <span>Gesture Training</span>
-        <span>Unreal Engine</span>
         <span>Python</span>
+        <span>Unreal Engine</span>
       </div>
 
       <div class="detail__scrollCue">
@@ -53,27 +53,20 @@
         <div class="detail__sectionLabel">Why</div>
         <div class="detail__sectionBody">
           <p class="detail__question">
-            How can one person supervise a complex system with the smallest possible movements,
-            without a misread gesture ever doing something that cannot be undone?
+            What if a tiny pinch or flick could replace the keyboard and mouse, and you could teach the system
+            your own gestures instead of learning its?
           </p>
           <p>
-            Cockpits keep shrinking: up to five crew in the 1950s, two today, and very likely one by the 2040s.
-            That pilot will spend long, quiet stretches of cruise watching systems run themselves. I gave them a
-            second job, running a small onboard kitchen, and used it to test what input looks like when the
-            hands should stay where they are and the body should barely move.
+            EMG wristbands read the electrical activity of the forearm muscles, so they can sense a finger move
+            before it is even visible. The ones on the market only expose a handful of built-in gestures. I wanted
+            the raw signal, so I could design and train a gesture language of my own.
           </p>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Project Info</div>
-        <div class="detail__sectionBody">
-          <dl class="detail__facts">
-            <div><dt>Course</dt><dd>Machine Interactions</dd></div>
-            <div><dt>Time</dt><dd>Fall 2026 · 11 weeks</dd></div>
-            <div><dt>Role</dt><dd>Concept, interaction design, UI, wristband prototype</dd></div>
-            <div><dt>Tools</dt><dd>Unreal Engine, Python, Figma, Meta Neural Band</dd></div>
-          </dl>
+          <ul class="detail__stats">
+            <li><b>8</b><span>EMG channels</span></li>
+            <li><b>2,048</b><span>samples per second</span></li>
+            <li><b>64</b><span>features per gesture</span></li>
+            <li><b>40</b><span>takes per trained gesture</span></li>
+          </ul>
         </div>
       </section>
 
@@ -87,127 +80,21 @@
         </div>
       </section>
 
-      <!-- ===================== PART 1 ===================== -->
-
-      <header class="detail__part">
-        <div class="detail__partNum">Part 1</div>
-        <h2 class="detail__partTitle">The Design</h2>
-        <p class="detail__partLead">An onboard kitchen, managed by the pilot.</p>
-      </header>
+      <!-- ===================== MAIN: THE WRISTBAND ===================== -->
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Concept</div>
+        <div class="detail__sectionLabel">01 · Connecting</div>
         <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Getting the raw signal out of the band</h3>
           <p>
-            The aircraft is a Dornier 328JET: 32 seats, built for one to two hour regional flights. Three cooks
-            work in a tail galley, and the pilot acts as head chef at the pass, watching every order, checking
-            every plate and deciding when something has to be remade.
-          </p>
-          <p>
-            Flight always comes first. The kitchen only runs in stable cruise above 10,000 ft, turbulence
-            warnings pause it, and on descent the stoves lock automatically.
-          </p>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">The Screens</div>
-        <div class="detail__sectionBody">
-          <p>
-            Each screen shows only what the pilot acts on, and routine machine data stays in the background.
-            Anything that can be pointed at, rotated or pressed has rounded corners; pure information is square,
-            like an avionics display.
-          </p>
-          <!-- TODO: image of the cockpit screens -->
-          <div class="detail__mediaCard">
-            <div class="detail__mediaPlaceholder">Screen designs coming soon</div>
-          </div>
-          <div class="detail__grid">
-            <article class="detail__infoCard">
-              <h3>Kitchen attitude</h3>
-              <p>A live 3D kitchen that tilts with the aircraft, with gimbal stoves and their limits.</p>
-            </article>
-            <article class="detail__infoCard">
-              <h3>Cabin &amp; kitchen</h3>
-              <p>Seat map, course flow and allergies next to orders by station and each cook's timing.</p>
-            </article>
-            <article class="detail__infoCard">
-              <h3>Plate check</h3>
-              <p>A scan of every plate from the pass, to approve or send back for a remake.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Gesture Rules</div>
-        <div class="detail__sectionBody">
-          <p>
-            The screens act as one desktop with one cursor. Every gesture is chosen by how much harm a mistake
-            could do: looking is free, anything final needs a deliberate hold.
-          </p>
-          <table class="detail__table">
-            <thead>
-              <tr><th>Gesture</th><th>What happens</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Press the band button</td><td>Cursor wakes up, so eating or holding a cup does nothing</td></tr>
-              <tr><td>Move hand</td><td>Cursor travels across the screens</td></tr>
-              <tr><td>Pinch</td><td>Opens the seat, dish or stove under the cursor</td></tr>
-              <tr><td>Pinch on empty space</td><td>Closes it again</td></tr>
-              <tr><td>Pinch, hold and move</td><td>Rotates the 3D kitchen or a plate scan</td></tr>
-              <tr><td>Pinch and hold 2 s</td><td>Locks the kitchen and stops every stove</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Scenario</div>
-        <div class="detail__sectionBody">
-          <p>A passenger in seat 5 orders scallops but has a shellfish allergy.</p>
-          <ol class="detail__steps">
-            <li><b>Alert</b> Seat 5 glows red on the cabin screen.</li>
-            <li><b>Look</b> The pilot moves the cursor over and pinches seat 5. The allergy detail opens.</li>
-            <li><b>Act</b> They pinch the scallops, pick a reason and send a remake to the kitchen.</li>
-            <li><b>Confirm</b> The new dish shows up on the hot line and seat 5 turns back to normal.</li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Iteration</div>
-        <div class="detail__sectionBody">
-          <p>
-            Early versions had more gestures: a wrist twist to scrub a timeline, a swipe up to go back. Each was
-            easy to trigger by accident, so I cut them and kept only pointing, pinching and holding. A tablet that
-            first handled every decision was removed too, and its jobs moved onto the screens.
-          </p>
-        </div>
-      </section>
-
-      <!-- ===================== PART 2 ===================== -->
-
-      <header class="detail__part">
-        <div class="detail__partNum">Part 2</div>
-        <h2 class="detail__partTitle">The Interaction</h2>
-        <p class="detail__partLead">
-          Commercial EMG bands only expose a few built-in gestures. To design my own gesture language I needed the
-          raw signal, so I built the pipeline myself.
-        </p>
-      </header>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Connection</div>
-        <div class="detail__sectionBody">
-          <p>
-            The Meta Neural Band streams 8 channels of EMG plus wrist motion over Bluetooth to a Mac. The Mac only
-            forwards it, over Wi-Fi, to a recognition app I wrote in Python on Windows, which turns gestures into
-            keyboard, mouse or OSC messages for Unreal.
+            The Meta Neural Band is built to pair with Meta's glasses, not with a computer. A script on a Mac
+            connects to it over Bluetooth and forwards its 8-channel EMG and wrist motion over Wi-Fi. On Windows,
+            a recognition app I wrote in Python receives the stream and turns gestures into keyboard, mouse or
+            OSC messages for Unreal.
           </p>
           <ol class="detail__flow">
             <li>Wristband<span>8-ch EMG + motion</span></li>
-            <li>Mac<span>forwards</span></li>
+            <li>Mac<span>Bluetooth → Wi-Fi</span></li>
             <li>Recognition app<span>Python</span></li>
             <li>Unreal<span>cockpit screens</span></li>
           </ol>
@@ -215,13 +102,14 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Seeing the Signal</div>
+        <div class="detail__sectionLabel">02 · Seeing</div>
         <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Making muscle activity visible</h3>
           <p>
-            Before training anything I had to see what the muscles were doing. The app draws all 8 EMG channels as
-            live waveforms, each channel's strength, and the wrist's rotation and orientation. From these it
-            computes one "activity" value: about 1 at rest, rising as the hand moves. Crossing one threshold marks
-            the start of a gesture, settling under another marks the end.
+            Before training anything I needed to see what the muscles were doing. The app draws all 8 channels as
+            live waveforms, next to each channel's strength and the wrist's rotation. From them it computes one
+            "activity" value, about 1 at rest and rising with movement. Crossing one line marks the start of a
+            gesture, settling under another marks the end.
           </p>
           <!-- TODO: screen recording of the Signal page while doing gestures -->
           <div class="detail__mediaCard">
@@ -231,13 +119,14 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Training Gestures</div>
+        <div class="detail__sectionLabel">03 · Training</div>
         <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Any movement can become a gesture</h3>
           <p>
-            Any movement can become a gesture. I name it and perform it 15 to 30 times; the app cuts each take
-            automatically using the same start and end rule it uses live, so training and real use see exactly the
-            same thing. After recording it trains straight away and shows each gesture's accuracy and a confusion
-            matrix of which gestures get mistaken for which.
+            I name a gesture and perform it 15 to 40 times. The app cuts every take automatically with the same
+            start and end rule it uses live, so training and real use see exactly the same thing. It then trains
+            straight away and shows each gesture's accuracy, plus a confusion matrix of which gestures get
+            mistaken for which.
           </p>
           <!-- TODO: recording of a training session + accuracy / confusion matrix -->
           <div class="detail__mediaCard">
@@ -247,21 +136,21 @@
             <article class="detail__infoCard">
               <h3>Recognize</h3>
               <p>
-                Each take becomes 64 features: channel strength, how it changes from start to end, wrist
-                rotation and length. A nearest-neighbour match finds the closest recorded gesture.
+                Each take becomes 64 features: channel strength, how it changes from start to end, wrist rotation
+                and length. A nearest-neighbour match finds the closest recorded gesture.
               </p>
             </article>
             <article class="detail__infoCard">
               <h3>Or ignore</h3>
               <p>
-                I also record a "background" class of ordinary movement. Anything closest to it, or too far from
-                every gesture, triggers nothing.
+                A recorded "background" class of everyday movement, like eating or reaching for a cup, catches
+                everything that should trigger nothing.
               </p>
             </article>
             <article class="detail__infoCard">
               <h3>Re-wear, re-train</h3>
               <p>
-                The signal changes every time the band is put on or worn by someone else, so a few extra takes
+                The signal shifts every time the band is put back on or worn by someone else, so a few fresh takes
                 after putting it on keep accuracy up.
               </p>
             </article>
@@ -270,16 +159,37 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Gesture to Action</div>
+        <div class="detail__sectionLabel">04 · Using</div>
         <div class="detail__sectionBody">
+          <h3 class="detail__subhead">From gesture to action</h3>
           <p>
-            Each trained gesture is bound to an output: a key, a mouse click, a scroll, an OSC message to Unreal,
-            or pausing recognition entirely. Bindings are saved as profiles, so the same band can drive the cockpit
-            or a slide deck.
+            Each gesture is bound to an output: a key, a click, a scroll, an OSC message to Unreal, or pausing
+            recognition altogether. For pointing, the cursor goes where the wrist aims, like a laser pointer, and
+            every pinch re-anchors it so drift never builds up. Bindings are saved as profiles, so the same band
+            can run the cockpit or a slide deck.
           </p>
+        </div>
+      </section>
+
+      <!-- ===================== CONTEXT: THE COCKPIT ===================== -->
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Where It's Used</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">A cockpit run with one hand at rest</h3>
           <p>
-            For pointing, the cursor goes where the wrist aims, like a laser pointer. Every pinch re-anchors the
-            band to the cursor, so drift resets instead of building up.
+            The project imagines a 2040 single-pilot regional jet with a small kitchen in the tail. In stable
+            cruise the pilot also acts as head chef, watching orders, checking plates and sending dishes back for a
+            remake, all from the cockpit screens.
+          </p>
+          <!-- TODO: image of the cockpit screens -->
+          <div class="detail__mediaCard">
+            <div class="detail__mediaPlaceholder">Cockpit screens coming soon</div>
+          </div>
+          <p class="detail__afterMedia">
+            The rule for every gesture: looking is free, anything final needs a deliberate hold. A pinch opens a
+            seat or a dish, pinch-and-drag rotates the 3D kitchen, and locking the kitchen takes a two-second hold.
+            Gestures that were easy to trigger by accident, like a wrist twist or a swipe up, were cut.
           </p>
         </div>
       </section>
@@ -288,10 +198,21 @@
         <div class="detail__sectionLabel">Next</div>
         <div class="detail__sectionBody">
           <p>
-            Measuring it: how fast and how accurately the custom gestures work across different people and ways of
-            wearing the band, and whether EMG alone can drive precise cursor movement without relying on wrist
-            motion.
+            Measuring it: speed and accuracy across different people and ways of wearing the band, and whether EMG
+            alone can drive precise cursor movement without relying on wrist motion.
           </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Project Info</div>
+        <div class="detail__sectionBody">
+          <dl class="detail__facts">
+            <div><dt>Course</dt><dd>Machine Interactions</dd></div>
+            <div><dt>Time</dt><dd>Fall 2026 · 11 weeks</dd></div>
+            <div><dt>Role</dt><dd>Concept, interaction design, UI, wristband prototype</dd></div>
+            <div><dt>Tools</dt><dd>Python, Unreal Engine, Figma, Meta Neural Band</dd></div>
+          </dl>
         </div>
       </section>
 
