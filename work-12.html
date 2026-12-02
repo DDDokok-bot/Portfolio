@@ -29,8 +29,8 @@
       </h1>
 
       <p class="detail__lead">
-        A 2040 single-pilot jet with a kitchen in the tail. The pilot manages it from the cockpit with an EMG
-        wristband, using gestures I trained on the band's raw muscle signal.
+        A 2040 single-pilot jet with a kitchen in the tail. A manager in the cockpit runs it on screens out of
+        reach, with an EMG wristband I connected to a computer and gestures I trained on its raw muscle signal.
       </p>
 
       <div class="detail__heroMeta">
@@ -55,7 +55,7 @@
       <section class="detail__section detail__section--intro">
         <div class="detail__sectionLabel">The Project</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">An onboard kitchen, managed by the pilot</h3>
+          <h3 class="detail__subhead">A kitchen in the tail of a single-pilot jet</h3>
           <p>
             Cockpits keep shrinking: up to five crew in the 1950s, two today, and very likely one by the 2040s.
             That pilot will spend long, quiet stretches of cruise watching systems run themselves. The Captain's
@@ -84,21 +84,20 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">The Manager</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">A second job, without leaving the seat</h3>
+          <h3 class="detail__subhead">Running a kitchen from a seat</h3>
           <p>
-            In cruise the pilot also becomes head chef at the pass: watching every order, checking every plate from
-            a scan, and sending dishes back for a remake. All of it has to happen from the seat, with the hands
-            staying where they are and nothing ever pulling attention away from flying.
+            In cruise, a manager seated in the cockpit runs the kitchen: watching every order, checking each plate
+            from a 3D scan and sending dishes back for a remake. The four screens sit about a metre away, out of
+            reach, and the manager never gets up.
           </p>
           <p class="detail__question">
             How can one person supervise a complex system with the smallest possible movements, without a misread
             gesture ever doing something that cannot be undone?
           </p>
           <p>
-            My answer was an EMG wristband and one rule: looking is free, anything final needs a deliberate hold.
-            A pinch opens a seat or a dish, pinch-and-drag rotates the 3D kitchen, and locking the kitchen takes a
-            two-second hold. Gestures that were easy to trigger by accident, like a wrist twist or a swipe up, were
-            cut.
+            My answer was an EMG wristband and one rule: pointing and looking are free, anything final is protected.
+            A pinch brings up a cursor, a tap selects, a middle-finger tap goes back. Sending a dish starts a
+            five-second countdown that one more tap cancels, and locking the kitchen takes a two-second hold.
           </p>
         </div>
       </section>
@@ -108,17 +107,18 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">EMG Interaction</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">Teaching the band my own gestures</h3>
+          <h3 class="detail__subhead">Making a closed wristband work as an open input device</h3>
           <p>
             EMG wristbands read the electrical activity of the forearm muscles, so they can sense a finger move
-            before it is even visible. The ones on the market only expose a handful of built-in gestures. I wanted
-            the raw signal, so I could design and train a gesture language of my own.
+            before it is even visible. The Meta Neural Band is only meant to pair with Meta's glasses, and apps
+            only get a few built-in taps and swipes. I wanted the raw signal, so I could connect it to my own
+            computer and train a gesture language of my own.
           </p>
           <ul class="detail__stats">
             <li><b>8</b><span>EMG channels</span></li>
             <li><b>2,048</b><span>samples per second</span></li>
             <li><b>64</b><span>features per gesture</span></li>
-            <li><b>40</b><span>takes per trained gesture</span></li>
+            <li><b>0</b><span>dropped packets while pointing</span></li>
           </ul>
         </div>
       </section>
@@ -126,31 +126,62 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">01 · Connecting</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">Getting the raw signal out of the band</h3>
+          <h3 class="detail__subhead">A data path that did not exist</h3>
           <p>
-            The Meta Neural Band is built to pair with Meta's glasses, not with a computer. A script on a Mac
-            connects to it over Bluetooth and forwards its 8-channel EMG and wrist motion over Wi-Fi. On Windows,
-            a recognition app I wrote in Python receives the stream and turns gestures into keyboard, mouse or
-            OSC messages for Unreal.
+            I bought the band on its own, without the glasses, and read it with a community reverse-engineered
+            library. Its data travels over a Bluetooth channel (L2CAP) that Windows does not open to ordinary apps,
+            so Windows could not read it directly. A Mac became the receiver: it reads the 8-channel EMG, Meta's
+            built-in gestures, the gyroscope and the band's orientation, and forwards everything over Wi-Fi as OSC.
+            On Windows, a recognition app I wrote in Python turns it into keyboard, mouse and Unreal messages.
           </p>
           <ol class="detail__flow">
             <li>Wristband<span>8-ch EMG + motion</span></li>
-            <li>Mac<span>Bluetooth → Wi-Fi</span></li>
-            <li>Recognition app<span>Python</span></li>
+            <li>Mac<span>Bluetooth → Wi-Fi (OSC)</span></li>
+            <li>Recognition app<span>Python, Windows</span></li>
             <li>Unreal<span>cockpit screens</span></li>
           </ol>
         </div>
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">02 · Seeing</div>
+        <div class="detail__sectionLabel">02 · The Bottleneck</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Muscle signal and pointing fight over one Bluetooth link</h3>
+          <p>
+            Raw EMG is more than 16,000 numbers a second. With it streaming, Bluetooth started dropping packets:
+            wrist motion fell from about 130 to 80 updates a second and the cursor stuttered. So I built two
+            forwarding modes, and each one broke something.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>Mode</th><th>Custom gestures</th><th>Pointing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Everything</td><td>Work</td><td>Stutters, 20–30 dropped packets a second</td></tr>
+              <tr><td>Motion only</td><td>Gone, no EMG</td><td>Smooth, 0 dropped</td></tr>
+              <tr><td>Everything + EMG switch</td><td>Work</td><td>Smooth, 0 dropped</td></tr>
+            </tbody>
+          </table>
+          <p class="detail__afterMedia">
+            Running both modes at once was impossible, because the band accepts one connection at a time, and the
+            library only lets EMG be fully on or fully off. The fix came from how the gestures are used: you never
+            point and perform a custom gesture at the same moment. Now the app pauses EMG at the band the instant
+            the index finger pinches to point, and turns it back on when the pinch is released. Pointing gets the
+            full Bluetooth link, about 130 motion updates a second with no dropped packets, and custom gestures are
+            back about 0.2 s later.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">03 · Seeing</div>
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">Making muscle activity visible</h3>
           <p>
             Before training anything I needed to see what the muscles were doing. The app draws all 8 channels as
-            live waveforms, next to each channel's strength and the wrist's rotation. From them it computes one
-            "activity" value, about 1 at rest and rising with movement. Crossing one line marks the start of a
-            gesture, settling under another marks the end.
+            live waveforms with each channel's strength, the wrist's rotation, and a marker every time a gesture is
+            recognised: hand moves, signal changes, gesture fires. From the channels it computes one "activity"
+            value, about 1 at rest. Crossing one line starts a gesture, settling under another ends it.
           </p>
           <!-- TODO: screen recording of the Signal page while doing gestures -->
           <div class="detail__mediaCard">
@@ -160,14 +191,14 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">03 · Training</div>
+        <div class="detail__sectionLabel">04 · Training</div>
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">Any movement can become a gesture</h3>
           <p>
-            I name a gesture and perform it 15 to 40 times. The app cuts every take automatically with the same
-            start and end rule it uses live, so training and real use see exactly the same thing. It then trains
-            straight away and shows each gesture's accuracy, plus a confusion matrix of which gestures get
-            mistaken for which.
+            I name a gesture and perform it about 20 times. The screen turns green, I do the gesture and stop, the
+            app saves the take, and after a three-second reset it is ready again. Takes are cut with the same start
+            and end rule used live, so training and real use see exactly the same thing. Training is instant, and
+            the app shows each gesture's accuracy and which gestures get mistaken for which.
           </p>
           <!-- TODO: recording of a training session + accuracy / confusion matrix -->
           <div class="detail__mediaCard">
@@ -175,24 +206,24 @@
           </div>
           <div class="detail__grid">
             <article class="detail__infoCard">
-              <h3>Recognize</h3>
+              <h3>64 numbers</h3>
               <p>
-                Each take becomes 64 features: channel strength, how it changes from start to end, wrist rotation
-                and length. A nearest-neighbour match finds the closest recorded gesture.
+                Every take becomes 64 features: how strong each channel is, which muscles fire first, middle and
+                last, each channel's share, and how the wrist turned.
               </p>
             </article>
             <article class="detail__infoCard">
-              <h3>Or ignore</h3>
+              <h3>Small data</h3>
               <p>
-                A recorded "background" class of everyday movement, like eating or reaching for a cup, catches
+                A nearest-neighbour match works from twenty examples, needs no training wait, and knows how far a
+                movement is from anything it has seen, so it can say no.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Background</h3>
+              <p>
+                A recorded class of everyday movement, like typing, holding a cup or adjusting the band, catches
                 everything that should trigger nothing.
-              </p>
-            </article>
-            <article class="detail__infoCard">
-              <h3>Re-wear, re-train</h3>
-              <p>
-                The signal shifts every time the band is put back on or worn by someone else, so a few fresh takes
-                after putting it on keep accuracy up.
               </p>
             </article>
           </div>
@@ -200,14 +231,15 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">04 · Using</div>
+        <div class="detail__sectionLabel">05 · Pointing</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">From gesture to action</h3>
+          <h3 class="detail__subhead">A laser pointer on the wrist</h3>
           <p>
-            Each gesture is bound to an output: a key, a click, a scroll, an OSC message to Unreal, or pausing
-            recognition altogether. For pointing, the cursor goes where the wrist aims, like a laser pointer, and
-            every pinch re-anchors it so drift never builds up. Bindings are saved as profiles, so the same band
-            can run the cockpit or a slide deck.
+            The band has no position tracking, only rotation. A first version mapped one gyroscope axis to each
+            screen direction, and the cursor drifted diagonally because raising the wrist also turns it sideways.
+            A twelve-second calibration now learns the user's own up-down and left-right, and the cursor follows
+            where the wrist aims, like a laser pointer. Every pinch re-anchors it to where the cursor already is,
+            so it never jumps and drift never builds up. Calibration error went from 41% to 2%.
           </p>
         </div>
       </section>
@@ -219,8 +251,8 @@
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">Screens you read at a glance, from a seat</h3>
           <p>
-            The screens act as one desktop driven by one wristband cursor. Each shows only what the pilot acts on,
-            and routine machine data stays in the background.
+            The screens act as one desktop driven by one wristband cursor. Each shows only what the manager acts
+            on, and routine machine data stays in the background.
           </p>
           <!-- TODO: hero image of all cockpit screens together -->
           <div class="detail__mediaCard">
@@ -247,14 +279,14 @@
             <article class="detail__infoCard">
               <h3>Round means act</h3>
               <p>
-                Anything the pilot can point at, rotate or press has rounded corners. Pure information is square,
+                Anything the manager can point at, rotate or press has rounded corners. Pure information is square,
                 like an avionics display.
               </p>
             </article>
             <article class="detail__infoCard">
               <h3>Big targets</h3>
               <p>
-                A wristband cursor is less precise than a mouse, so every target is larger than the cursor ring and
+                A wrist-aimed cursor on a screen a metre away is less precise than a mouse, so every target is larger than the cursor ring and
                 seat blocks are bigger still.
               </p>
             </article>
@@ -273,8 +305,8 @@
         <div class="detail__sectionLabel">Next</div>
         <div class="detail__sectionBody">
           <p>
-            Measuring it: speed and accuracy across different people and ways of wearing the band, and whether EMG
-            alone can drive precise cursor movement without relying on wrist motion.
+            Driving the four screens inside Unreal directly from the band, testing with people other than me, and
+            measuring custom gesture accuracy after the band is taken off and put back on.
           </p>
         </div>
       </section>
