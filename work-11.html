@@ -32,8 +32,8 @@
       </p>
 
       <div class="detail__heroMeta">
-        <span>Passthrough VR</span>
-        <span>Attention Guidance</span>
+        <span>Passthrough MR</span>
+        <span>Meta Quest 3</span>
         <span>Unity</span>
       </div>
 
@@ -51,7 +51,8 @@
         <div class="detail__sectionBody">
           <p>
             People with ADHD can be overwhelmed by visually busy spaces, where objects, movement and detail all
-            compete for attention at once. We usually ask them to ignore it.
+            compete for attention at once. We usually ask them to ignore it. This project does not decide what
+            matters for them: the user stays in control of what is clear and how much the rest fades.
           </p>
           <p class="detail__question">
             Instead of asking people to filter out distractions, could the headset edit what they see?
@@ -76,17 +77,17 @@
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">The room fades, one window stays sharp</h3>
           <p>
-            The real room is seen through the headset's cameras. Everything outside a clear circular window is
-            blurred and dimmed, so only one place keeps its detail.
+            The real room is seen through the Quest 3 cameras. Everything outside a clear circular window is
+            blurred, and it darkens as the blur gets stronger, so only one place keeps its detail.
           </p>
           <div class="detail__grid detail__grid--two">
             <figure class="detail__screen">
               <img class="detail__screenImg detail__screenImg--natural" src="reference/AR1.webp" alt="Centered focus: a clear window in the middle of a blurred room" loading="lazy">
-              <figcaption><b>Centered focus</b>The window stays in the middle of the view and moves with the head.</figcaption>
+              <figcaption><b>Centered focus</b>The default mode. The window stays in front of you and moves with your head.</figcaption>
             </figure>
             <figure class="detail__screen">
               <img class="detail__screenImg detail__screenImg--natural" src="reference/AR2.webp" alt="Object-locked focus: the clear window follows a chosen object" loading="lazy">
-              <figcaption><b>Object-locked focus</b>The window locks onto a chosen object and follows it while everything else stays blurred.</figcaption>
+              <figcaption><b>Object-locked focus</b>The window locks onto an object marked with a QR code and follows it, keeping the same size. A segmented orange outline shows it is tracking.</figcaption>
             </figure>
           </div>
         </div>
@@ -97,9 +98,10 @@
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">No panels, only pinches</h3>
           <p>
-            Menus would add the clutter the project is trying to remove, so everything is a pinch. The left hand
-            sets how strong the blur is, the right hand sets the window size, and pinching with both hands locks
-            onto an object or lets it go.
+            Menus would add the clutter the project is trying to remove, so everything is a pinch. Pinch with the
+            left hand and move it up or down to change the blur; do the same with the right hand to resize the
+            window. Hold a pinch with both hands for one second to lock onto an object, and again to let it go.
+            A small label such as <i>Blur 60</i> or <i>detecting</i> appears only while you adjust, then fades.
           </p>
           <div class="detail__mediaCard">
             <img class="detail__mediaImage detail__mediaImage--natural" src="reference/AR3.png" alt="Hand gestures: left pinch for blur, right pinch for window size, both hands to track an object" loading="lazy">
@@ -111,16 +113,34 @@
         <div class="detail__sectionLabel">How It Works</div>
         <div class="detail__sectionBody">
           <p>
-            Built in Unity. Camera frames are mapped onto a panel in front of the user, where a shader keeps a
-            clear circle and blurs the rest. For object lock, the window follows a QR code on the object: earlier
-            tests with general object detection were slower and less stable.
+            Built in Unity on Meta's <i>CameraMappingForShaders</i> passthrough camera sample. Frames from both
+            eyes' cameras are mapped onto a panel in front of the user, where my shader keeps a clear circle and
+            blurs and dims the rest. The clear area goes through the same video chain as the blurred area, so the
+            two never look out of scale with each other.
+          </p>
+          <p>
+            For object lock I first tried general object detection, but it was slow, drifted in position and was
+            heavy for the headset. A QR code, read with ZXing, gives a stable target: its center becomes a ray from
+            the camera, the ray hits the panel, and that point drives the window.
           </p>
           <ol class="detail__flow">
             <li>Passthrough<span>headset cameras</span></li>
             <li>Video panel<span>frames in front of the eyes</span></li>
             <li>Blur shader<span>clear circle, blurred rest</span></li>
-            <li>QR target<span>window follows the object</span></li>
+            <li>QR target<span>center → ray → panel point</span></li>
           </ol>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Reflection</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">Blur became a tool for attention control, not just a visual effect.</p>
+          <p>
+            Limits: the effect covers a panel in front of the eyes, not the whole passthrough view, and object lock
+            needs a QR code. Next steps are stronger tracking, full-view processing, and testing with people with
+            ADHD on real tasks. It is an interaction prototype, not a proven treatment.
+          </p>
         </div>
       </section>
 
@@ -128,10 +148,10 @@
         <div class="detail__sectionLabel">Project Info</div>
         <div class="detail__sectionBody">
           <dl class="detail__facts">
-            <div><dt>Course</dt><dd>Advanced Interactive Prototyping</dd></div>
+            <div><dt>Course</dt><dd>Advanced Interactive Prototyping (IXD-256), ArtCenter</dd></div>
             <div><dt>Time</dt><dd>Spring 2026</dd></div>
             <div><dt>Role</dt><dd>Solo project: concept, interaction design, Unity build</dd></div>
-            <div><dt>Tools</dt><dd>Unity, custom blur shader, QR tracking</dd></div>
+            <div><dt>Tools</dt><dd>Unity, Meta Quest 3, Meta passthrough camera sample, custom shader, ZXing</dd></div>
           </dl>
         </div>
       </section>
