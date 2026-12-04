@@ -1684,3 +1684,7 @@ body.cv-page{
   aspect-ratio:auto;
   height:auto;
 }
+
+.detail__mediaCard--spaced{
+  margin-top:40px;
+}
