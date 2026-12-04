@@ -10,7 +10,6 @@
 
 <main class="detail" id="detail">
   <section class="detail__hero" id="detailHero">
-    <!-- TODO: replace with the final cover image -->
     <img class="detail__bg" id="detailBg" src="reference/captain-cover.webp" alt="">
 
     <div class="detail__veil"></div>
@@ -72,10 +71,16 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">Main Demo</div>
         <div class="detail__sectionBody">
-          <!-- TODO: demo video. Hand with the wristband and the screens in the same shot. -->
           <div class="detail__mediaCard">
-            <div class="detail__mediaPlaceholder">Demo video coming soon</div>
+            <video class="detail__mediaVideo" controls playsinline preload="metadata" poster="reference/captain-cover.webp">
+              <source src="reference/captain-demo.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
           </div>
+          <p class="detail__afterMedia">
+            From raw muscle signal to the cockpit: the live waveforms, the data arriving on the Mac, the recognition
+            app, then the wristband driving the manager's four screens.
+          </p>
         </div>
       </section>
 
@@ -183,9 +188,10 @@
             recognised: hand moves, signal changes, gesture fires. From the channels it computes one "activity"
             value, about 1 at rest. Crossing one line starts a gesture, settling under another ends it.
           </p>
-          <!-- TODO: screen recording of the Signal page while doing gestures -->
           <div class="detail__mediaCard">
-            <div class="detail__mediaPlaceholder">Live signal recording coming soon</div>
+            <video class="detail__mediaVideo" autoplay muted loop playsinline preload="metadata">
+              <source src="reference/captain-signal.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
       </section>
