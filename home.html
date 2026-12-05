@@ -4,13 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Diagonal Gallery (Loop)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
 </head>
 <body>
 
 <header class="topbar">
   <button class="topbar__btn" onclick="window.location.href='index.html'">HOME</button>
-  <div class="topbar__center">ALL</div>
+  <nav class="areas" id="areas" aria-label="Filter by direction"></nav>
   <button class="topbar__btn" onclick="window.location.href='cv.html'">ABOUT</button>
 </header>
 
@@ -23,12 +27,15 @@
 
   <div class="bigtype">
     <div id="title-top"></div>
-    <div id="title-bottom"></div>
+    <div class="bigtype__bottom">
+      <div id="title-bottom"></div>
+      <div id="title-tags"></div>
+    </div>
   </div>
 
   <svg class="route" viewBox="0 0 260 800">
     <path class="route__path"
-      d="M40,80 C120,160 30,260 130,340 C230,420 80,520 160,600 C230,660 140,720 200,780" />
+      d="M130,0 L130,90 L118,110 L146,140 L104,170 L152,196 L124,214 L130,230 L130,330 L122,344 L140,362 L112,384 L148,402 L130,420 L130,520 L116,540 L156,566 L98,596 L150,622 L124,640 L130,656 L130,800" />
   </svg>
 
   <div class="world" id="world">
