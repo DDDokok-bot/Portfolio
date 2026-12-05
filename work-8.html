@@ -28,7 +28,7 @@
       </h1>
 
       <p class="detail__lead">
-        An interactive map of places that matter to me, navigated by sound instead of names and pins. Move toward a place and it gets louder; step inside and you see only what is near you.
+        What if you knew a space by hearing it, not seeing it? A Unity map of my own places where sound leads the way, and you only see as far as you can hear.
       </p>
 
       <div class="detail__heroMeta">
@@ -50,12 +50,12 @@
         <div class="detail__sectionLabel">Why</div>
         <div class="detail__sectionBody">
           <p>
-            A map shows places as names and pins. The places I care about are not remembered that way: my
-            classroom, the road to school, a street I often walk through, the archery range. What stays is closer
-            to a sound and a few clear details, with the rest fading out.
+            We mostly understand space with our eyes. People who are blind build their sense of a place from sound:
+            how near something is, which way it is, what is around them. I wanted to set sight aside and give that
+            way of knowing a space a visual form.
           </p>
           <p class="detail__question">
-            Could you find a place by listening for it, and see it only as clearly as you are close to it?
+            If you moved through a place by listening, what would you notice, and what would it look like?
           </p>
         </div>
       </section>
@@ -64,10 +64,10 @@
         <div class="detail__sectionLabel">Project Info</div>
         <div class="detail__sectionBody">
           <dl class="detail__facts">
-            <div><dt>Course</dt><dd>TBD</dd></div>
-            <div><dt>Time</dt><dd>TBD</dd></div>
-            <div><dt>Role</dt><dd>TBD</dd></div>
-            <div><dt>Tools</dt><dd>Unity, Gaussian splatting</dd></div>
+            <div><dt>Course</dt><dd>IxP 4: 3D Engines (TDS-257), ArtCenter</dd></div>
+            <div><dt>Time</dt><dd>Spring 2026</dd></div>
+            <div><dt>Role</dt><dd>Solo project: concept, interaction design, Unity build</dd></div>
+            <div><dt>Tools</dt><dd>Unity, Rhino, Shader Graph, C#, Gaussian splatting</dd></div>
           </dl>
         </div>
       </section>
@@ -102,12 +102,12 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">Inside a Place</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">Clear up close, particles in the distance</h3>
+          <h3 class="detail__subhead">You see only as far as you can hear</h3>
           <p>
             Each place is rebuilt with Gaussian splatting, a technique that turns photos of a real space into a
             3D scene made of many soft colored points. As you walk, the space right around you comes in with full color
-            and form, while everything farther away stays as flickering white particles. Like memory, only what
-            you are near is fully there. A green sound marker inside the scene takes you back to the map.
+            and form, while everything farther away stays as flickering white particles. What you can hear
+            nearby is what you can see clearly. A green sound marker inside the scene takes you back to the map.
           </p>
           <ol class="detail__flow">
             <li>Map<span>pulsing sound rings</span></li>
@@ -115,6 +115,34 @@
             <li>Click<span>fly into the place</span></li>
             <li>Marker<span>back to the map</span></li>
           </ol>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">How It Works</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">One number drives both sound and wave</h3>
+          <p>
+            My hover script casts a ray from the camera to find the marker, then turns the cursor's distance from
+            its center into a single level. That level sets the audio volume and the ring shader's wave at the same
+            time, so what you hear and what you see always respond to the same move.
+          </p>
+          <p>
+            The city was modeled in Rhino and drawn in Unity with my own Shader Graph dot pattern. For the places I
+            started from an open-source Gaussian splat renderer and changed it so the glitter falloff follows the
+            camera: clear inside a small radius, white particles beyond it. The map went through five prototype
+            rounds, from scale and landmarks to the hover and zoom states.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Next</div>
+        <div class="detail__sectionBody">
+          <p>
+            Add things to do inside each place, so people can take part in everyday moments there instead of only
+            walking through.
+          </p>
         </div>
       </section>
 
