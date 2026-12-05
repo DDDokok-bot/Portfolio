@@ -2,100 +2,121 @@
   Gallery content for home.html.
   Each entry becomes one card in the diagonal gallery, in this order.
 
-  top    – large title shown at the top of the screen
-  bottom – subtitle shown at the bottom of the screen
-  meta   – small caption at the very bottom
-  bg     – page background color while this card is in focus
-  img    – card image (also used for the full-screen transition)
-  work   – page opened when the card is clicked
+  title – project name, shown large at the top of the screen
+  hook  – one plain sentence: what the project is / what problem it solves
+  tags  – direction and tools, shown small under the hook
+  area  – research direction; used by the filter buttons in the top bar
+  bg    – page background color while this card is in focus
+  img   – card image (also used for the full-screen transition)
+  work  – page opened when the card is clicked
 
   To add a project: create its work-N.html page, then add an entry here.
 */
+const AREAS = [
+  "Wearable & EMG",
+  "Spatial & XR",
+  "Physical Computing",
+  "UI/UX",
+  "Game Design",
+  "Creative Coding"
+];
+
 const PROJECTS = [
   {
-    top: " ",
-    bottom: "HOME PAGE",
-    meta: "0 - Home",
+    title: "",
+    hook: "Interaction design portfolio",
+    tags: "Scroll or swipe to browse · Click a card to open",
+    area: "",
     bg: "#4ba372",
     img: "reference/main.webp",
     work: "index.html"
   },
   {
-    top: "The Captain's Table",
-    bottom: "EMG Wristband - Gesture Training - Unreal Engine",
-    meta: "1 - Wearable & EMG Input",
+    title: "The Captain's Table",
+    hook: "Imagining single‑pilot flight in 2040, and what muscle‑signal (EMG) input could let one person control there.",
+    tags: "Wearable & EMG · Gesture training · Unreal Engine",
+    area: "Wearable & EMG",
     bg: "#3f5560",
     img: "reference/captain-cover.webp",
     work: "work-12.html"
   },
   {
-    top: "Adaptive Focus Window",
-    bottom: "Passthrough VR · Attention Guidance · Unity",
-    meta: "2 - Spatial & XR",
+    title: "Adaptive Focus Window",
+    hook: "Mixed reality as an attention aid: reshaping what people with ADHD see, so a busy room stops competing.",
+    tags: "Spatial & XR · Passthrough · Hand tracking · Unity",
+    area: "Spatial & XR",
     bg: "#7f9f92",
     img: "reference/AR4.webp",
     work: "work-11.html"
   },
   {
-    top: "Personal Sound Map",
-    bottom: "Spatial Navigation - Unity - Gaussian Splatting",
-    meta: "3 - Spatial & XR",
+    title: "Personal Sound Map",
+    hook: "Rebuilding how we know a place: a space you understand through sound instead of sight.",
+    tags: "Spatial & XR · Spatial audio · Gaussian Splatting · Unity",
+    area: "Spatial & XR",
     bg: "#d6b187",
     img: "reference/map.webp",
     work: "work-8.html"
   },
   {
-    top: "Mechanical Flower",
-    bottom: "Light-Responsive - Arduino + Python - 3D Printing",
-    meta: "4 - Physical Computing",
+    title: "Mechanical Flower",
+    hook: "Machines that respond like living things, to the person in front of them and to their surroundings.",
+    tags: "Physical Computing · ESP32 · Computer vision · 3D printing",
+    area: "Physical Computing",
     bg: "#706e75",
     img: "reference/flower.webp",
     work: "work-4.html"
   },
   {
-    top: "Fridge Voice Assistant",
-    bottom: "Voice Interaction - ProtoPie - UI Design",
-    meta: "5 - UI/UX Design",
+    title: "Fridge Voice Assistant",
+    hook: "When does voice beat touch? A kitchen assistant for moments when your hands and eyes are busy.",
+    tags: "UI/UX · Voice interaction · ProtoPie",
+    area: "UI/UX",
     bg: "#7dad71",
     img: "reference/voice1.webp",
     work: "work-7.html"
   },
   {
-    top: "TIMORA",
-    bottom: "Academic Planning App - Figma - UI Design",
-    meta: "6 - UI/UX Design",
+    title: "TIMORA",
+    hook: "Making effort visible: a planner that connects study time to academic progress.",
+    tags: "UI/UX · Mobile app · Figma",
+    area: "UI/UX",
     bg: "#fad9b9",
     img: "reference/Timora-00.webp",
     work: "work-6.html"
   },
   {
-    top: "Forkcast",
-    bottom: "Dish-Focused Discovery - HTML - CSS - JavaScript",
-    meta: "7 - UI/UX Design",
+    title: "Forkcast",
+    hook: "Rethinking food discovery around the dish, not the restaurant.",
+    tags: "UI/UX · Web · HTML / CSS / JavaScript",
+    area: "UI/UX",
     bg: "#b8736a",
     img: "reference/Kitchen1.webp",
     work: "work-5.html"
   },
   {
-    top: "Duck Puzzle Adventure",
-    bottom: "Puzzle Logic - Unity - Level Design",
-    meta: "8 - Game Design",
+    title: "Duck Puzzle Adventure",
+    hook: "Learning game development: triggers and condition‑based input that carry a player from one level to the next.",
+    tags: "Game Design · Level design · Unity",
+    area: "Game Design",
     bg: "#8fa66d",
     img: "reference/duck.webp",
     work: "work-10.html"
   },
   {
-    top: "Split-Screen Racing",
-    bottom: "Gaming Logic - Unity - Level Design",
-    meta: "9 - Game Design",
+    title: "Split-Screen Racing",
+    hook: "Learning game development: level continuity and competition, as two parallel tracks merge into one race.",
+    tags: "Game Design · Level design · Unity",
+    area: "Game Design",
     bg: "#eea771",
     img: "reference/Car.webp",
     work: "work-9.html"
   },
   {
-    top: "Creative Coding",
-    bottom: "Air Battle - Fish Pond - Interactive Sky - p5.js",
-    meta: "10 - Creative Coding",
+    title: "Creative Coding",
+    hook: "Learning to think like a developer: structuring code logic so a small sketch does more, more cleanly.",
+    tags: "Creative Coding · p5.js",
+    area: "Creative Coding",
     bg: "#6394d4",
     img: "reference/air.png",
     work: "work-13.html"
