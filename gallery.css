@@ -63,6 +63,7 @@ body{ font-family: var(--font-sans); }
 
 #title-top{
   font-weight:800;
+  line-height:1.02;
   letter-spacing:-.01em;
   opacity:.92;
 }
@@ -168,4 +169,18 @@ body{ font-family: var(--font-sans); }
 @media (max-width: 640px){
   #title-top{ bottom:calc(100% - var(--card-top, 30vh) + 28px); }
   .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 26px); }
+}
+
+/* counter follows the tag line so it can never overlap it */
+.bigtype__bottom .meta{
+  position:static;
+  margin-top:14px;
+}
+
+/* short laptop screens: lift the card a little and tighten the gaps */
+@media (min-width: 641px) and (max-height: 820px){
+  .world{ top:48%; }
+  #title-top{ bottom:calc(100% - var(--card-top, 30vh) + 36px); }
+  .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 30px); }
+  .bigtype__bottom .meta{ margin-top:10px; }
 }
