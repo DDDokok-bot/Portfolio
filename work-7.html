@@ -28,8 +28,8 @@
       </h1>
 
       <p class="detail__lead">
-        A voice-interactive cooking assistant concept designed to help users manage ingredients,
-        reduce food waste, and make meal decisions more easily through smart kitchen support.
+        A voice assistant for the kitchen. Ask it out loud what is in your fridge, what is about to expire
+        and what you could cook tonight, so you waste less food and decide on meals faster, even with your hands full.
       </p>
 
       <div class="detail__heroMeta">
@@ -46,62 +46,80 @@
 
   <section class="detail__contentWrap">
     <div class="detail__content">
+
       <section class="detail__section detail__section--intro">
-        <div class="detail__sectionLabel">Overview</div>
+        <div class="detail__sectionLabel">At a Glance</div>
         <div class="detail__sectionBody">
-          <p>
-            This project explores a voice-interactive software concept for cooking support. The idea is to help users manage groceries, track ingredients at home, and make cooking decisions more easily through a smart fridge voice assistant.
+          <dl class="detail__facts">
+            <div><dt>Role</dt><dd>User research, conversation flow, UI and prototype</dd></div>
+            <div><dt>Tools</dt><dd>ProtoPie (voice input and spoken replies on a phone)</dd></div>
+            <div><dt>Format</dt><dd>Concept for a smart fridge, prototyped as a phone app</dd></div>
+            <div><dt>Outcome</dt><dd>A working voice prototype that covers four kitchen tasks: check the fridge, get recipes, build a grocery list and plan dinner</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Problem</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">
+            People forget what they already have, buy it again, and throw it away when it expires.
           </p>
           <p>
-            The system is designed to tell users what ingredients they already have, suggest recipes based on available food, recommend ingredients to buy for meals, remind users when ingredients are about to expire, and learn food preferences over time.
+            Deciding what to cook usually means opening the fridge, guessing, and checking an app with messy hands.
+            I wanted to find out when talking to a machine is actually easier than tapping a screen, and the
+            kitchen is a place where your eyes and hands are already busy.
           </p>
         </div>
       </section>
 
-    <section class="detail__section">
-    <div class="detail__sectionLabel">Main Demo</div>
-    <div class="detail__sectionBody">
-        <div class="detail__mediaCard">
-        <video
-            class="detail__mediaVideo"
-            autoplay
-            muted
-            controls
-            loop
-            playsinline
-            preload="metadata"
-        >
-            <source src="reference/voice2.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Demo</div>
+        <div class="detail__sectionBody">
+          <div class="detail__mediaCard">
+            <video
+              class="detail__mediaVideo"
+              autoplay
+              muted
+              controls
+              loop
+              playsinline
+              preload="metadata"
+              poster="reference/voice1.webp"
+            >
+              <source src="reference/voice2.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <p class="detail__mediaNote">
+            The ProtoPie prototype running on a phone. Tap the green microphone and speak, or tap one of the four
+            shortcuts; the assistant answers out loud. Turn the sound on to hear the conversation.
+          </p>
         </div>
-
-        <p class="detail__mediaNote">Sound recommended. This demo is best experienced with audio on.</p>
-    </div>
-    </section>
+      </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">What I Designed</div>
+        <div class="detail__sectionLabel">What It Does</div>
         <div class="detail__sectionBody">
           <div class="detail__grid">
             <article class="detail__infoCard">
-              <h3>Voice Interaction Flow</h3>
+              <h3>Check fridge</h3>
               <p>
-                Designed a conversational system that supports grocery planning, ingredient lookup, and cooking decisions through natural voice-based interaction.
+                Tells you what you already have at home and what will expire soon, so it gets used before it goes bad.
               </p>
             </article>
 
             <article class="detail__infoCard">
-              <h3>Ingredient Awareness</h3>
+              <h3>Get recipes &amp; plan dinner</h3>
               <p>
-                Focused the experience on helping users remember what they already have at home and making ingredient information easier to access when planning meals.
+                Suggests meals built from what is already in the fridge, instead of starting from a recipe and shopping for it.
               </p>
             </article>
 
             <article class="detail__infoCard">
-              <h3>Food Waste Support</h3>
+              <h3>Grocery list</h3>
               <p>
-                Built the concept around practical reminders, expiration awareness, and more informed meal suggestions to reduce forgotten or wasted food.
+                Adds only what a planned meal is missing, so you stop buying duplicates. Over time it is meant to learn which foods you like.
               </p>
             </article>
           </div>
@@ -109,13 +127,35 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Process</div>
+        <div class="detail__sectionLabel">Design Decisions</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Show people what they can say</h3>
+          <p>
+            The hardest part of a voice interface is that you cannot see what it understands. Under the shortcuts, a
+            &ldquo;Try saying&rdquo; row gives real example phrases (&ldquo;Anything I should buy?&rdquo;,
+            &ldquo;Do I miss anything?&rdquo;, &ldquo;Give me some inspiration&rdquo;), so the first sentence is never a guess.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">Voice first, but buttons as a backup</h3>
+          <p>
+            Voice is the main input because hands are often wet or busy while cooking. The four large shortcuts lead
+            to the same answers for moments when speaking is awkward, such as a noisy kitchen or other people nearby.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">One big target to start talking</h3>
+          <p>
+            The microphone sits in a wide green area at the bottom of the screen, easy to hit with a thumb or a knuckle,
+            and a status line shows when the assistant is listening.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Research</div>
         <div class="detail__sectionBody">
           <p>
-            The project started with user research around how people shop for groceries, how they decide what to cook, how they remember ingredients at home, and what problems appear when food is forgotten or expires. The goal was to understand whether voice interaction could be useful in everyday kitchen situations.
-          </p>
-          <p>
-            Research questions focused on how people decide what groceries to buy, whether they forget what ingredients they already have, how often food expires before being used, and when voice interaction would actually be helpful. Based on those findings, I shaped a software concept centered on ingredient visibility, meal support, and timely reminders.
+            The concept came from user research on everyday kitchen habits. I asked how people decide what groceries to
+            buy, whether they forget what they already have, how often food expires before it is used, and in which
+            moments they would actually want to talk to a device. Those answers set the four tasks above and the
+            focus on reminders over a full recipe app.
           </p>
         </div>
       </section>
