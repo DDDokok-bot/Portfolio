@@ -76,6 +76,10 @@ body{ font-family: var(--font-sans); }
 /* the hook: one plain sentence, readable at a glance */
 #title-bottom{
   width:auto;
+  max-width:860px;
+  text-wrap:balance;
+  margin-left:auto !important;
+  margin-right:auto !important;
   margin:0;
   font-weight:600;
   text-transform:none;
@@ -150,18 +154,18 @@ body{ font-family: var(--font-sans); }
 #title-top{
   position:absolute;
   left:0; right:0;
-  bottom:calc(100% - var(--card-top, 30vh) + 28px);
+  bottom:calc(100% - var(--card-top, 30vh) + 48px);
   margin:0 auto;
 }
 
 .bigtype__bottom{
   position:absolute;
   left:0; right:0;
-  top:calc(var(--card-bottom, 70vh) + 28px);
+  top:calc(var(--card-bottom, 70vh) + 44px);
   margin:0 auto;
 }
 
 @media (max-width: 640px){
-  #title-top{ bottom:calc(100% - var(--card-top, 30vh) + 18px); }
-  .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 18px); }
+  #title-top{ bottom:calc(100% - var(--card-top, 30vh) + 28px); }
+  .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 26px); }
 }
