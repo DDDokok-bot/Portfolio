@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Creative Coding Sketches</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="detail-page">
+
+<main class="detail" id="detail">
+  <section class="detail__hero" id="detailHero">
+    <img class="detail__bg" id="detailBg" src="reference/air.png" alt="">
+
+    <div class="detail__veil"></div>
+    <div class="detail__noise"></div>
+
+    <div class="detail__chrome">
+      <button class="detail__back" id="btnBack" type="button">BACK</button>
+    </div>
+
+    <div class="detail__heroInner">
+      <div class="detail__eyebrow">THREE SKETCHES</div>
+
+      <h1 class="detail__title">
+        Creative<br>
+        Coding
+      </h1>
+
+      <p class="detail__lead">
+        Three small p5.js experiments in how one simple input, a click, a drag or a hover, can change how a
+        whole system behaves.
+      </p>
+
+      <div class="detail__heroMeta">
+        <span>p5.js</span>
+        <span>Creative Coding</span>
+        <span>Game Logic</span>
+      </div>
+
+      <div class="detail__scrollCue">
+        <span>SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail__contentWrap">
+    <div class="detail__content">
+
+      <section class="detail__section detail__section--intro">
+        <div class="detail__sectionLabel">Arcade Air Battle</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">A shooter that changes rules as you play</h3>
+          <p>
+            Waves of enemy planes come from every direction until the score crosses a threshold. Then regular
+            enemies stop and a boss arrives, switching its speed and attack pattern as its health drops.
+          </p>
+          <div class="detail__mediaCard detail__mediaCard--square">
+            <video class="detail__mediaVideo detail__mediaVideo--square" autoplay muted controls loop playsinline preload="metadata">
+              <source src="reference/airfight.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Interactive Fish Pond</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">A pond that answers your touch</h3>
+          <p>
+            Moving and clicking sends ripples across the water, and the fish react to them, scattering or
+            gathering, so the scene feels alive rather than decorative.
+          </p>
+          <div class="detail__mediaCard">
+            <video class="detail__mediaVideo" autoplay muted controls loop playsinline preload="metadata">
+              <source src="reference/fishpond.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Interactive Sky</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Drag the sun, change the day</h3>
+          <p>
+            Dragging the sun moves the sky from morning to night. Once it is dark, new interactions appear:
+            clicking sets off fireworks and hovering over a star turns it into a shooting star.
+          </p>
+          <div class="detail__mediaCard detail__mediaCard--square">
+            <video class="detail__mediaVideo detail__mediaVideo--square" autoplay muted controls loop playsinline preload="metadata">
+              <source src="reference/sky.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<script src="work.js"></script>
+</body>
+</html>
