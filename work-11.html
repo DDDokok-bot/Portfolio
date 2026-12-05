@@ -28,13 +28,14 @@
       </h1>
 
       <p class="detail__lead">
-        The room is blurred. Only one clear window stays, on whatever you choose to focus on. A passthrough mixed reality tool for people with ADHD.
+        A Meta Quest 3 prototype for people with ADHD. The headset blurs the real room and keeps one clear window on whatever you choose, so a busy space stops competing for your attention. You control it with your hands alone.
       </p>
 
       <div class="detail__heroMeta">
-        <span>Passthrough MR</span>
-        <span>Meta Quest 3</span>
-        <span>Unity</span>
+        <span>Solo project</span>
+        <span>Spring 2026</span>
+        <span>Unity · Quest 3</span>
+        <span>Working prototype, 2 focus modes</span>
       </div>
 
       <div class="detail__scrollCue">
@@ -49,13 +50,11 @@
       <section class="detail__section detail__section--intro">
         <div class="detail__sectionLabel">Why</div>
         <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Let the headset remove distractions, instead of asking people to ignore them</h3>
           <p>
             People with ADHD can be overwhelmed by visually busy spaces, where objects, movement and detail all
             compete for attention at once. We usually ask them to ignore it. This project does not decide what
             matters for them: the user stays in control of what is clear and how much the rest fades.
-          </p>
-          <p class="detail__question">
-            Instead of asking people to filter out distractions, could the headset edit what they see?
           </p>
         </div>
       </section>
@@ -63,12 +62,15 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">Main Demo</div>
         <div class="detail__sectionBody">
-          <div class="detail__mediaCard">
-            <video class="detail__mediaVideo" autoplay muted controls loop playsinline preload="metadata">
-              <source src="reference/AR.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
-          </div>
+          <figure class="detail__screen">
+            <div class="detail__mediaCard">
+              <video class="detail__mediaVideo" autoplay muted controls loop playsinline preload="metadata">
+                <source src="reference/AR.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <figcaption>Recorded in the headset: pinching to change blur and window size, then locking the clear window onto a QR-marked screen.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -77,7 +79,8 @@
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">The room fades, one window stays sharp</h3>
           <p>
-            The real room is seen through the Quest 3 cameras. Everything outside a clear circular window is
+            In passthrough mixed reality you see the real room through the headset's cameras, which means the
+            headset can change what you see. Everything outside a clear circular window is
             blurred, and it darkens as the blur gets stronger, so only one place keeps its detail.
           </p>
           <div class="detail__grid detail__grid--two">
@@ -112,6 +115,7 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">How It Works</div>
         <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Why a QR code instead of object detection</h3>
           <p>
             Built in Unity on Meta's <i>CameraMappingForShaders</i> passthrough camera sample. Frames from both
             eyes' cameras are mapped onto a panel in front of the user, where my shader keeps a clear circle and
