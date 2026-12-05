@@ -189,6 +189,20 @@ function applyLayout(pValue, force = false){
   });
 }
 
+/* ---------- keep titles close to the focused card ---------- */
+
+/* Writes the focused card's top/bottom edge (px) to CSS vars used by gallery.css. */
+function placeTitles(){
+  const L = getLayout();
+  const card = stamps[0];
+  if (!card) return;
+  const h = card.offsetHeight * L.focusScale;
+  const cy = world.getBoundingClientRect().top;
+  const root = document.documentElement.style;
+  root.setProperty("--card-top", `${Math.round(cy - h / 2)}px`);
+  root.setProperty("--card-bottom", `${Math.round(cy + h / 2)}px`);
+}
+
 /* ---------- state ---------- */
 
 let isTransitioning = false;
@@ -425,6 +439,9 @@ requestAnimationFrame(() => {
   requestAnimationFrame(tick);
 });
 
+placeTitles();
+
 window.addEventListener("resize", () => {
+  placeTitles();
   applyLayout(posRender, true);
 });

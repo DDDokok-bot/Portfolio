@@ -142,3 +142,26 @@ body{ font-family: var(--font-sans); }
 @media (prefers-reduced-motion: reduce){
   .route__path{ animation:none; stroke-dashoffset:0; }
 }
+
+/* ---------- titles sit right above / below the focused card ---------- */
+
+.bigtype{ display:block; padding:0; }
+
+#title-top{
+  position:absolute;
+  left:0; right:0;
+  bottom:calc(100% - var(--card-top, 30vh) + 28px);
+  margin:0 auto;
+}
+
+.bigtype__bottom{
+  position:absolute;
+  left:0; right:0;
+  top:calc(var(--card-bottom, 70vh) + 28px);
+  margin:0 auto;
+}
+
+@media (max-width: 640px){
+  #title-top{ bottom:calc(100% - var(--card-top, 30vh) + 18px); }
+  .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 18px); }
+}
