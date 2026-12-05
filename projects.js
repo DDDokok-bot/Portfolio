@@ -96,7 +96,7 @@ const PROJECTS = [
   },
   {
     title: "Duck Puzzle Adventure",
-    hook: "A game that teaches its rules through how the world reacts, without a single instruction.",
+    hook: "Learning game development: triggers and condition‑based input that carry a player from one level to the next.",
     tags: "Game Design · Level design · Unity",
     area: "Game Design",
     bg: "#8fa66d",
@@ -105,7 +105,7 @@ const PROJECTS = [
   },
   {
     title: "Split-Screen Racing",
-    hook: "Designing the moment parallel play turns into a head‑to‑head race.",
+    hook: "Learning game development: level continuity and competition, as two parallel tracks merge into one race.",
     tags: "Game Design · Level design · Unity",
     area: "Game Design",
     bg: "#eea771",
@@ -114,7 +114,7 @@ const PROJECTS = [
   },
   {
     title: "Creative Coding",
-    hook: "How a single input, a click, a drag or a hover, can reshape a whole system.",
+    hook: "Learning to think like a developer: structuring code logic so a small sketch does more, more cleanly.",
     tags: "Creative Coding · p5.js",
     area: "Creative Coding",
     bg: "#6394d4",
