@@ -57,7 +57,7 @@
             <div><dt>Role</dt><dd>Solo: concept, interaction design, UI, wristband software</dd></div>
             <div><dt>Time</dt><dd>Machine Interactions, Fall 2026 · 11 weeks</dd></div>
             <div><dt>Tools</dt><dd>Meta Neural Band, Python, Unreal Engine, Figma</dd></div>
-            <div><dt>Outcome</dt><dd>Two custom gestures recognised at 98% (40 takes each), pointing with zero dropped packets</dd></div>
+            <div><dt>Outcome</dt><dd>A closed wristband running my own trained gestures and a wrist-aimed cursor, pointing with zero dropped packets</dd></div>
           </dl>
         </div>
       </section>
@@ -230,7 +230,9 @@
             app saves the take, and after a three-second reset it is ready again. Takes are cut with the same start
             and end rule used live, so training and real use see exactly the same thing. Training is instant, and
             the app shows each gesture's accuracy and which gestures get mistaken for which. My two dial
-            gestures, turning left and turning right, reached 98% with only one take of each mixed up.
+            gestures, turning left and turning right, score 98% when each recorded take is tested against the
+            others. Live use is less reliable: the same movement does not always produce the same signal, because
+            the band shifts, muscles tire and every take differs a little.
           </p>
           <!-- TODO: swap for a screen recording of a training session when it exists -->
           <div class="detail__mediaCard">
@@ -238,7 +240,7 @@
           </div>
           <p class="detail__afterMedia">
             The training page: the activity curve on top, the 40 recorded takes, one take's 8-channel strength and
-            wrist rotation, and below, 98% accuracy with a confusion matrix.
+            wrist rotation, and below, 98% accuracy on the recorded takes with a confusion matrix.
           </p>
           <div class="detail__grid">
             <article class="detail__infoCard">
