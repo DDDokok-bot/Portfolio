@@ -53,20 +53,20 @@ const PROJECTS = [
     work: "work-4.html"
   },
   {
-    top: "Built",
-    bottom: "Furniture Assembly App - 3D & AR Guidance - Figma",
-    meta: "5 - UI/UX Design",
-    bg: "#3e4f6b",
-    img: "reference/built-cover.webp",
-    work: "work-14.html"
-  },
-  {
     top: "Fridge Voice Assistant",
     bottom: "Voice Interaction - ProtoPie - UI Design",
-    meta: "6 - UI/UX Design",
+    meta: "5 - UI/UX Design",
     bg: "#7dad71",
     img: "reference/voice1.webp",
     work: "work-7.html"
+  },
+  {
+    top: "Built",
+    bottom: "Furniture Assembly App - 3D & AR Guidance - Figma",
+    meta: "6 - UI/UX Design",
+    bg: "#3e4f6b",
+    img: "reference/built-cover.webp",
+    work: "work-14.html"
   },
   {
     top: "TIMORA",
