@@ -10,7 +10,7 @@
 
 <main class="detail" id="detail">
   <section class="detail__hero" id="detailHero">
-    <img class="detail__bg" id="detailBg" src="reference/Kitchen1.webp" alt="">
+    <img class="detail__bg" id="detailBg" src="reference/forkcast-hero.webp" alt="">
 
     <div class="detail__veil"></div>
     <div class="detail__noise"></div>
@@ -20,21 +20,22 @@
     </div>
 
     <div class="detail__heroInner">
-      <div class="detail__eyebrow">SELECTED WORK</div>
+      <div class="detail__eyebrow">FOOD DISCOVERY WEBSITE · UI DESIGN</div>
 
       <h1 class="detail__title">
         Forkcast
       </h1>
 
       <p class="detail__lead">
-        A dish-focused restaurant discovery website that helps users find highly rated dishes nearby,
-        see where they are served, and explore restaurant and menu details through food-specific reviews.
+        A restaurant website that rates dishes, not just restaurants. You see the best-rated dishes near you,
+        what to order at each place, and photo reviews of a single dish, so you can decide what to eat
+        before you decide where to go.
       </p>
 
       <div class="detail__heroMeta">
-        <span>Dish-Focused Discovery</span>
+        <span>Web UI/UX</span>
         <span>HTML · CSS · JavaScript</span>
-        <span>Web Design</span>
+        <span>Dish-First Discovery</span>
       </div>
 
       <div class="detail__scrollCue">
@@ -45,20 +46,112 @@
 
   <section class="detail__contentWrap">
     <div class="detail__content">
+
       <section class="detail__section detail__section--intro">
-        <div class="detail__sectionLabel">Overview</div>
+        <div class="detail__sectionLabel">At a Glance</div>
         <div class="detail__sectionBody">
-          <p>
-            Forkcast rethinks restaurant discovery by shifting attention from overall restaurant ratings to specific dishes. Instead of asking users to choose a restaurant first, the website helps them discover highly rated dishes nearby and then shows where those dishes are available.
+          <dl class="detail__facts">
+            <div><dt>Role</dt><dd>Solo project: concept, user flow, page design and front-end build</dd></div>
+            <div><dt>Time</dt><dd>Interactive Prototyping 2, Summer 2025</dd></div>
+            <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Visual Studio Code</dd></div>
+            <div><dt>Outcome</dt><dd>A clickable front-end website prototype: home, search, restaurant page, dish page with photo reviews, and a write-a-review form, filled with sample data</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Problem</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">
+            Restaurant apps rate the restaurant. But you don&rsquo;t eat a restaurant, you eat a dish.
           </p>
           <p>
-            From there, users can enter a restaurant detail page, browse that restaurant's top-rated dishes, view dish-specific information, and read comments focused on individual menu items. The project emphasizes clearer decision-making for users who care more about what to eat than which restaurant to choose first.
+            The project started with one question: when people search for food, are they really looking for a
+            restaurant, or for a specific dish they want to eat? A 4.5-star restaurant can still have a dish
+            that is not worth ordering. If you already want a burger, the restaurant&rsquo;s overall score is only a
+            first hint: you still have to open the menu and dig through reviews to find out which burger is good.
+            Forkcast moves the rating <b>down to the dish</b>, so every page answers &ldquo;what should I
+            eat?&rdquo; before &ldquo;where should I go?&rdquo;.
           </p>
         </div>
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Featured Media</div>
+        <div class="detail__sectionLabel">Product Logic</div>
+        <div class="detail__sectionBody">
+          <p>
+            Each page answers one question a hungry person has, in the order they ask it. The restaurant still matters,
+            for the location, the menu and other dishes to try, but the dish becomes a direct way in, and every
+            rating and review points at a specific dish. Home keeps two starting points, because some people
+            start from what they want to eat and others from where they are.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>The user&rsquo;s question</th><th>What Forkcast shows</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>What&rsquo;s good to eat near me?</td><td>Home shows trending dishes, each with the restaurant that serves it, next to nearby restaurants with walking time</td></tr>
+              <tr><td>Is this place worth a look?</td><td>Search results show rating, review count, opening status and what the place is known for</td></tr>
+              <tr><td>What should I order here?</td><td>The restaurant page leads with its menu, and every dish carries its own price, rating, photo count and review count</td></tr>
+              <tr><td>Is this dish actually good?</td><td>A dish page with its own score and a wall of photo reviews about that dish only</td></tr>
+              <tr><td>I tried it. How do I help the next person?</td><td>A review form that starts with &ldquo;Select a dish&rdquo;, so every review is tied to one menu item</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Key Flows</div>
+        <div class="detail__sectionBody">
+          <p>
+            Forkcast is a front-end prototype I coded myself, not a static mockup, so every flow below can be clicked through.
+            Restaurants, dishes and reviews are sample data.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;What&rsquo;s good near me?&rdquo;</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/forkcast-home.webp" alt="Forkcast home: Restaurants Nearby with walking times, and Trending dishes around you, each labeled with the dish name and its restaurant">
+          </div>
+          <p class="detail__mediaNote">
+            Home has two rows. Restaurants Nearby shows walking time on each photo. Trending Dishes puts the
+            dish name on the photo and the restaurant underneath, so the food comes first.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;What should I order here?&rdquo;</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/forkcast-flow-order.webp" alt="Search results for jeff, next to the Jeff's Cafeteria restaurant page with a menu of rated dishes and a trending dishes row">
+          </div>
+          <p class="detail__mediaNote">
+            Left: search results with rating, opening status and tags. Right: the restaurant page. Instead of one
+            score for the whole place, every menu item has its own rating badge, and the dishes people order most
+            are pulled into Trending Dishes.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;Is this dish actually good?&rdquo;</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/forkcast-flow-dish.webp" alt="Burger SET1 dish page with a 4.9 rating and 421 reviews, next to a grid of photo reviews with short comments and per-review ratings">
+          </div>
+          <p class="detail__mediaNote">
+            The dish page shows one dish, its description and its own score. Below it, photo reviews in a grid:
+            each one is a real plate, a one-line comment and a rating, so you can judge the dish by how it looks
+            on other people&rsquo;s tables.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;I tried it.&rdquo;</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/forkcast-review-form.webp" alt="Write a review form: select a dish, upload photos, rating from 0.0 to 5.0, comments" style="max-width:520px;margin:0 auto">
+          </div>
+          <p class="detail__mediaNote">
+            The review form asks for the dish first, then a photo, a rating from 0.0 to 5.0 and a comment, so a
+            review cannot exist without a dish. The rule I set while building it: from a restaurant page you
+            choose the dish, but on a dish&rsquo;s own page the dish is already decided, so the form keeps only
+            that dish and the page remembers what you are reviewing.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Walkthrough</div>
         <div class="detail__sectionBody">
           <div class="detail__mediaCard">
             <video
@@ -74,45 +167,30 @@
               Your browser does not support the video tag.
             </video>
           </div>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">What I Designed</div>
-        <div class="detail__sectionBody">
-          <div class="detail__grid">
-            <article class="detail__infoCard">
-              <h3>Dish-First Discovery</h3>
-              <p>
-                Designed a browsing flow centered on individual dishes so users can quickly identify highly rated food items before committing to a restaurant.
-              </p>
-            </article>
-
-            <article class="detail__infoCard">
-              <h3>Restaurant Detail Navigation</h3>
-              <p>
-                Structured restaurant pages around top dishes, dish information, and related comments to make food-specific decision-making more direct and useful.
-              </p>
-            </article>
-
-            <article class="detail__infoCard">
-              <h3>Review Focus</h3>
-              <p>
-                Shifted the review logic from restaurant-level scoring to dish-level feedback, creating a more precise and actionable way to compare food experiences.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Process</div>
-        <div class="detail__sectionBody">
-          <p>
-            The project began with a simple question: when users search for food, are they really searching for a restaurant, or are they searching for a specific dish they want to eat? That question shaped the main interaction model of the site.
+          <p class="detail__mediaNote">
+            Screen recording of the working site: home, search, a restaurant page, a dish page, and writing a review.
           </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Design Choices</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Photos are the content</h3>
           <p>
-            I used HTML, CSS, and JavaScript to build a structured restaurant website that prioritizes dish discovery, dish detail views, and user comments tied to specific menu items. The result is a website concept that turns food browsing into a more targeted and decision-oriented experience.
+            People choose food with their eyes. Every card is mostly photo, with the name and numbers kept to one
+            or two short lines below, so a page can be scanned like a menu.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">One badge for &ldquo;how good is this dish&rdquo;</h3>
+          <p>
+            Dish ratings always appear in the same yellow badge (for example &#9733;&nbsp;4.9/5.0), on menu cards,
+            trending cards, the dish page and each review. Once you learn it on one page, you can compare dishes
+            anywhere on the site at a glance.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">Red only for actions</h3>
+          <p>
+            Red is saved for what you can do: Search, View, Write a Review and Upload. Everything else stays white
+            and gray, so the food photos carry the color.
           </p>
         </div>
       </section>

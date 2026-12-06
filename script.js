@@ -6,9 +6,7 @@ const N = data.length;
 const world = document.getElementById("world");
 const titleTop = document.getElementById("title-top");
 const titleBottom = document.getElementById("title-bottom");
-const titleTags = document.getElementById("title-tags");
 const meta = document.getElementById("meta");
-const areasNav = document.getElementById("areas");
 const transition = document.getElementById("transition");
 const transitionImg = document.getElementById("transitionImg");
 
@@ -87,6 +85,8 @@ const stamps = data.map((item, idx) => {
   img.className = "stamp__img";
   img.src = item.img;
   img.alt = "";
+  // optional framing for wide images, e.g. "82% 50%"; the open/close transition animates to/from it
+  if (item.pos) img.style.objectPosition = item.pos;
 
   inner.appendChild(img);
   stamp.appendChild(inner);
@@ -96,52 +96,16 @@ const stamps = data.map((item, idx) => {
 
 world.style.transform = "translate(0px,0px)";
 
-/* ---------- direction filter (top bar) ---------- */
-
-/* Each button jumps to the nearest project in that direction. */
-const areaButtons = AREAS
-  .filter(area => data.some(p => p.area === area))
-  .map(area => {
-    const btn = document.createElement("button");
-    btn.className = "areas__btn";
-    btn.type = "button";
-    btn.dataset.area = area;
-    btn.textContent = area;
-    btn.addEventListener("click", () => {
-      if (isTransitioning) return;
-      const cur = mod(Math.round(pos), N);
-      const targets = data.map((p, i) => i).filter(i => data[i].area === area);
-      const alreadyIn = data[cur].area === area;
-      // clicking the active direction again moves to its next project
-      let best = targets[0];
-      let bestD = Infinity;
-      targets.forEach(i => {
-        let d = mod(i - cur, N);
-        if (alreadyIn && d === 0) d = N;
-        if (!alreadyIn) d = Math.abs(shortestDelta(i, cur));
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      pos = Math.round(pos) + shortestDelta(best, mod(Math.round(pos), N));
-      lastInputAt = performance.now();
-    });
-    areasNav.appendChild(btn);
-    return btn;
-  });
-
 /* ---------- rendering ---------- */
 
 function updateUI(i){
   const d = data[i];
-  titleTop.textContent = d.title;
-  titleBottom.textContent = d.hook;
-  titleTags.textContent = d.tags;
-  meta.textContent = i === 0 ? "" : `${String(i).padStart(2, "0")} / ${String(N - 1).padStart(2, "0")}`;
+  titleTop.textContent = d.top;
+  titleBottom.textContent = d.bottom;
+  meta.textContent = d.meta;
 
   restartAnim(titleTop, "title-in-top");
   restartAnim(titleBottom, "title-in-bottom");
-  restartAnim(titleTags, "title-in-bottom");
-
-  areaButtons.forEach(b => b.classList.toggle("is-on", b.dataset.area === d.area));
 
   document.documentElement.style.setProperty("--bg", d.bg);
 }
@@ -187,20 +151,6 @@ function applyLayout(pValue, force = false){
     s.filter = `blur(${focus ? 0 : L.blur}px)`;
     el.classList.toggle("is-focus", focus);
   });
-}
-
-/* ---------- keep titles close to the focused card ---------- */
-
-/* Writes the focused card's top/bottom edge (px) to CSS vars used by gallery.css. */
-function placeTitles(){
-  const L = getLayout();
-  const card = stamps[0];
-  if (!card) return;
-  const h = card.offsetHeight * L.focusScale;
-  const cy = world.getBoundingClientRect().top;
-  const root = document.documentElement.style;
-  root.setProperty("--card-top", `${Math.round(cy - h / 2)}px`);
-  root.setProperty("--card-bottom", `${Math.round(cy + h / 2)}px`);
 }
 
 /* ---------- state ---------- */
@@ -311,24 +261,26 @@ function setTransitionBox(box, opacity = 1){
 }
 
 /* Shows the overlay image at `from` with no animation. */
-function coverWith(imgSrc, from){
+function coverWith(imgSrc, from, objPos = "50% 50%"){
   isTransitioning = true;
   transition.classList.add("is-on");
   transitionImg.src = imgSrc;
+  transitionImg.style.objectPosition = objPos;
   transitionImg.style.transition = "none";
   setTransitionBox(from);
 }
 
 /* Animates the overlay image from `from` to `to`, then calls done. */
-function flyImage(imgSrc, from, to, dur, done){
-  coverWith(imgSrc, from);
+function flyImage(imgSrc, from, to, dur, done, posFrom = "50% 50%", posTo = "50% 50%"){
+  coverWith(imgSrc, from, posFrom);
 
   requestAnimationFrame(() => {
-    transitionImg.style.transition = ["left", "top", "width", "height", "border-radius"]
+    transitionImg.style.transition = ["left", "top", "width", "height", "border-radius", "object-position"]
       .map(p => `${p} ${dur}ms ${EASE}`)
       .concat(`opacity ${dur}ms ease`)
       .join(", ");
     setTransitionBox(to);
+    transitionImg.style.objectPosition = posTo;
 
     setTimeout(() => done?.(), dur + 40);
   });
@@ -371,7 +323,7 @@ function onStampClick(e){
 
   flyImage(imgSrc, from, fullscreenBox(), OPEN_MS, () => {
     window.location.href = workUrl;
-  });
+  }, data[idx].pos, "50% 50%");
 }
 stamps.forEach(st => st.addEventListener("click", onStampClick));
 
@@ -402,7 +354,7 @@ function tryPlayEntry(key, coverImmediately){
         endTransition();
         return;
       }
-      flyImage(imgSrc, fullscreenBox(), to, CLOSE_MS, endTransition);
+      flyImage(imgSrc, fullscreenBox(), to, CLOSE_MS, endTransition, "50% 50%", data[idx].pos);
     });
   });
 
@@ -439,9 +391,6 @@ requestAnimationFrame(() => {
   requestAnimationFrame(tick);
 });
 
-placeTitles();
-
 window.addEventListener("resize", () => {
-  placeTitles();
   applyLayout(posRender, true);
 });
