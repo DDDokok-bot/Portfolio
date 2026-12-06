@@ -17,7 +17,8 @@ try {
   }
 } catch {}
 
-if (imgSrc) {
+/* Pages whose hero is framed differently from their gallery card keep their own image. */
+if (imgSrc && !detailBg.hasAttribute("data-own-hero")) {
   detailBg.src = imgSrc;
 }
 
