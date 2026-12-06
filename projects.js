@@ -72,7 +72,7 @@ const PROJECTS = [
     hook: "When does voice beat touch? A kitchen assistant for moments when your hands and eyes are busy.",
     tags: "UI/UX · Voice interaction · ProtoPie",
     area: "UI/UX",
-    bg: "#3a9dc4",
+    bg: "#6ccfb1",
     img: "reference/voice1.webp",
     work: "work-7.html"
   },
