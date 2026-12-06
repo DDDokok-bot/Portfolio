@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Work Detail</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="detail-page">
+
+<main class="detail" id="detail">
+  <section class="detail__hero" id="detailHero">
+    <img class="detail__bg" id="detailBg" src="reference/built-cover.webp" alt="">
+
+    <div class="detail__veil"></div>
+    <div class="detail__noise"></div>
+
+    <div class="detail__chrome">
+      <button class="detail__back" id="btnBack" type="button">BACK</button>
+    </div>
+
+    <div class="detail__heroInner">
+      <div class="detail__eyebrow">FURNITURE ASSEMBLY APP · UI DESIGN</div>
+
+      <h1 class="detail__title">
+        Built
+      </h1>
+
+      <p class="detail__lead">
+        A mobile app for people putting flat-pack furniture together on their own. Each step comes with a
+        3D model you can turn, an AR camera view that matches the part in your hand to the part in the
+        step, and a quick way to get help when something does not fit.
+      </p>
+
+      <div class="detail__heroMeta">
+        <span>Mobile UI/UX</span>
+        <span>Figma</span>
+        <span>3D &amp; AR Guidance</span>
+      </div>
+
+      <div class="detail__scrollCue">
+        <span>SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail__contentWrap">
+    <div class="detail__content">
+
+      <section class="detail__section detail__section--intro">
+        <div class="detail__sectionLabel">At a Glance</div>
+        <div class="detail__sectionBody">
+          <dl class="detail__facts">
+            <div><dt>Role</dt><dd>Solo project: research, persona, user flows, onboarding, design system and every screen</dd></div>
+            <div><dt>Time</dt><dd>IXD 4: Digital Products, Spring 2026</dd></div>
+            <div><dt>Tools</dt><dd>Figma, Mobbin for pattern research</dd></div>
+            <div><dt>Outcome</dt><dd>High-fidelity Figma screens and interaction flows for the full journey: find a piece, prepare, follow the tutorial, check parts with AR, get help, and finish the build</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Problem</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">
+            Paper manuals show a drawing. They cannot tell you if the part in your hand is the right one.
+          </p>
+          <p>
+            Assembling furniture alone is mostly a string of small doubts: is this the right screw, is this board
+            facing the right way, did I skip something three steps ago? A mistake is usually found late, so the
+            fix means taking finished steps apart. Built is designed to answer those doubts <b>at the moment they
+            come up</b>, inside the step you are on.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">What I Found</div>
+        <div class="detail__sectionBody">
+          <p>
+            I used the 4 Lists method and an open-ended interview with a friend who had just bought and assembled
+            IKEA furniture, then mapped the answers into a mind map to see how confusion, time and stress connect.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>What the research showed</th><th>What it meant for Built</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Unclear diagrams and look-alike parts make people guess and keep going</td><td>Check the part against the step before using it</td></tr>
+              <tr><td>Front/back and left/right orientation is hard to read from a flat drawing</td><td>A 3D model of the same step that you can rotate and zoom</td></tr>
+              <tr><td>Mistakes are noticed too late, and fixing them means undoing work</td><td>A step list with progress, and a help path that points back to the step that went wrong</td></tr>
+              <tr><td>Stopping to re-read the manual breaks the flow and builds stress</td><td>Show time, step count, parts and tools up front, so there are fewer surprises mid-build</td></tr>
+            </tbody>
+          </table>
+          <p>
+            I summed this up in a persona, Ben, 28, who assembled an IKEA bedside table alone in a studio apartment.
+            His three questions shaped the whole app: <i>Am I using the correct part for this step? Is this piece
+            facing the right direction? Did I miss something earlier that will cause problems later?</i>
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">How It Works</div>
+        <div class="detail__sectionBody">
+          <ol class="detail__steps">
+            <li><b>Find</b><span>Search or browse by room and category to find your exact furniture model, with its size, material and step count.</span></li>
+            <li><b>Prepare</b><span>Before starting, see the estimated assembly time, every step, the total number of parts and the tools you need.</span></li>
+            <li><b>Build</b><span>Follow each step as a 3D animation. Pause, scrub the timeline, rotate the model, or switch to the AR camera to check a part.</span></li>
+            <li><b>Recover</b><span>If something goes wrong, pick what happened (missing part, parts don&rsquo;t fit, unsure about orientation) and get guided help.</span></li>
+            <li><b>Finish</b><span>Mark the build complete, add a photo, and share the same tutorial with a friend who bought the same piece.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Key Screens</div>
+        <div class="detail__sectionBody">
+
+          <h3 class="detail__subhead">Find the right model first</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage--cover" src="reference/built-find.webp" alt="Built home screen, chair search results, and the rocking chair detail page">
+          </div>
+          <p class="detail__mediaNote">
+            Home shows recent builds with their progress. Search results list size, material and step count on
+            every card, so you can confirm the model before you open the tutorial.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">Know what you are in for</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage--cover" src="reference/built-prepare.webp" alt="Steps overview with estimated time, and the full parts list grouped into panels, frames and fasteners">
+          </div>
+          <p class="detail__mediaNote">
+            The overview answers &ldquo;how long and how much&rdquo; before step one. The parts list groups pieces
+            into panels, frames and fasteners with counts, so you can check nothing is missing from the box.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">AR part check</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage--cover" src="reference/built-ar.webp" alt="AR detection camera view, and a split view with the highlighted real part above the matching 3D part">
+          </div>
+          <p class="detail__mediaNote">
+            Point the camera at your pieces. The matching part is highlighted in orange, with the same part from
+            the tutorial below it, so the real object and the instruction are compared side by side.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">Help without leaving the step</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage--cover" src="reference/built-help.webp" alt="Problem menu over the tutorial, and the Identify your issue list">
+          </div>
+          <p class="detail__mediaNote">
+            Help opens as a sheet over the current step. Common problems are one tap away, and harder cases go to
+            an AI assistant chat where you can describe the issue and share photos.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">Closing the loop</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage--cover" src="reference/built-finish.webp" alt="Lock screen notification, all steps completed, share your build, and build complete screens">
+          </div>
+          <p class="detail__mediaNote">
+            If every step is done but the build is still open, a notification asks you to mark it complete. Then
+            you can add a photo, share the build, and see your steps and time.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Design Choices</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">One button between watching and exploring</h3>
+          <p>
+            Switching from the tutorial to the free 3D model does not take you to a new page. The model and the
+            step stay the same; only the mode changes, and the same button brings you back. Exploring feels like
+            a quick zoom in for understanding, not a separate feature to learn.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">Context first, for onboarding</h3>
+          <p>
+            I compared two layouts for the tutorial entry. An <b>efficiency</b> layout shows the current step first,
+            which helps returning users jump back in. A <b>context</b> layout shows the whole process, parts and
+            difficulty first, which teaches a new user how the build fits together without extra instructions.
+            I led with context on the overview, and kept progress visible for returning users.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">A profile that grows with the user</h3>
+          <p>
+            The profile page is designed in three stages: empty on the first day, early usage after a week or
+            two, and long-term usage after months, with tutorials completed, parts assembled and build time.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">A calm system with one action color</h3>
+          <p>
+            A light gray background, white cards and one blue (#3A6FF7) for the main action on each screen, with
+            orange (#FFA268) saved for what the camera detects. I also built a shared icon set, type scale and
+            components (search bar, alert, share panel) so every flow uses the same parts.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<script src="work.js"></script>
+</body>
+</html>
