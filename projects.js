@@ -27,7 +27,7 @@ const PROJECTS = [
     hook: "Interaction design portfolio",
     tags: "Scroll or swipe to browse · Click a card to open",
     area: "",
-    bg: "#141614",
+    bg: "#62c46f",
     img: "reference/main.webp",
     work: "index.html"
   },
