@@ -20,22 +20,22 @@
     </div>
 
     <div class="detail__heroInner">
-      <div class="detail__eyebrow">SELECTED WORK</div>
+      <div class="detail__eyebrow">SMART FRIDGE VOICE ASSISTANT</div>
 
       <h1 class="detail__title">
-        Fridge<br>
-        Voice Assistant
+        Vera
       </h1>
 
       <p class="detail__lead">
-        A voice-interactive cooking assistant concept designed to help users manage ingredients,
-        reduce food waste, and make meal decisions more easily through smart kitchen support.
+        A voice assistant for a smart fridge. Busy home cooks can ask out loud what they already have,
+        what to buy and what to cook tonight, then get cooking steps one at a time, without touching a
+        screen with wet hands.
       </p>
 
       <div class="detail__heroMeta">
         <span>Voice Interaction</span>
+        <span>Conversation Design</span>
         <span>ProtoPie</span>
-        <span>UI Design</span>
       </div>
 
       <div class="detail__scrollCue">
@@ -46,76 +46,177 @@
 
   <section class="detail__contentWrap">
     <div class="detail__content">
+
       <section class="detail__section detail__section--intro">
-        <div class="detail__sectionLabel">Overview</div>
+        <div class="detail__sectionLabel">At a Glance</div>
         <div class="detail__sectionBody">
-          <p>
-            This project explores a voice-interactive software concept for cooking support. The idea is to help users manage groceries, track ingredients at home, and make cooking decisions more easily through a smart fridge voice assistant.
+          <dl class="detail__facts">
+            <div><dt>Role</dt><dd>Team of two. I led the interaction logic and built the working prototype; we shared UI design and the project proposal</dd></div>
+            <div><dt>Time</dt><dd>HCI for Interaction Design, Spring 2026 · about one month</dd></div>
+            <div><dt>Tools</dt><dd>ProtoPie (voice recognition and speech), iOS Shortcuts + ChatGPT (early test)</dd></div>
+            <div><dt>Outcome</dt><dd>A push-to-talk phone prototype that listens, answers out loud and walks through four kitchen tasks, tested with users</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Problem</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">
+            When is talking to a machine actually easier than tapping a screen?
           </p>
           <p>
-            The system is designed to tell users what ingredients they already have, suggest recipes based on available food, recommend ingredients to buy for meals, remind users when ingredients are about to expire, and learn food preferences over time.
+            We started from moments when your hands are busy, not from a fridge screen. Food is the clearest case:
+            in the store you cannot remember what is at home, so you buy it twice; at home you decide what to cook
+            from what is left and how you feel; while cooking your hands are wet. Forgotten vegetables and
+            leftovers end up in the bin.
+          </p>
+          <p>
+            Vera is built for <b>busy home cooks</b> who shop two or three times a week and cook at home most days.
           </p>
         </div>
       </section>
 
-    <section class="detail__section">
-    <div class="detail__sectionLabel">Main Demo</div>
-    <div class="detail__sectionBody">
-        <div class="detail__mediaCard">
-        <video
-            class="detail__mediaVideo"
-            autoplay
-            muted
-            controls
-            loop
-            playsinline
-            preload="metadata"
-        >
-            <source src="reference/voice2.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Demo</div>
+        <div class="detail__sectionBody">
+          <div class="detail__mediaCard">
+            <video
+              class="detail__mediaVideo"
+              autoplay
+              muted
+              controls
+              loop
+              playsinline
+              preload="metadata"
+              poster="reference/voice1.webp"
+            >
+              <source src="reference/voice2.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <p class="detail__mediaNote">
+            The ProtoPie prototype on a phone. Hold the green button to talk, let go, and Vera answers out loud.
+            The four shortcuts start the same conversations by tap. Turn the sound on.
+          </p>
         </div>
-
-        <p class="detail__mediaNote">Sound recommended. This demo is best experienced with audio on.</p>
-    </div>
-    </section>
+      </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">What I Designed</div>
+        <div class="detail__sectionLabel">What We Found</div>
         <div class="detail__sectionBody">
-          <div class="detail__grid">
-            <article class="detail__infoCard">
-              <h3>Voice Interaction Flow</h3>
-              <p>
-                Designed a conversational system that supports grocery planning, ingredient lookup, and cooking decisions through natural voice-based interaction.
-              </p>
-            </article>
+          <p>
+            We interviewed people who cook often about how they shop, decide on meals and keep track of food, and
+            looked at smart fridges from Samsung and LG. The fridges put inventory on a big screen; none of them
+            help you decide or cook by voice. That gap became the brief.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>What people told us</th><th>What it meant for Vera</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>They forget what is at home and buy duplicates</td><td>Answer &ldquo;what do I have?&rdquo; anywhere, including in the store</td></tr>
+              <tr><td>They decide what to eat from what is left, their time and their mood</td><td>Suggest meals from the current inventory and ask about preferences</td></tr>
+              <tr><td>Vegetables and leftovers get forgotten and thrown out</td><td>Remind people before food expires</td></tr>
+              <tr><td>Hands are full when shopping and wet when cooking</td><td>Voice first, with the screen as backup</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
+      <section class="detail__section">
+        <div class="detail__sectionLabel">What It Does</div>
+        <div class="detail__sectionBody">
+          <p>
+            Four entry points, each starting a different kind of conversation. Vera helps people decide rather than
+            deciding for them: it offers options, asks questions and waits for a yes.
+          </p>
+          <div class="detail__grid detail__grid--four">
             <article class="detail__infoCard">
-              <h3>Ingredient Awareness</h3>
-              <p>
-                Focused the experience on helping users remember what they already have at home and making ingredient information easier to access when planning meals.
-              </p>
+              <h3>Check Fridge</h3>
+              <p>Reads out what is in the fridge, grouped so it is quick to hear.</p>
             </article>
-
             <article class="detail__infoCard">
-              <h3>Food Waste Support</h3>
-              <p>
-                Built the concept around practical reminders, expiration awareness, and more informed meal suggestions to reduce forgotten or wasted food.
-              </p>
+              <h3>Grocery List</h3>
+              <p>&ldquo;What should I buy for the next three days?&rdquo; Plans around what you have and reads out a sorted list.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Plan Dinner</h3>
+              <p>Asks how many people and whether you want something quick, light or a full meal, then proposes a menu to confirm.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Get Recipes</h3>
+              <p>Offers three dishes you can make now, then gives one step at a time. Say &ldquo;next&rdquo; to continue.</p>
             </article>
           </div>
         </div>
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Process</div>
+        <div class="detail__sectionLabel">A Calm Voice</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">No cute character, just a voice and a waveform</h3>
+          <p>
+            Vera has no face or mascot. It is designed to appear as a rhythm of light, like a waveform, and to speak in calm, short, structured
+            sentences, closer to a capable assistant than a chatty friend. Listening and answering look different,
+            so you always know whose turn it is.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Making It Work</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Push-to-talk, and answering only after you let go</h3>
+          <p>
+            My main part was the logic that makes the prototype behave like a real conversation. The hard part was
+            timing: touch, speech recognition, spoken reply and animation all fire on their own schedule, and
+            hearing a phrase correctly does not mean Vera should answer yet.
+          </p>
+          <ol class="detail__steps">
+            <li><b>Hold</b><span>The button changes color and Vera starts listening.</span></li>
+            <li><b>Hear</b><span>The recognized phrase is stored, but nothing is said yet, so Vera never talks over you.</span></li>
+            <li><b>Release</b><span>Listening stops and the button resets first, then Vera picks the matching answer.</span></li>
+            <li><b>Answer</b><span>Vera speaks with a reply animation, then clears the stored phrase for the next turn.</span></li>
+          </ol>
+          <h3 class="detail__subhead" style="margin-top:40px">Why not a live AI model?</h3>
+          <p>
+            Earlier we chained Siri, iOS Shortcuts and ChatGPT. It worked, but ChatGPT had to finish its whole answer
+            before the phone could start speaking, and the pause broke the feel of a conversation. That taught us how
+            much the system behind a voice interface shapes how it feels, and the final prototype uses scripted
+            replies in ProtoPie so the timing feels natural.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">User Testing</div>
         <div class="detail__sectionBody">
           <p>
-            The project started with user research around how people shop for groceries, how they decide what to cook, how they remember ingredients at home, and what problems appear when food is forgotten or expires. The goal was to understand whether voice interaction could be useful in everyday kitchen situations.
+            We asked people to find out what they could cook from what was in the fridge. The problems were about
+            meaning, not looks: people need to know what conversation a button will start.
           </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>What we saw</th><th>Next design step</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Plan Dinner and Get Recipes felt like the same thing</td><td>Make the roles clear: a whole meal vs. one dish, step by step</td></tr>
+              <tr><td>People expected recipes to come from their own fridge</td><td>Always tie suggestions to the inventory</td></tr>
+              <tr><td>People wanted expiry reminders based on when food was added</td><td>Track dates and warn before food goes bad</td></tr>
+              <tr><td>People expected fridge and freezer to be separate</td><td>Organize inventory the way food is actually stored</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Reflection</div>
+        <div class="detail__sectionBody">
           <p>
-            Research questions focused on how people decide what groceries to buy, whether they forget what ingredients they already have, how often food expires before being used, and when voice interaction would actually be helpful. Based on those findings, I shaped a software concept centered on ingredient visibility, meal support, and timely reminders.
+            Push-to-talk still needs a hand on the phone, which works against the idea of cooking hands-free. The
+            next step is to move Vera off the phone: a voice that lives in the kitchen and can speak up on its own,
+            such as a reminder that the spinach is about to go bad.
           </p>
         </div>
       </section>

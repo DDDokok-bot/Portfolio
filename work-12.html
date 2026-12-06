@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Captain's Table</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="detail-page">
+
+<main class="detail" id="detail">
+  <section class="detail__hero" id="detailHero">
+    <img class="detail__bg" id="detailBg" src="reference/captain-cover.webp" alt="">
+
+    <div class="detail__veil"></div>
+    <div class="detail__noise"></div>
+
+    <div class="detail__chrome">
+      <button class="detail__back" id="btnBack" type="button">BACK</button>
+    </div>
+
+    <div class="detail__heroInner">
+      <div class="detail__eyebrow">MACHINE INTERACTIONS · FALL 2026</div>
+
+      <h1 class="detail__title">
+        The Captain's<br>
+        Table
+      </h1>
+
+      <p class="detail__lead">
+        I opened up a Meta muscle-signal (EMG) wristband that only works with Meta's glasses, connected it to my
+        own computer and trained my own gestures on it. With it, a manager on a 2040 single-pilot jet runs four
+        out-of-reach cockpit screens with small pinches and taps.
+      </p>
+
+      <div class="detail__heroMeta">
+        <span>EMG Wristband</span>
+        <span>Gesture Training</span>
+        <span>UI Design</span>
+        <span>Python</span>
+        <span>Unreal Engine</span>
+      </div>
+
+      <div class="detail__scrollCue">
+        <span>SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail__contentWrap">
+    <div class="detail__content">
+
+      <section class="detail__section detail__section--intro">
+        <div class="detail__sectionLabel">At a Glance</div>
+        <div class="detail__sectionBody">
+          <dl class="detail__facts">
+            <div><dt>Role</dt><dd>Solo: concept, interaction design, UI, wristband software</dd></div>
+            <div><dt>Time</dt><dd>Machine Interactions, Fall 2026 · 11 weeks</dd></div>
+            <div><dt>Tools</dt><dd>Meta Neural Band, Python, Unreal Engine, Figma</dd></div>
+            <div><dt>Outcome</dt><dd>A closed wristband running my own trained gestures and a wrist-aimed cursor, pointing with zero dropped packets</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ===================== 1. THE PROJECT ===================== -->
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Project</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">A kitchen in the tail of a single-pilot jet</h3>
+          <p>
+            The Captain's Table imagines a 32-seat regional jet in 2040, flown by one pilot, with a small galley in
+            the tail where three cooks prepare fresh dishes in flight. With one crew member in the cockpit instead
+            of two, the second seat is free for someone who runs the kitchen.
+          </p>
+          <p>
+            Flight always comes first. The kitchen only runs in stable cruise above 10,000 ft, turbulence warnings
+            pause it, and on descent the stoves lock automatically.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Demo</div>
+        <div class="detail__sectionBody">
+          <!-- TODO: Unreal render film goes first, above the wristband demo. Uncomment once the video exists.
+          <div class="detail__mediaCard">
+            <video class="detail__mediaVideo" controls playsinline preload="metadata">
+              <source src="reference/captain-render.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="detail__afterMedia">
+            The cabin, kitchen and cockpit rendered in Unreal Engine.
+          </p>
+          -->
+          <div class="detail__mediaCard">
+            <video class="detail__mediaVideo" controls playsinline preload="metadata" poster="reference/captain-poster.webp">
+              <source src="reference/captain-demo.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <p class="detail__afterMedia">
+            From raw muscle signal to the cockpit: the live waveforms, the data arriving on the Mac, the recognition
+            app, then the wristband driving the manager's four screens.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== 2. THE MANAGER ===================== -->
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Manager</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Running a kitchen from a seat</h3>
+          <p>
+            In cruise, a manager seated in the cockpit runs the kitchen: watching every order, checking each plate
+            from a 3D scan and sending dishes back for a remake. The four screens sit about a metre away, out of
+            reach, and the manager never gets up.
+          </p>
+          <p class="detail__question">
+            How can one person supervise a complex system with the smallest possible movements, without a misread
+            gesture ever doing something that cannot be undone?
+          </p>
+          <p>
+            My answer was an EMG wristband and one rule: pointing and looking are free, anything final is protected.
+            A pinch brings up a cursor, a tap selects, a middle-finger tap goes back. Sending a dish starts a
+            five-second countdown that one more tap cancels, and locking the kitchen takes a two-second hold.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== 3. THE EMG INTERACTION ===================== -->
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">EMG Interaction</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Making a closed wristband work as an open input device</h3>
+          <p>
+            EMG wristbands read the electrical activity of the forearm muscles, so they can sense a finger move
+            before it is even visible. The Meta Neural Band is only meant to pair with Meta's glasses, and apps
+            only get a few built-in taps and swipes. I wanted the raw signal, so I could connect it to my own
+            computer and train a gesture language of my own.
+          </p>
+          <ul class="detail__stats">
+            <li><b>8</b><span>EMG channels</span></li>
+            <li><b>2,048</b><span>samples per second</span></li>
+            <li><b>64</b><span>features per gesture</span></li>
+            <li><b>0</b><span>dropped packets while pointing</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">01 · Connecting</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">A data path that did not exist</h3>
+          <p>
+            I bought the band on its own, without the glasses, and read it with a community reverse-engineered
+            library. Its data travels over a Bluetooth channel (L2CAP) that Windows does not open to ordinary apps,
+            so Windows could not read it directly. A Mac became the receiver: it reads the 8-channel EMG, Meta's
+            built-in gestures, the gyroscope and the band's orientation, and forwards everything over Wi-Fi as OSC.
+            On Windows, a recognition app I wrote in Python turns it into keyboard, mouse and Unreal messages.
+          </p>
+          <ol class="detail__flow">
+            <li>Wristband<span>8-ch EMG + motion</span></li>
+            <li>Mac<span>Bluetooth → Wi-Fi (OSC)</span></li>
+            <li>Recognition app<span>Python, Windows</span></li>
+            <li>Unreal<span>cockpit screens</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">02 · The Bottleneck</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Muscle signal and pointing fight over one Bluetooth link</h3>
+          <p>
+            Raw EMG is more than 16,000 numbers a second. With it streaming, Bluetooth started dropping packets:
+            wrist motion fell from about 130 to 80 updates a second and the cursor stuttered. So I built two
+            forwarding modes, and each one broke something.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>Mode</th><th>Custom gestures</th><th>Pointing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Everything</td><td>Work</td><td>Stutters, 20–30 dropped packets a second</td></tr>
+              <tr><td>Motion only</td><td>Gone, no EMG</td><td>Smooth, 0 dropped</td></tr>
+              <tr><td>Everything + EMG switch</td><td>Work</td><td>Smooth, 0 dropped</td></tr>
+            </tbody>
+          </table>
+          <p class="detail__afterMedia">
+            Running both modes at once was impossible, because the band accepts one connection at a time, and the
+            library only lets EMG be fully on or fully off. The fix came from how the gestures are used: you never
+            point and perform a custom gesture at the same moment. Now the app pauses EMG at the band the instant
+            the index finger pinches to point, and turns it back on when the pinch is released. Pointing gets the
+            full Bluetooth link, about 130 motion updates a second with no dropped packets, and custom gestures are
+            back about 0.2 s later.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">03 · Seeing</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Making muscle activity visible</h3>
+          <p>
+            Before training anything I needed to see what the muscles were doing. The app draws all 8 channels as
+            live waveforms with each channel's strength, the wrist's rotation, and a marker every time a gesture is
+            recognised: hand moves, signal changes, gesture fires. From the channels it computes one "activity"
+            value, about 1 at rest. Crossing one line starts a gesture, settling under another ends it.
+          </p>
+          <div class="detail__mediaCard">
+            <video class="detail__mediaVideo" autoplay muted loop playsinline preload="metadata">
+              <source src="reference/captain-signal.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="detail__afterMedia">
+            The 8 channels react as the hand moves; the white lines mark each recognised gesture.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">04 · Training</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Any movement can become a gesture</h3>
+          <p>
+            I name a gesture and perform it 40 times. The screen turns green, I do the gesture and stop, the
+            app saves the take, and after a three-second reset it is ready again. Takes are cut with the same start
+            and end rule used live, so training and real use see exactly the same thing. Training is instant, and
+            the app shows each gesture's accuracy and which gestures get mistaken for which. My two dial
+            gestures, turning left and turning right, score 98% when each recorded take is tested against the
+            others. Live use is less reliable: the same movement does not always produce the same signal, because
+            the band shifts, muscles tire and every take differs a little.
+          </p>
+          <!-- TODO: swap for a screen recording of a training session when it exists -->
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" src="reference/captain-training.webp" alt="The training page: activity curve, recorded takes, 8-channel strength of one take, and the accuracy and confusion matrix" loading="lazy">
+          </div>
+          <p class="detail__afterMedia">
+            The training page: the activity curve on top, the 40 recorded takes, one take's 8-channel strength and
+            wrist rotation, and below, 98% accuracy on the recorded takes with a confusion matrix.
+          </p>
+          <div class="detail__grid">
+            <article class="detail__infoCard">
+              <h3>64 numbers</h3>
+              <p>
+                Every take becomes 64 features: how strong each channel is, which muscles fire first, middle and
+                last, each channel's share, and how the wrist turned.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Small data</h3>
+              <p>
+                A nearest-neighbour match works from forty examples, needs no training wait, and knows how far a
+                movement is from anything it has seen, so it can say no.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Background</h3>
+              <p>
+                A recorded class of everyday movement, like typing, holding a cup or adjusting the band, catches
+                everything that should trigger nothing.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">05 · Pointing</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">A laser pointer on the wrist</h3>
+          <p>
+            The band has no position tracking, only rotation. A first version mapped one gyroscope axis to each
+            screen direction, and the cursor drifted diagonally because raising the wrist also turns it sideways.
+            A twelve-second calibration now learns the user's own up-down and left-right, and the cursor follows
+            where the wrist aims, like a laser pointer. Every pinch re-anchors it to where the cursor already is,
+            so it never jumps and drift never builds up. Calibration error went from 41% to 2%.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== 4. UI DESIGN ===================== -->
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">UI Design</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Screens you read at a glance, from a seat</h3>
+          <p>
+            The screens act as one desktop driven by one wristband cursor. Each shows only what the manager acts
+            on, and routine machine data stays in the background.
+          </p>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" src="reference/captain-screens.webp" alt="The manager's four screens side by side: talk dial, cabin and kitchen, plate check, kitchen attitude" loading="lazy">
+          </div>
+          <p class="detail__afterMedia">
+            The four screens, left to right as they sit in the cockpit.
+          </p>
+          <div class="detail__grid detail__grid--two">
+            <figure class="detail__screen">
+              <img class="detail__screenImg" src="reference/captain-talk.webp" alt="Talk dial screen with Kitchen selected and a shared card below" loading="lazy">
+              <figcaption><b>Talk dial</b>A half dial on the screen edge. Point and pinch-drag to switch between Kitchen, Ground and Cabin, and hold to talk. The dish under discussion shows below as a shared card.</figcaption>
+            </figure>
+            <figure class="detail__screen">
+              <img class="detail__screenImg" src="reference/captain-cabin.webp" alt="Cabin and kitchen screen with seat map, order flow and alerts" loading="lazy">
+              <figcaption><b>Cabin &amp; kitchen</b>Seat map, course flow and allergies next to orders by station and each cook's timing.</figcaption>
+            </figure>
+            <figure class="detail__screen">
+              <img class="detail__screenImg" src="reference/captain-remake.webp" alt="Plate check screen marking the steak for a remake, with a five-second undo" loading="lazy">
+              <figcaption><b>Plate check</b>A 3D scan of every plate at the pass. Tap an ingredient to mark it; a remake can be undone for five seconds.</figcaption>
+            </figure>
+            <figure class="detail__screen">
+              <img class="detail__screenImg" src="reference/captain-attitude.webp" alt="Kitchen attitude screen with a 3D kitchen and two gimbal stoves" loading="lazy">
+              <figcaption><b>Kitchen attitude</b>A live 3D kitchen that tilts with the aircraft, with gimbal stoves and their limits.</figcaption>
+            </figure>
+          </div>
+          <div class="detail__grid">
+            <article class="detail__infoCard">
+              <h3>Round means act</h3>
+              <p>
+                Anything the manager can point at, rotate or press has rounded corners. Pure information is square,
+                like an avionics display.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Big targets</h3>
+              <p>
+                A wrist-aimed cursor on a screen a metre away is less precise than a mouse, so every target is larger than the cursor ring and
+                seat blocks are bigger still.
+              </p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Flight first</h3>
+              <p>
+                Each screen has states for live service, remakes, a turbulence warning and descent, when service
+                pauses and the stoves lock.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Next</div>
+        <div class="detail__sectionBody">
+          <p>
+            Driving the four screens inside Unreal directly from the band, testing with people other than me, and
+            measuring custom gesture accuracy after the band is taken off and put back on.
+          </p>
+        </div>
+      </section>
+
+
+    </div>
+  </section>
+</main>
+
+<script src="work.js"></script>
+</body>
+</html>
