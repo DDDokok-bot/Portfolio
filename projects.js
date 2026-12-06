@@ -32,7 +32,7 @@ const PROJECTS = [
     top: "Adaptive Focus Window",
     bottom: "Passthrough VR · Attention Guidance · Unity",
     meta: "2 - Spatial & XR",
-    bg: "#7f9f92",
+    bg: "#26242a",
     img: "reference/AR4.webp",
     work: "work-11.html"
   },
