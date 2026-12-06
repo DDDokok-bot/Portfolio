@@ -56,7 +56,7 @@ const PROJECTS = [
     top: "Built",
     bottom: "Furniture Assembly App - 3D & AR Guidance - Figma",
     meta: "5 - UI/UX Design",
-    bg: "#a9bbdc",
+    bg: "#cfcfcf",
     img: "reference/built-cover.webp",
     work: "work-14.html"
   },
