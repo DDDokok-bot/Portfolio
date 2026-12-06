@@ -51,7 +51,8 @@
         <div class="detail__sectionLabel">At a Glance</div>
         <div class="detail__sectionBody">
           <dl class="detail__facts">
-            <div><dt>Role</dt><dd>UI/UX designer: concept, user flow and every screen</dd></div>
+            <div><dt>Role</dt><dd>Solo project: research, interviews, user flow, branding and every screen</dd></div>
+            <div><dt>Time</dt><dd>Interaction Design 1, Spring 2025</dd></div>
             <div><dt>Tools</dt><dd>Figma</dd></div>
             <div><dt>Outcome</dt><dd>A high-fidelity Figma prototype of five connected features: month and week calendars, task details, a focus timer and a deadline countdown</dd></div>
           </dl>
@@ -65,9 +66,37 @@
             A calendar tells you when something is due. It does not tell you when to work on it.
           </p>
           <p>
-            Studio assignments are big and open-ended. Most planners only hold the deadline, so the work piles up
-            the night before. Timora treats an assignment as <b>a number of hours to spend</b>, not a date
-            to remember, and puts those hours on the calendar for you.
+            I started Timora to fix my own time management. Studio assignments are big and open-ended, it is hard
+            to guess how long they will take, and most planners only hold the deadline, so the work piles up the
+            night before. Timora treats an assignment as <b>a number of hours to spend</b>, not a date to remember,
+            and puts those hours on the calendar for you.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">What I Found</div>
+        <div class="detail__sectionBody">
+          <p>
+            I interviewed students about time blocking, how many planned tasks they actually finish, and what
+            reminders they ignore. The same complaints kept coming up.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>What students told me</th><th>What it meant for Timora</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>They cannot estimate how long a task will take</td><td>Start every task with an hour estimate, and show worked vs. remaining time</td></tr>
+              <tr><td>Strict time blocking breaks as soon as a day goes off plan</td><td>Split work into flexible sessions instead of one fixed block</td></tr>
+              <tr><td>Planning tools feel complex and generic</td><td>A few focused screens built around student work: calendar, focus, countdown</td></tr>
+              <tr><td>Phone reminders are passive and easy to ignore</td><td>Reminders that lead straight into a session with one Start Working button</td></tr>
+            </tbody>
+          </table>
+          <p>
+            I also compared three tools students already use. <b>DaysMatter</b> counts down to dates but does not help
+            plan the time before them. <b>Notion Calendar</b> is clean but has little smart scheduling. <b>Apple
+            Reminders</b> is easy but only a checklist. None of them asks how long the work will take, which became the
+            core question of Timora: <i>how might we estimate the time each task needs, and help students stay on top of it?</i>
           </p>
         </div>
       </section>
@@ -90,6 +119,8 @@
         <div class="detail__sectionBody">
           <p>
             One loop runs through every screen: estimate the work, schedule it, do it, see what is left.
+            I ranked features into must-haves (short- and long-term calendar, deadline countdown, time and grade
+            estimation) and could-haves (focus mode, daily reminders), and designed the flow around the must-haves.
           </p>
           <ol class="detail__steps">
             <li><b>Estimate</b><span>Add an assignment with its due date and how many hours you think it needs, for example 3&nbsp;h&nbsp;30&nbsp;min.</span></li>
@@ -129,9 +160,14 @@
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">Dark, calm, and one accent color</h3>
           <p>
-            Students open a planner late at night and between classes. A dark interface with a single coral red
-            keeps the screens quiet; red is used only for what needs action now: today, the current session and
-            the Start Working button.
+            Students open a planner late at night and between classes. A dark interface with a single red
+            keeps the screens quiet. Red stands for energy and urgency, so it is used only for what needs action
+            now: today, the current session and the Start Working button.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">A logo that is a clock</h3>
+          <p>
+            The name blends &ldquo;time&rdquo; with a soft ending, &ldquo;-ora&rdquo;. In the logo the letter T
+            doubles as the hour hand inside a clock face.
           </p>
           <div class="detail__mediaCard">
             <img class="detail__mediaImage--cover" src="reference/Timora-03.webp" alt="Overview of all Timora screens, including time picker, focus mode, task sheet and countdown">
