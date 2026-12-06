@@ -45,7 +45,7 @@ const PROJECTS = [
     hook: "Mixed reality as an attention aid: reshaping what people with ADHD see, so a busy room stops competing.",
     tags: "Spatial & XR · Passthrough · Hand tracking · Unity",
     area: "Spatial & XR",
-    bg: "#7f9f92",
+    bg: "#26242a",
     img: "reference/AR4.webp",
     work: "work-11.html"
   },
