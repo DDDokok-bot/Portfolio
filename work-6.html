@@ -20,21 +20,22 @@
     </div>
 
     <div class="detail__heroInner">
-      <div class="detail__eyebrow">SELECTED WORK</div>
+      <div class="detail__eyebrow">STUDENT PLANNING APP · UI DESIGN</div>
 
       <h1 class="detail__title">
-        TIMORA
+        Timora
       </h1>
 
       <p class="detail__lead">
-        An academic planning app designed to help students manage study routines, deadlines,
-        and progress with more clarity, structure, and confidence.
+        A planning app for art and design students. You tell it how many hours an assignment will take,
+        and it splits that time into work sessions on your calendar, then counts the hours down as you
+        actually work, so a deadline becomes a plan you can start today.
       </p>
 
       <div class="detail__heroMeta">
-        <span>Academic Planning App</span>
+        <span>Mobile UI/UX</span>
         <span>Figma</span>
-        <span>UI Design</span>
+        <span>Time &amp; Focus</span>
       </div>
 
       <div class="detail__scrollCue">
@@ -45,80 +46,134 @@
 
   <section class="detail__contentWrap">
     <div class="detail__content">
+
       <section class="detail__section detail__section--intro">
-        <div class="detail__sectionLabel">Overview</div>
+        <div class="detail__sectionLabel">At a Glance</div>
         <div class="detail__sectionBody">
-          <p>
-            TIMORA is a student-focused planning app that empowers students to take control of their academic journey with more clarity and confidence. The project was designed to make planning, scheduling, and studying feel more manageable rather than overwhelming.
+          <dl class="detail__facts">
+            <div><dt>Role</dt><dd>Solo project: research, interviews, user flow, branding and every screen</dd></div>
+            <div><dt>Time</dt><dd>Interaction Design 1, Spring 2025</dd></div>
+            <div><dt>Tools</dt><dd>Figma</dd></div>
+            <div><dt>Outcome</dt><dd>A high-fidelity Figma prototype of five connected features: month and week calendars, task details, a focus timer and a deadline countdown</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Problem</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">
+            A calendar tells you when something is due. It does not tell you when to work on it.
           </p>
           <p>
-            The app integrates smart scheduling tools, a focused study mode, daily reminders, short- and long-term calendars, countdowns for key deadlines, personalized progress tracking, and AI-driven grade predictions based on work hours. I designed the full UI in Figma as a complete product experience across multiple screens and states.
+            I started Timora to fix my own time management. Studio assignments are big and open-ended, it is hard
+            to guess how long they will take, and most planners only hold the deadline, so the work piles up the
+            night before. Timora treats an assignment as <b>a number of hours to spend</b>, not a date to remember,
+            and puts those hours on the calendar for you.
           </p>
         </div>
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Featured Media</div>
+        <div class="detail__sectionLabel">What I Found</div>
         <div class="detail__sectionBody">
-          <div class="detail__mediaStack">
-            <div class="detail__mediaCard">
-              <img class="detail__mediaImage--cover" src="reference/Timora-01.webp" alt="Timora mockup 1">
-            </div>
+          <p>
+            I interviewed students about time blocking, how many planned tasks they actually finish, and what
+            reminders they ignore. The same complaints kept coming up.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>What students told me</th><th>What it meant for Timora</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>They cannot estimate how long a task will take</td><td>Start every task with an hour estimate, and show worked vs. remaining time</td></tr>
+              <tr><td>Strict time blocking breaks as soon as a day goes off plan</td><td>Split work into flexible sessions instead of one fixed block</td></tr>
+              <tr><td>Planning tools feel complex and generic</td><td>A few focused screens built around student work: calendar, focus, countdown</td></tr>
+              <tr><td>Phone reminders are passive and easy to ignore</td><td>Reminders that lead straight into a session with one Start Working button</td></tr>
+            </tbody>
+          </table>
+          <p>
+            I also compared three tools students already use. <b>DaysMatter</b> counts down to dates but does not help
+            plan the time before them. <b>Notion Calendar</b> is clean but has little smart scheduling. <b>Apple
+            Reminders</b> is easy but only a checklist. None of them asks how long the work will take, which became the
+            core question of Timora: <i>how might we estimate the time each task needs, and help students stay on top of it?</i>
+          </p>
+        </div>
+      </section>
 
-            <div class="detail__mediaCard">
-              <img class="detail__mediaImage--cover" src="reference/Timora-02.webp" alt="Timora mockup 2">
-            </div>
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The App</div>
+        <div class="detail__sectionBody">
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage--cover" src="reference/Timora-02.webp" alt="Four Timora screens: month calendar, week view with task details, focus statistics and deadline countdown">
+          </div>
+          <p class="detail__mediaNote">
+            From left: the month view with a task split into daily sessions, the week view with today's task open,
+            focus statistics, and the countdown list of upcoming deadlines.
+          </p>
+        </div>
+      </section>
 
-            <div class="detail__mediaCard">
-              <img class="detail__mediaImage--cover" src="reference/Timora-03.webp" alt="Timora full page collection">
-            </div>
+      <section class="detail__section">
+        <div class="detail__sectionLabel">How It Works</div>
+        <div class="detail__sectionBody">
+          <p>
+            One loop runs through every screen: estimate the work, schedule it, do it, see what is left.
+            I ranked features into must-haves (short- and long-term calendar, deadline countdown, time and grade
+            estimation) and could-haves (focus mode, daily reminders), and designed the flow around the must-haves.
+          </p>
+          <ol class="detail__steps">
+            <li><b>Estimate</b><span>Add an assignment with its due date and how many hours you think it needs, for example 3&nbsp;h&nbsp;30&nbsp;min.</span></li>
+            <li><b>Schedule</b><span>Timora splits the hours into sessions across the days before the deadline and places them on the calendar.</span></li>
+            <li><b>Work</b><span>Tap a session and press Start Working. A full-screen timer shows the task and today's workload.</span></li>
+            <li><b>Track</b><span>Hours worked and hours remaining update after each session, so you always know if you are on pace.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Key Screens</div>
+        <div class="detail__sectionBody">
+          <div class="detail__grid detail__grid--two">
+            <article class="detail__infoCard">
+              <h3>Calendar: hours, not just dates</h3>
+              <p>The month view shows each assignment as colored lines across the days it is worked on. The week view shows the actual time blocks beside classes and meetings.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Task sheet: one glance, one button</h3>
+              <p>Opening a task shows estimated, worked and remaining hours plus the next session. The only action is Start Working, so the screen leads straight into doing.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Focus mode: a timer that knows the task</h3>
+              <p>&ldquo;It&rsquo;s time to work on your Design 1 homework.&rdquo; A ring shows how much of today&rsquo;s 2&nbsp;h&nbsp;45&nbsp;min is done. Afterwards, work and break time are shown against the plan.</p>
+            </article>
+            <article class="detail__infoCard">
+              <h3>Countdown: what is closest</h3>
+              <p>Every deadline sorted by days left, with the nearest one enlarged at the top, so priorities are clear without opening the calendar.</p>
+            </article>
           </div>
         </div>
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">What I Designed</div>
+        <div class="detail__sectionLabel">Design Choices</div>
         <div class="detail__sectionBody">
-          <div class="detail__grid">
-            <article class="detail__infoCard">
-              <h3>Planning System</h3>
-              <p>
-                Designed a scheduling experience that combines daily reminders, countdowns, and both short-
-                and long-term calendar views to help students understand what matters now and what is coming next.
-              </p>
-            </article>
-
-            <article class="detail__infoCard">
-              <h3>Focused Study Flow</h3>
-              <p>
-                Built a focused study mode that supports concentration and routine-building through clearer timing,
-                study awareness, and a more structured daily workflow.
-              </p>
-            </article>
-
-            <article class="detail__infoCard">
-              <h3>Progress Visibility</h3>
-              <p>
-                Integrated progress tracking and AI-driven grade prediction to make academic performance feel more legible,
-                motivating, and actionable over time.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="detail__section">
-        <div class="detail__sectionLabel">Process</div>
-        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Dark, calm, and one accent color</h3>
           <p>
-            This project started from the challenge many students face when balancing assignments, study sessions,
-            deadlines, and long-term academic goals. Instead of treating planning as a static checklist, I designed TIMORA
-            as a more supportive system that combines organization, motivation, and feedback.
+            Students open a planner late at night and between classes. A dark interface with a single red
+            keeps the screens quiet. Red stands for energy and urgency, so it is used only for what needs action
+            now: today, the current session and the Start Working button.
           </p>
+          <h3 class="detail__subhead" style="margin-top:40px">A logo that is a clock</h3>
           <p>
-            Using Figma, I designed the full UI across multiple pages and states to create a cohesive product direction.
-            The final result focuses on making academic planning feel seamless: students can see deadlines clearly,
-            maintain study momentum, and better understand how effort may influence outcomes over time.
+            The name blends &ldquo;time&rdquo; with a soft ending, &ldquo;-ora&rdquo;. In the logo the letter T
+            doubles as the hour hand inside a clock face.
+          </p>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage--cover" src="reference/Timora-03.webp" alt="Overview of all Timora screens, including time picker, focus mode, task sheet and countdown">
+          </div>
+          <p class="detail__mediaNote">
+            The full screen set, including the time picker used to set session lengths.
           </p>
         </div>
       </section>
