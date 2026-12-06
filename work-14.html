@@ -54,7 +54,7 @@
             <div><dt>Role</dt><dd>Solo project: research, persona, user flows, onboarding, design system and every screen</dd></div>
             <div><dt>Time</dt><dd>IXD 4: Digital Products, Spring 2026</dd></div>
             <div><dt>Tools</dt><dd>Figma, Mobbin for pattern research</dd></div>
-            <div><dt>Outcome</dt><dd>High-fidelity Figma screens and interaction flows for the full journey: find a piece, prepare, follow the tutorial, check parts with AR, get help, and finish the build</dd></div>
+            <div><dt>Outcome</dt><dd>A mid-fidelity Figma prototype of the full journey, from finding a piece to finishing the build, designed around the product logic: which feature answers which user doubt, and why</dd></div>
           </dl>
         </div>
       </section>
@@ -101,65 +101,92 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">How It Works</div>
+        <div class="detail__sectionLabel">Product Logic</div>
         <div class="detail__sectionBody">
-          <ol class="detail__steps">
-            <li><b>Find</b><span>Search or browse by room and category to find your exact furniture model, with its size, material and step count.</span></li>
-            <li><b>Prepare</b><span>Before starting, see the estimated assembly time, every step, the total number of parts and the tools you need.</span></li>
-            <li><b>Build</b><span>Follow each step as a 3D animation. Pause, scrub the timeline, rotate the model, or switch to the AR camera to check a part.</span></li>
-            <li><b>Recover</b><span>If something goes wrong, pick what happened (missing part, parts don&rsquo;t fit, unsure about orientation) and get guided help.</span></li>
-            <li><b>Finish</b><span>Mark the build complete, add a photo, and share the same tutorial with a friend who bought the same piece.</span></li>
-          </ol>
+          <p>
+            Every feature in Built exists to answer one of the doubts from the research. I started from the
+            questions, not the screens, and only kept a feature if it answered one of them.
+          </p>
+          <table class="detail__table">
+            <thead>
+              <tr><th>The user&rsquo;s doubt</th><th>The feature that answers it</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Is this the right furniture model?</td><td>Search by room and category, with size, material and step count on every result</td></tr>
+              <tr><td>Do I have all the parts before I start?</td><td>A parts list grouped by type with counts, plus time, steps and tools up front</td></tr>
+              <tr><td>Is this the right part, facing the right way?</td><td>A 3D model of the current step to rotate, and an AR camera that matches the real part to the step</td></tr>
+              <tr><td>Did I miss a step? Something doesn&rsquo;t fit.</td><td>A step list with progress, and a help path that starts from the step you are on</td></tr>
+              <tr><td>Am I actually done?</td><td>A reminder when every step is checked but the build is still open</td></tr>
+            </tbody>
+          </table>
+          <h3 class="detail__subhead" style="margin-top:40px">Three objects, connected</h3>
+          <p>
+            I mapped the app as objects before drawing screens. <b>Furniture</b> owns a <b>Tutorial</b> and a
+            <b>3D Model</b>; the tutorial can open the 3D model at the current step. Because the three are linked,
+            the user can move between watching, exploring and checking without losing their place.
+          </p>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/built-objects.webp" alt="Object map: Furniture, Tutorial and 3D Model with their content, metadata, relationships and actions">
+          </div>
+          <p class="detail__mediaNote">
+            Object map. Yellow is content, pink is metadata, blue is a relationship to another object, green is
+            what the user can do.
+          </p>
         </div>
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Key Screens</div>
+        <div class="detail__sectionLabel">Key Flows</div>
         <div class="detail__sectionBody">
-
-          <h3 class="detail__subhead">Find the right model first</h3>
-          <div class="detail__mediaCard">
-            <img class="detail__mediaImage--cover" src="reference/built-find.webp" alt="Built home screen, chair search results, and the rocking chair detail page">
-          </div>
-          <p class="detail__mediaNote">
-            Home shows recent builds with their progress. Search results list size, material and step count on
-            every card, so you can confirm the model before you open the tutorial.
+          <p>
+            The screens are mid-fidelity on purpose: this stage was about getting the logic and the flows right.
+            Each flow below starts from one user doubt.
           </p>
 
-          <h3 class="detail__subhead" style="margin-top:40px">Know what you are in for</h3>
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;Is this the right model?&rdquo;</h3>
           <div class="detail__mediaCard">
-            <img class="detail__mediaImage--cover" src="reference/built-prepare.webp" alt="Steps overview with estimated time, and the full parts list grouped into panels, frames and fasteners">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/built-flow-find.webp" alt="Flow: home, search results for chair, rocking chair detail page">
           </div>
           <p class="detail__mediaNote">
-            The overview answers &ldquo;how long and how much&rdquo; before step one. The parts list groups pieces
-            into panels, frames and fasteners with counts, so you can check nothing is missing from the box.
+            Search or browse, then confirm the model on its detail page before opening the tutorial. Every result
+            already shows size, material and step count.
           </p>
 
-          <h3 class="detail__subhead" style="margin-top:40px">AR part check</h3>
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;Do I have everything I need?&rdquo;</h3>
           <div class="detail__mediaCard">
-            <img class="detail__mediaImage--cover" src="reference/built-ar.webp" alt="AR detection camera view, and a split view with the highlighted real part above the matching 3D part">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/built-flow-prepare.webp" alt="Flow: detail page to all parts list; steps overview to the first tutorial step">
           </div>
           <p class="detail__mediaNote">
-            Point the camera at your pieces. The matching part is highlighted in orange, with the same part from
-            the tutorial below it, so the real object and the instruction are compared side by side.
+            The parts list groups pieces into panels, frames and fasteners with counts. The overview shows the
+            estimated time, every step and the tools, then leads into step one.
           </p>
 
-          <h3 class="detail__subhead" style="margin-top:40px">Help without leaving the step</h3>
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;Is this the right part, facing the right way?&rdquo;</h3>
           <div class="detail__mediaCard">
-            <img class="detail__mediaImage--cover" src="reference/built-help.webp" alt="Problem menu over the tutorial, and the Identify your issue list">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/built-flow-ar.webp" alt="Flow: tutorial step, AR detection camera, detected part with 3D reference and timeline, back to tutorial">
           </div>
           <p class="detail__mediaNote">
-            Help opens as a sheet over the current step. Common problems are one tap away, and harder cases go to
-            an AI assistant chat where you can describe the issue and share photos.
+            From any step, the camera button opens AR. The matching part is highlighted in orange above the same
+            part from the tutorial; scrub the timeline to review the step, then go straight back to it. The first
+            time, the app asks for camera permission.
           </p>
 
-          <h3 class="detail__subhead" style="margin-top:40px">Closing the loop</h3>
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;Something doesn&rsquo;t fit.&rdquo;</h3>
           <div class="detail__mediaCard">
-            <img class="detail__mediaImage--cover" src="reference/built-finish.webp" alt="Lock screen notification, all steps completed, share your build, and build complete screens">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/built-flow-help.webp" alt="Flow: problem menu over the tutorial, identify your issue list, tell us what happened">
           </div>
           <p class="detail__mediaNote">
-            If every step is done but the build is still open, a notification asks you to mark it complete. Then
-            you can add a photo, share the build, and see your steps and time.
+            Help opens over the current step. Pick what went wrong; harder cases go to an AI assistant chat where
+            you can describe the issue and share photos.
+          </p>
+
+          <h3 class="detail__subhead" style="margin-top:40px">&ldquo;Am I done?&rdquo;</h3>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/built-flow-finish.webp" alt="Flow: lock screen notification, all steps completed, share your build, build complete">
+          </div>
+          <p class="detail__mediaNote">
+            If every step is checked but the build is still open, a notification asks you to mark it complete.
+            Then add a photo, share the build, or send the same tutorial to a friend who bought the same piece.
           </p>
         </div>
       </section>
@@ -173,23 +200,26 @@
             step stay the same; only the mode changes, and the same button brings you back. Exploring feels like
             a quick zoom in for understanding, not a separate feature to learn.
           </p>
-          <h3 class="detail__subhead" style="margin-top:40px">Context first, for onboarding</h3>
+          <h3 class="detail__subhead" style="margin-top:40px">What to show first: context or the current step</h3>
           <p>
-            I compared two layouts for the tutorial entry. An <b>efficiency</b> layout shows the current step first,
-            which helps returning users jump back in. A <b>context</b> layout shows the whole process, parts and
-            difficulty first, which teaches a new user how the build fits together without extra instructions.
-            I led with context on the overview, and kept progress visible for returning users.
+            I compared two orders for the same content. <b>Efficiency</b> shows the current step and progress first,
+            so a returning user can jump straight back in. <b>Context</b> shows the whole process, parts and
+            difficulty first, so a new user understands how the build fits together without extra instructions.
+            The overview leads with context, and progress stays visible for returning users.
           </p>
+          <div class="detail__mediaCard">
+            <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/built-hierarchy.webp" alt="Comparison of an efficiency hierarchy and a context hierarchy for the tutorial content">
+          </div>
           <h3 class="detail__subhead" style="margin-top:40px">A profile that grows with the user</h3>
           <p>
-            The profile page is designed in three stages: empty on the first day, early usage after a week or
-            two, and long-term usage after months, with tutorials completed, parts assembled and build time.
+            The profile page is planned in three stages: empty on the first day, early usage after a week or two,
+            and long-term usage after months, with tutorials completed, parts assembled and build time.
           </p>
-          <h3 class="detail__subhead" style="margin-top:40px">A calm system with one action color</h3>
+          <h3 class="detail__subhead" style="margin-top:40px">A simple system to keep the focus on logic</h3>
           <p>
-            A light gray background, white cards and one blue (#3A6FF7) for the main action on each screen, with
-            orange (#FFA268) saved for what the camera detects. I also built a shared icon set, type scale and
-            components (search bar, alert, share panel) so every flow uses the same parts.
+            Light gray background, white cards, one blue (#3A6FF7) for the main action on each screen, and orange
+            (#FFA268) only for what the camera detects. A shared icon set, type scale and a few components keep
+            every flow consistent while the product is still being shaped.
           </p>
         </div>
       </section>
