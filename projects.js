@@ -61,9 +61,17 @@ const PROJECTS = [
     work: "work-7.html"
   },
   {
+    top: "Built",
+    bottom: "Furniture Assembly App - 3D & AR Guidance - Figma",
+    meta: "6 - UI/UX Design",
+    bg: "#3e4f6b",
+    img: "reference/built-cover.webp",
+    work: "work-14.html"
+  },
+  {
     top: "TIMORA",
     bottom: "Academic Planning App - Figma - UI Design",
-    meta: "6 - UI/UX Design",
+    meta: "7 - UI/UX Design",
     bg: "#fad9b9",
     img: "reference/Timora-00.webp",
     work: "work-6.html"
@@ -71,7 +79,7 @@ const PROJECTS = [
   {
     top: "Forkcast",
     bottom: "Dish-Focused Discovery - HTML - CSS - JavaScript",
-    meta: "7 - UI/UX Design",
+    meta: "8 - UI/UX Design",
     bg: "#b8736a",
     img: "reference/Kitchen1.webp",
     work: "work-5.html"
@@ -79,7 +87,7 @@ const PROJECTS = [
   {
     top: "Duck Puzzle Adventure",
     bottom: "Puzzle Logic - Unity - Level Design",
-    meta: "8 - Game Design",
+    meta: "9 - Game Design",
     bg: "#8fa66d",
     img: "reference/duck.webp",
     work: "work-10.html"
@@ -87,7 +95,7 @@ const PROJECTS = [
   {
     top: "Split-Screen Racing",
     bottom: "Gaming Logic - Unity - Level Design",
-    meta: "9 - Game Design",
+    meta: "10 - Game Design",
     bg: "#eea771",
     img: "reference/Car.webp",
     work: "work-9.html"
@@ -95,7 +103,7 @@ const PROJECTS = [
   {
     top: "Creative Coding",
     bottom: "Air Battle - Fish Pond - Interactive Sky - p5.js",
-    meta: "10 - Creative Coding",
+    meta: "11 - Creative Coding",
     bg: "#6394d4",
     img: "reference/air.png",
     work: "work-13.html"
