@@ -1688,3 +1688,46 @@ body.cv-page{
 .detail__mediaCard--spaced{
   margin-top:40px;
 }
+
+/* ---------- work page type scale ----------
+   Based on reading research (body 18px+ for comprehension, 45–75 characters
+   per line) and a ~1.25 step scale. Kept last so it wins over earlier rules.
+   Title 64–76 · subhead 26 · question 22–24 · lead 20 · body 18 · caption 14 · label 12 */
+
+.detail__title{
+  font-size:clamp(40px, 5.4vw, 76px);
+  line-height:1.08;
+  max-width:11ch;
+}
+
+.detail__lead{
+  font-size:clamp(16px, 1.4vw, 20px);
+  line-height:1.55;
+}
+
+.detail__subhead{
+  font-size:clamp(21px, 1.9vw, 26px);
+}
+
+.detail__question{
+  font-size:clamp(19px, 1.65vw, 24px) !important;
+}
+
+.detail__sectionBody p{
+  font-size:clamp(16px, 1.25vw, 18px);
+  line-height:1.65;
+  letter-spacing:-0.01em;
+}
+
+/* keep reading lines around 60–70 characters; media stays full width */
+.detail__sectionBody > p,
+.detail__sectionBody > .detail__subhead,
+.detail__sectionBody > .detail__question,
+.detail__sectionBody > ul,
+.detail__sectionBody > ol{
+  max-width:680px;
+}
+
+@media (max-width: 640px){
+  .detail__sectionBody p{ font-size:16.5px; line-height:1.6; }
+}
