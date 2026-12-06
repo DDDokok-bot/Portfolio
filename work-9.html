@@ -51,7 +51,8 @@
         <div class="detail__sectionLabel">At a Glance</div>
         <div class="detail__sectionBody">
           <dl class="detail__facts">
-            <div><dt>Role</dt><dd>Track layout, obstacles and race flow, built in Unity</dd></div>
+            <div><dt>Role</dt><dd>Solo project: track layout, obstacles and race flow, built in Unity</dd></div>
+            <div><dt>Time</dt><dd>Interactive Prototyping 1, Spring 2025</dd></div>
             <div><dt>What</dt><dd>A split-screen racing game for two players: car select, separate lanes, a merge, one finish line</dd></div>
             <div><dt>Tools</dt><dd>Unity</dd></div>
             <div><dt>Outcome</dt><dd>A playable build from car select to the winner screen, shown in the demos below</dd></div>
@@ -66,10 +67,10 @@
             How do you keep two players competing when, for most of the race, they are not on the same road?
           </p>
           <p>
-            Split screen already shows both players at once, so each one can glance at how the other is doing.
-            I used that: the race starts on <b>two parallel lanes</b>, where each player deals with their own
-            obstacles, and only brings them onto <b>one shared track</b> near the end, when the gap between
-            them finally matters.
+            Two players racing on <b>separate lanes</b> are really just playing side by side: each one only
+            watches their own road, so it hardly feels like a race. I kept the lanes apart at the start, then
+            <b>merged them into one track</b> near the end. From that point the rival&rsquo;s car shows up on
+            your own screen, and the last stretch becomes a real head-to-head.
           </p>
         </div>
       </section>
@@ -160,7 +161,7 @@
                 <img class="detail__mediaImage--cover" src="reference/race-merge.webp" alt="Split screen: in both halves, two cars drive on the same curved orange track by the sea">
               </div>
               <h3>The merge</h3>
-              <p>After the merge, each player can see the other car on their own screen. The race becomes about position.</p>
+              <p>After the merge, the rival<p>After the merge, each player can see the other car on their own screen. The race becomes about position.</p>rsquo;s car appears on your own screen. This is where the race starts to feel like a real contest.</p>
             </article>
             <article class="detail__infoCard">
               <div class="detail__mediaCard" style="margin-bottom:16px">
@@ -176,16 +177,12 @@
       <section class="detail__section">
         <div class="detail__sectionLabel">Design Choices</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">Apart first, together last</h3>
+          <h3 class="detail__subhead">Seeing the rival is what makes it a race</h3>
           <p>
-            If both cars share the road from the start, one early crash can decide the race. Separate lanes let
-            each player recover from their own mistakes, and the merge brings the competition back at the point
-            where it is most exciting.
-          </p>
-          <h3 class="detail__subhead" style="margin-top:40px">The split screen is the scoreboard</h3>
-          <p>
-            There is no ranking bar or lap counter. Because both halves are always visible, each player can read
-            the other&rsquo;s progress directly from the other half of the screen.
+            In pure split screen, each player stays inside their own half and the sense of competition is weak.
+            The merge changes that: the other car appears right in front of you, on your own screen, so you can
+            see exactly who is ahead. That moment is what pulls both players in and makes the finish feel
+            contested.
           </p>
           <h3 class="detail__subhead" style="margin-top:40px">Obstacles test control, not only speed</h3>
           <p>
