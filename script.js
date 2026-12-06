@@ -85,6 +85,8 @@ const stamps = data.map((item, idx) => {
   img.className = "stamp__img";
   img.src = item.img;
   img.alt = "";
+  // optional framing for wide images, e.g. "82% 50%"; the open/close transition animates to/from it
+  if (item.pos) img.style.objectPosition = item.pos;
 
   inner.appendChild(img);
   stamp.appendChild(inner);
@@ -259,24 +261,26 @@ function setTransitionBox(box, opacity = 1){
 }
 
 /* Shows the overlay image at `from` with no animation. */
-function coverWith(imgSrc, from){
+function coverWith(imgSrc, from, objPos = "50% 50%"){
   isTransitioning = true;
   transition.classList.add("is-on");
   transitionImg.src = imgSrc;
+  transitionImg.style.objectPosition = objPos;
   transitionImg.style.transition = "none";
   setTransitionBox(from);
 }
 
 /* Animates the overlay image from `from` to `to`, then calls done. */
-function flyImage(imgSrc, from, to, dur, done){
-  coverWith(imgSrc, from);
+function flyImage(imgSrc, from, to, dur, done, posFrom = "50% 50%", posTo = "50% 50%"){
+  coverWith(imgSrc, from, posFrom);
 
   requestAnimationFrame(() => {
-    transitionImg.style.transition = ["left", "top", "width", "height", "border-radius"]
+    transitionImg.style.transition = ["left", "top", "width", "height", "border-radius", "object-position"]
       .map(p => `${p} ${dur}ms ${EASE}`)
       .concat(`opacity ${dur}ms ease`)
       .join(", ");
     setTransitionBox(to);
+    transitionImg.style.objectPosition = posTo;
 
     setTimeout(() => done?.(), dur + 40);
   });
@@ -319,7 +323,7 @@ function onStampClick(e){
 
   flyImage(imgSrc, from, fullscreenBox(), OPEN_MS, () => {
     window.location.href = workUrl;
-  });
+  }, data[idx].pos, "50% 50%");
 }
 stamps.forEach(st => st.addEventListener("click", onStampClick));
 
@@ -350,7 +354,7 @@ function tryPlayEntry(key, coverImmediately){
         endTransition();
         return;
       }
-      flyImage(imgSrc, fullscreenBox(), to, CLOSE_MS, endTransition);
+      flyImage(imgSrc, fullscreenBox(), to, CLOSE_MS, endTransition, "50% 50%", data[idx].pos);
     });
   });
 

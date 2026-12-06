@@ -73,7 +73,8 @@ const PROJECTS = [
     bottom: "Dish-Focused Discovery - HTML - CSS - JavaScript",
     meta: "7 - UI/UX Design",
     bg: "#b8736a",
-    img: "reference/forkcast-cover.webp",
+    img: "reference/forkcast-hero.webp",
+    pos: "82% 50%",
     work: "work-5.html"
   },
   {
