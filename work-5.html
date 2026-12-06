@@ -51,9 +51,10 @@
         <div class="detail__sectionLabel">At a Glance</div>
         <div class="detail__sectionBody">
           <dl class="detail__facts">
-            <div><dt>Role</dt><dd>Concept, user flow, page design and front-end build</dd></div>
-            <div><dt>Tools</dt><dd>HTML, CSS, JavaScript</dd></div>
-            <div><dt>Outcome</dt><dd>A working, clickable website: home, search, restaurant page, dish page with photo reviews, and a write-a-review form, filled with sample data</dd></div>
+            <div><dt>Role</dt><dd>Solo project: concept, user flow, page design and front-end build</dd></div>
+            <div><dt>Time</dt><dd>Interactive Prototyping 2, Summer 2025</dd></div>
+            <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Visual Studio Code</dd></div>
+            <div><dt>Outcome</dt><dd>A clickable front-end website prototype: home, search, restaurant page, dish page with photo reviews, and a write-a-review form, filled with sample data</dd></div>
           </dl>
         </div>
       </section>
@@ -67,7 +68,8 @@
           <p>
             The project started with one question: when people search for food, are they really looking for a
             restaurant, or for a specific dish they want to eat? A 4.5-star restaurant can still have a dish
-            that is not worth ordering, and its reviews mix the food, the service and the parking into one score.
+            that is not worth ordering. If you already want a burger, the restaurant&rsquo;s overall score is only a
+            first hint: you still have to open the menu and dig through reviews to find out which burger is good.
             Forkcast moves the rating <b>down to the dish</b>, so every page answers &ldquo;what should I
             eat?&rdquo; before &ldquo;where should I go?&rdquo;.
           </p>
@@ -78,7 +80,10 @@
         <div class="detail__sectionLabel">Product Logic</div>
         <div class="detail__sectionBody">
           <p>
-            Each page answers one question a hungry person has, in the order they ask it.
+            Each page answers one question a hungry person has, in the order they ask it. The restaurant still matters,
+            for the location, the menu and other dishes to try, but the dish becomes a direct way in, and every
+            rating and review points at a specific dish. Home keeps two starting points, because some people
+            start from what they want to eat and others from where they are.
           </p>
           <table class="detail__table">
             <thead>
@@ -99,7 +104,7 @@
         <div class="detail__sectionLabel">Key Flows</div>
         <div class="detail__sectionBody">
           <p>
-            Forkcast is built as a real website, not a static mockup, so every flow below can be clicked through.
+            Forkcast is a front-end prototype I coded myself, not a static mockup, so every flow below can be clicked through.
             Restaurants, dishes and reviews are sample data.
           </p>
 
@@ -137,8 +142,10 @@
             <img class="detail__mediaImage detail__mediaImage--natural" loading="lazy" src="reference/forkcast-review-form.webp" alt="Write a review form: select a dish, upload photos, rating from 0.0 to 5.0, comments" style="max-width:520px;margin:0 auto">
           </div>
           <p class="detail__mediaNote">
-            The review form asks for the dish first, then a photo, a rating and a comment. This is what keeps the
-            whole system dish-level: a review cannot exist without a dish.
+            The review form asks for the dish first, then a photo, a rating from 0.0 to 5.0 and a comment, so a
+            review cannot exist without a dish. The rule I set while building it: from a restaurant page you
+            choose the dish, but on a dish&rsquo;s own page the dish is already decided, so the form keeps only
+            that dish and the page remembers what you are reviewing.
           </p>
         </div>
       </section>
