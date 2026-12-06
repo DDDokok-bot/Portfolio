@@ -47,6 +47,7 @@ const PROJECTS = [
     area: "Spatial & XR",
     bg: "#26242a",
     img: "reference/AR4.webp",
+    pos: "54% 50%",
     work: "work-11.html"
   },
   {

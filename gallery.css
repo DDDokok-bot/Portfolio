@@ -184,3 +184,15 @@ body{ font-family: var(--font-sans); }
   .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 30px); }
   .bigtype__bottom .meta{ margin-top:10px; }
 }
+
+/* counter sits fixed at the bottom of the screen, like the direction bar at the top */
+.bigtype__bottom .meta{
+  position:fixed;
+  left:0; right:0;
+  bottom:28px;
+  margin:0;
+  text-align:center;
+}
+@media (max-height: 820px){
+  .bigtype__bottom .meta{ bottom:16px; margin:0; }
+}
