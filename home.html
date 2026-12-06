@@ -4,13 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Diagonal Gallery (Loop)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
 </head>
 <body>
 
 <header class="topbar">
   <button class="topbar__btn" onclick="window.location.href='index.html'">HOME</button>
-  <div class="topbar__center">ALL</div>
+  <nav class="areas" id="areas" aria-label="Filter by direction"></nav>
   <button class="topbar__btn" onclick="window.location.href='cv.html'">ABOUT</button>
 </header>
 
@@ -18,97 +22,30 @@
   <div class="transition" id="transition" aria-hidden="true">
     <img class="transition__img" id="transitionImg" alt="">
   </div>
-  
 
   <div class="paper"></div>
 
   <div class="bigtype">
     <div id="title-top"></div>
-    <div id="title-bottom"></div>
+    <div class="bigtype__bottom">
+      <div id="title-bottom"></div>
+      <div id="title-tags"></div>
+      <div class="meta" id="meta"></div>
+    </div>
   </div>
 
   <svg class="route" viewBox="0 0 260 800">
     <path class="route__path"
-      d="M40,80 C120,160 30,260 130,340 C230,420 80,520 160,600 C230,660 140,720 200,780" />
+      d="M130,0 L130,90 L118,110 L146,140 L104,170 L152,196 L124,214 L130,230 L130,330 L122,344 L140,362 L112,384 L148,402 L130,420 L130,520 L116,540 L156,566 L98,596 L150,622 L124,640 L130,656 L130,800" />
   </svg>
 
   <div class="world" id="world">
-    <article class="stamp" data-idx="0" data-work="index.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/main.jpg" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="1" data-work="work-8.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/map.png" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="2" data-work="work-11.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/AR4.png" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="3" data-work="work-9.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/Car.png" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="4" data-work="work-10.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/duck.png" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="5" data-work="work-4.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/flower.jpg" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="6" data-work="work-6.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/Timora-00.jpg" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="7" data-work="work-5.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/Kitchen1.png" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="8" data-work="work-7.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/voice1.JPEG" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="9" data-work="work-3.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/air.png" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="10" data-work="work-1.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/fish.png" alt="">
-      </div>
-    </article>
-
-    <article class="stamp" data-idx="11" data-work="work-2.html">
-      <div class="stamp__inner">
-        <img class="stamp__img" src="reference/Edge of Light.png" alt="">
-      </div>
-    </article>
+    <!-- cards are generated from projects.js -->
   </div>
 
-  <div class="meta" id="meta"></div>
 </main>
 
+<script src="projects.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

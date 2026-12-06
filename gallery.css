@@ -1,0 +1,186 @@
+/*
+  Gallery (home.html) type and navigation.
+  Loaded after style.css. Goal: a reviewer can tell in 2-3 seconds
+  what each project is and which direction it belongs to.
+*/
+
+:root{
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body{ font-family: var(--font-sans); }
+
+.topbar__btn{
+  font-family: var(--font-mono);
+  font-weight:500;
+  font-size:12px;
+  letter-spacing:.08em;
+  cursor:pointer;
+}
+
+/* ---------- direction filter ---------- */
+
+.areas{
+  pointer-events:auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+  max-width:calc(100% - 240px);
+}
+
+.areas__btn{
+  font-family: var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.82);
+  background:rgba(0,0,0,.10);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+  padding:7px 12px;
+  cursor:pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.areas__btn:hover{ border-color:rgba(255,255,255,.7); }
+
+.areas__btn.is-on{
+  background:rgba(255,255,255,.92);
+  color:rgba(0,0,0,.82);
+  border-color:transparent;
+}
+
+/* ---------- titles ---------- */
+
+#title-top,
+#title-bottom{
+  font-family: var(--font-sans);
+  text-shadow: 0 2px 14px rgba(0,0,0,.18);
+}
+
+#title-top{
+  font-weight:800;
+  line-height:1.02;
+  letter-spacing:-.01em;
+  opacity:.92;
+}
+
+.bigtype__bottom{
+  width:min(92vw, 1100px);
+  margin:0 auto 36px;
+  text-align:center;
+}
+
+/* the hook: one plain sentence, readable at a glance */
+#title-bottom{
+  width:auto;
+  max-width:860px;
+  text-wrap:balance;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  margin:0;
+  font-weight:600;
+  text-transform:none;
+  letter-spacing:-.005em;
+  line-height:1.2;
+  font-size:clamp(20px, 2.1vw, 32px);
+  opacity:.95;
+}
+
+#title-tags{
+  margin-top:12px;
+  font-family: var(--font-mono);
+  font-size:clamp(11px, .9vw, 13px);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.78);
+}
+
+#title-tags.title-in-bottom{ animation-delay:80ms; }
+
+@keyframes titleInFromLeft {
+  from { transform: translateX(-110vw); opacity:0; }
+  to   { transform: translateX(0); opacity:.95; }
+}
+
+.meta{
+  font-family: var(--font-mono);
+  color:rgba(255,255,255,.7);
+  letter-spacing:.14em;
+}
+
+/* ---------- signal line ---------- */
+
+.route{ opacity:.5; }
+
+.route__path{
+  stroke: rgba(255,255,255,.55);
+  stroke-width:3;
+  stroke-linejoin:round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: signalDraw 2.4s cubic-bezier(.4,.1,.2,1) .3s forwards;
+}
+
+@keyframes signalDraw { to { stroke-dashoffset: 0; } }
+
+/* ---------- smaller screens ---------- */
+
+@media (min-width: 1000px) and (max-width: 1700px) and (max-height: 1050px){
+  #title-bottom{ font-size:clamp(18px, 1.8vw, 26px); }
+  .bigtype__bottom{ margin-bottom:22px; }
+}
+
+@media (max-width: 1100px){
+  .areas{ display:none; }
+}
+
+@media (max-width: 640px){
+  #title-bottom{ font-size:17px; }
+  #title-tags{ font-size:10px; margin-top:8px; }
+  .bigtype__bottom{ margin-bottom:12px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .route__path{ animation:none; stroke-dashoffset:0; }
+}
+
+/* ---------- titles sit right above / below the focused card ---------- */
+
+.bigtype{ display:block; padding:0; }
+
+#title-top{
+  position:absolute;
+  left:0; right:0;
+  bottom:calc(100% - var(--card-top, 30vh) + 48px);
+  margin:0 auto;
+}
+
+.bigtype__bottom{
+  position:absolute;
+  left:0; right:0;
+  top:calc(var(--card-bottom, 70vh) + 44px);
+  margin:0 auto;
+}
+
+@media (max-width: 640px){
+  #title-top{ bottom:calc(100% - var(--card-top, 30vh) + 28px); }
+  .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 26px); }
+}
+
+/* counter follows the tag line so it can never overlap it */
+.bigtype__bottom .meta{
+  position:static;
+  margin-top:14px;
+}
+
+/* short laptop screens: lift the card a little and tighten the gaps */
+@media (min-width: 641px) and (max-height: 820px){
+  .world{ top:48%; }
+  #title-top{ bottom:calc(100% - var(--card-top, 30vh) + 36px); }
+  .bigtype__bottom{ top:calc(var(--card-bottom, 70vh) + 30px); }
+  .bigtype__bottom .meta{ margin-top:10px; }
+}
