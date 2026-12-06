@@ -51,11 +51,12 @@
         <div class="detail__sectionLabel">Why</div>
         <div class="detail__sectionBody">
           <p>
-            Most objects wait for a button. A flower reacts to the world by itself. I wanted a small machine that
-            could take direction from a person's hand, and from its surroundings when no one is steering it.
+            A flower opens in sunlight; a mimosa folds when you touch it. Plants answer what happens around them
+            without being told. This flower, built from a motor and printed parts, tries to do the same: a finger
+            gives it a direct command, and the light in the room lets it respond on its own.
           </p>
           <p class="detail__question">
-            Can one object listen to both a hand and the light in the room, and know which one to follow?
+            Can a machine respond like a plant, to the person in front of it and to the light around it?
           </p>
         </div>
       </section>
@@ -64,9 +65,9 @@
         <div class="detail__sectionLabel">Project Info</div>
         <div class="detail__sectionBody">
           <dl class="detail__facts">
-            <div><dt>Course</dt><dd>TBD</dd></div>
-            <div><dt>Time</dt><dd>TBD</dd></div>
-            <div><dt>Role</dt><dd>TBD</dd></div>
+            <div><dt>Course</dt><dd>Immersion Technologies Lab, ArtCenter</dd></div>
+            <div><dt>Time</dt><dd>Fall 2025</dd></div>
+            <div><dt>Role</dt><dd>Solo: control code, Rhino modeling, 3D printing, testing and iteration</dd></div>
             <div><dt>Tools</dt><dd>ESP32, servo, light sensor, Python, Arduino, Rhino, 3D printing</dd></div>
           </dl>
         </div>
@@ -113,8 +114,8 @@
             <article class="detail__infoCard">
               <h3>Ambient light</h3>
               <p>
-                A light sensor on the ESP32 maps brightness to the petals: dim light (about 200 lux) keeps it
-                closed, bright light (about 2000 lux) opens it fully.
+                A light sensor reads the room: in the dark (200 lux or less) the petals close, in bright light
+                (2000 lux or more) they open fully.
               </p>
             </article>
 
@@ -139,7 +140,7 @@
           <h3 class="detail__subhead">A flower pot that hides a motor</h3>
           <p>
             I modeled the flower in Rhino and 3D printed every part. The pot holds the servo and wiring, and a
-            gear ring above it turns the petals together.
+            central gear above it turns all the petals together.
           </p>
 
           <div class="detail__grid">
@@ -172,17 +173,22 @@
               </div>
             </div>
           </div>
-          <p class="detail__mediaNote">Left to right: the Rhino model exploded into layers, the printed parts before assembly, and the gear ring that drives the petals.</p>
+          <p class="detail__mediaNote">Left to right: the Rhino model exploded into layers, the printed parts before assembly, and the gears that drive the petals.</p>
         </div>
       </section>
 
       <section class="detail__section">
         <div class="detail__sectionLabel">Iteration & Result</div>
         <div class="detail__sectionBody">
-          <h3 class="detail__subhead">Printed, tested, reprinted</h3>
+          <h3 class="detail__subhead">The motion looked right, then the joints broke</h3>
           <p>
-            Petals and gears were printed, tested and adjusted many times until they moved reliably and fit
-            together inside the pot.
+            I spent most of my effort tuning the control code so the petals would open and close naturally. In
+            testing, almost every petal joint broke: each petal has weight, and the joints could not carry it
+            through repeated opening and closing. Petals and gears were reprinted and adjusted to fit and move
+            more reliably.
+          </p>
+          <p>
+            The lesson: test the code and the physical load together from the start, not one after the other.
           </p>
 
           <div class="detail__grid">

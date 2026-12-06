@@ -672,7 +672,7 @@ body.detail-page{
 .detail__title{
   margin:0;
   font-size:clamp(44px, 8vw, 110px);
-  line-height:.92;
+  line-height:1.12;
   font-weight:900;
   letter-spacing:-0.03em;
   text-wrap:balance;
@@ -1285,7 +1285,7 @@ body.cv-page{
   .detail__title{
     max-width:none;
     font-size:clamp(40px, 12vw, 72px);
-    line-height:.94;
+    line-height:1.12;
   }
 
   .detail__lead{
