@@ -1034,7 +1034,7 @@ body.cv-page{
 }
 
 .cv__role{
-  margin:8px 0 0;
+  margin:14px 0 0;
   font-size:20px;
   line-height:1.3;
   font-weight:700;
@@ -1209,7 +1209,7 @@ body.cv-page{
 
   .cv__role{
     font-size:18px;
-    margin-top:4px;
+    margin-top:8px;
   }
 
   .cv__intro{
