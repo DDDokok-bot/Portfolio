@@ -196,6 +196,10 @@ function applyLayout(pValue, force = false){
 /* Writes the focused card's top/bottom edge (px) to CSS vars used by gallery.css. */
 function placeTitles(){
   const L = getLayout();
+  // keep the focused card short enough that title, hook, tags and counter all fit on wide-but-short windows
+  const reserve = L === LAYOUTS.large ? 560 : L === LAYOUTS.medium ? 430 : 330;
+  const root0 = document.documentElement.style;
+  root0.setProperty("--card-max-w", `${Math.max(200, Math.round((window.innerHeight - reserve) * 0.75 / L.focusScale))}px`);
   const card = stamps[0];
   if (!card) return;
   const h = card.offsetHeight * L.focusScale;

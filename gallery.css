@@ -196,3 +196,6 @@ body{ font-family: var(--font-sans); }
 @media (max-height: 820px){
   .bigtype__bottom .meta{ bottom:16px; margin:0; }
 }
+
+/* cap the card by screen height too (value set in script.js), so short windows don't push text off screen */
+.stamp{ max-width:var(--card-max-w, none); }
