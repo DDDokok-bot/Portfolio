@@ -245,27 +245,26 @@ body.grid-page{
 
 .tile:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 
-/* ---------- phones: one project at a time (grid.js adds .is-touch) ---------- */
+/* ---------- phones: one project open at a time (grid.js adds .is-touch) ---------- */
 
-html.is-touch{ scroll-snap-type:y mandatory; }
-.is-touch .intro{ scroll-snap-align:start; }
-.is-touch .tile{ scroll-snap-align:center; scroll-snap-stop:always; }
-/* room so the first and last projects can reach the middle of the screen */
-.is-touch .gwrap{ padding-bottom:50vh; }
-
-/* the middle project grows (transform set per frame in grid.js); the text keeps its size */
+/* tiles are placed by grid.js; the open one spans both columns and the rest re-flow */
+.is-touch .feed{ display:block; position:relative; }
 .is-touch .tile{
-  transition:box-shadow 260ms ease;   /* transform and opacity follow the finger, no easing */
-  will-change:transform;
+  position:absolute;
+  left:0; top:0;
+  transform-origin:0 0;
 }
-.is-touch .tile__info{ opacity:var(--open, 0); transition:none; }
-.is-touch .tile__info{ padding:calc(16px * var(--unzoom, 1)); }
-.is-touch .tile__title{ font-size:calc(19px * var(--unzoom, 1)); transform:none; }
-.is-touch .tile__tags{
-  font-size:calc(10px * var(--unzoom, 1));
-  margin-top:calc(6px * var(--unzoom, 1));
-  transform:none;
+.is-touch .feed.is-animating .tile{
+  transition:
+    transform 520ms cubic-bezier(.2,.8,.2,1),
+    width 520ms cubic-bezier(.2,.8,.2,1),
+    height 520ms cubic-bezier(.2,.8,.2,1),
+    opacity 300ms ease, filter 300ms ease;
 }
+.is-touch .tile__img{ width:100%; height:100%; object-fit:cover; }
+/* room so the last project can reach the middle of the screen */
+.is-touch .gwrap{ padding-bottom:45vh; }
+.is-touch .tile__info{ transition-delay:200ms; }
 
 /* ---------- smaller screens ---------- */
 
