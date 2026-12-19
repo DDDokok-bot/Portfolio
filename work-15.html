@@ -84,7 +84,7 @@
         <div class="detail__sectionLabel">Live Scene</div>
         <div class="detail__sectionBody">
           <div class="detail__mediaCard detail__game" id="wbGame">
-            <!-- Live Unity web build (desktop). Phones keep the cover image; see the script at the bottom. -->
+            <!-- Live Unity web build: mouse and touch dragging. -->
             <div class="detail__gameFrame" data-src="play/windowbreeze/index.html">
               <img class="detail__mediaImage--cover" src="reference/windowbreeze-cover.webp"
                 alt="The window scene: yellow and blue sheer curtains over a sunlit hillside town and sea, with a bright gap between the yellow and right blue curtain">
@@ -92,7 +92,7 @@
           </div>
           <p class="detail__mediaNote">
             The scene runs on its own: the wind keeps moving the curtains and the gap keeps opening and closing.
-            Drag a curtain with the mouse to open the view; let go and it swings back.
+            Drag a curtain with the mouse or a finger to open the view; let go and it swings back.
           </p>
         </div>
       </section>
@@ -217,8 +217,6 @@
     var frame = document.querySelector("#wbGame .detail__gameFrame");
     var src = frame && frame.dataset.src;
     if (!src) return;
-    // The build is a ~49 MB desktop (mouse) version: keep the still image on phones and tablets.
-    if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) return;
     var iframe = document.createElement("iframe");
     iframe.src = src;
     iframe.title = "WindowBreeze live scene";
