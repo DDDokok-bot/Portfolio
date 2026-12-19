@@ -1,6 +1,6 @@
 /*
   Grid mode (grid.html): an image-only feed, one picture per project at its
-  own shape. It shares the gallery's language: the paper texture, the
+  own shape. It shares the gallery's language: the
   card corners and shadow, the hook + mono tag type, and
   the page colour that turns to the project in focus (lighter here than in
   the gallery). Content lives in projects.js.
@@ -30,17 +30,13 @@ body.grid-page{
   transition:background-color 600ms ease;
 }
 
-/* the gallery's paper texture, a little lighter */
-.paper{
+/* background: a sparse dot matrix, like a touch / pressure sensor.
+   Dots near the cursor or finger swell (dots.js), a small nod to the input work. */
+.dots{
   position:fixed;
   inset:0;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(0,0,0,.05), transparent 55%),
-    radial-gradient(circle at 80% 30%, rgba(0,0,0,.04), transparent 60%),
-    radial-gradient(circle at 40% 80%, rgba(0,0,0,.05), transparent 55%),
-    repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 2px, transparent 2px 7px);
-  mix-blend-mode:multiply;
+  width:100%;
+  height:100%;
   pointer-events:none;
   z-index:0;
 }
