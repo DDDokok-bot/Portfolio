@@ -1179,7 +1179,8 @@ body.cv-page{
 
 @media (max-width: 900px){
   .cv__hero{
-    padding-top:22px;
+    /* Clear the fixed BACK button so it never sits on the eyebrow. */
+    padding-top:76px;
   }
 
   .cv__heroInner{
@@ -1759,6 +1760,10 @@ body.cv-page{
   width:100%;
   aspect-ratio:16 / 9;
   overflow:hidden;
+}
+/* Breathing room between the live scene and its caption. */
+.detail__game + .detail__mediaNote{
+  margin-top:28px;
 }
 .detail__gameFrame > img,
 .detail__gameFrame > iframe{
