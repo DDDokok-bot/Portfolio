@@ -69,7 +69,7 @@ function applyFocus(el, bg){
 if (!canHover && "IntersectionObserver" in window) {
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) setBg(tiles.find(t => t.el === e.target)?.bg);
+      if (e.isIntersecting && window.scrollY >= 80) setBg(tiles.find(t => t.el === e.target)?.bg);
     });
   }, { rootMargin: "-50% 0px -50% 0px" });
   tiles.forEach(t => io.observe(t.el));
