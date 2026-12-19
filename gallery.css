@@ -240,45 +240,5 @@ body{ font-family: var(--font-sans); }
 /* cap the card by screen height too (value set in script.js), so short windows don't push text off screen */
 .stamp{ max-width:var(--card-max-w, none); }
 
-/* ---------- quiet theme, shared with grid mode (grid.css) ----------
-   One calm paper base for both modes. Each project's colour stays only
-   as a light tint of the page, so it still shifts as you browse. */
-
-:root{
-  --paper:#efeee9;
-  --ink:#161616;
-  --inkSoft:rgba(22,22,22,.52);
-  --tint:12%;
-}
-
-.stage{
-  background:color-mix(in srgb, var(--bg) var(--tint), var(--paper));
-  transition:background-color 600ms ease;
-}
-
-/* graph paper: the same fine grid sits under both modes */
-.paper{
-  background-image:
-    linear-gradient(rgba(0,0,0,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,.045) 1px, transparent 1px);
-  background-size:28px 28px;
-  mix-blend-mode:multiply;
-}
-
-#title-top,
-#title-bottom{ color:var(--ink); text-shadow:none; }
-#title-top{ opacity:1; }
-#title-tags,
-.meta{ color:var(--inkSoft); }
-
-/* signal line: dark ink, moved to the right so the category column has the left side */
-.route{ left:auto; right:clamp(14px, 4vw, 56px); opacity:.6; }
-.route__path{ stroke:rgba(0,0,0,.32); }
-
-.areas__btn{
-  color:rgba(0,0,0,.62);
-  background:rgba(255,255,255,.35);
-  border-color:rgba(0,0,0,.14);
-}
-.areas__btn:hover{ border-color:rgba(0,0,0,.45); color:var(--ink); }
-.areas__btn.is-on{ background:var(--ink); color:#fff; border-color:transparent; }
+/* signal line sits on the right, so the category column has the left side */
+.route{ left:auto; right:clamp(14px, 4vw, 56px); }

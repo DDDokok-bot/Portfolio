@@ -1,8 +1,9 @@
 /*
   Grid mode (grid.html): an image-only feed, one picture per project at its
-  own shape. It shares the gallery's language: the graph-paper base, the
-  signal line, the card corners and shadow, mono tags, and a light tint of
-  the project in focus. Content lives in projects.js.
+  own shape. It shares the gallery's language: the paper texture, the
+  signal line, the card corners and shadow, the hook + mono tag type, and
+  the page colour that turns to the project in focus (lighter here than in
+  the gallery). Content lives in projects.js.
 */
 
 :root{
@@ -11,7 +12,7 @@
   --paper:#efeee9;       /* same base and tint as the gallery (gallery.css) */
   --ink:#161616;
   --inkSoft:rgba(22,22,22,.52);
-  --tint:12%;
+  --tint:38%;            /* how much of the project colour shows on hover */
   --bg:var(--paper);
   --gap:18px;
   --side:clamp(16px, 3.2vw, 48px);
@@ -29,14 +30,16 @@ body.grid-page{
   transition:background-color 600ms ease;
 }
 
-/* same graph paper as the gallery stage */
+/* the gallery's paper texture, a little lighter */
 .paper{
   position:fixed;
   inset:0;
   background-image:
-    linear-gradient(rgba(0,0,0,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,.045) 1px, transparent 1px);
-  background-size:28px 28px;
+    radial-gradient(circle at 20% 10%, rgba(0,0,0,.05), transparent 55%),
+    radial-gradient(circle at 80% 30%, rgba(0,0,0,.04), transparent 60%),
+    radial-gradient(circle at 40% 80%, rgba(0,0,0,.05), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 2px, transparent 2px 7px);
   mix-blend-mode:multiply;
   pointer-events:none;
   z-index:0;
@@ -102,7 +105,7 @@ body.grid-page{
   color:#fff;
 }
 
-/* ---------- intro: the home page's name + the gallery's hook and tag type ---------- */
+/* ---------- intro: set like a gallery caption (hook + mono tags) ---------- */
 
 .gwrap{
   position:relative;
@@ -118,23 +121,23 @@ body.grid-page{
   gap:40px;
 }
 
-.intro__name{
+.intro__lead{
   margin:0;
-  font-weight:800;
-  font-size:clamp(44px, 6vw, 92px);
-  line-height:.98;
-  letter-spacing:.04em;
+  max-width:720px;
+  font-size:clamp(24px, 2.4vw, 36px);
+  line-height:1.18;
+  font-weight:600;
+  letter-spacing:-.01em;
+  text-wrap:balance;
 }
 
-.intro__lead{
-  margin:18px 0 0;
-  max-width:640px;
-  font-size:clamp(18px, 1.6vw, 24px);
-  line-height:1.25;
-  font-weight:600;
-  letter-spacing:-.005em;
-  text-wrap:balance;
-  opacity:.95;
+.intro__tags{
+  margin:16px 0 0;
+  font-family:var(--font-mono);
+  font-size:clamp(11px, .9vw, 13px);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--inkSoft);
 }
 
 .intro__facts{
@@ -276,8 +279,8 @@ body.grid-page{
   .gtop__btn{ padding:9px 12px; font-size:11px; }
   .modes__btn{ padding:7px 10px; font-size:10px; }
   .intro{ padding-top:100px; }
-  .intro__name{ font-size:44px; }
-  .intro__lead{ font-size:17px; margin-top:12px; }
+  .intro__lead{ font-size:22px; }
+  .intro__tags{ font-size:10px; margin-top:12px; }
   .intro__facts{ font-size:10px; column-gap:14px; }
   .signal{ height:40px; margin:22px 0; }
   .tile{ border-radius:8px; }
