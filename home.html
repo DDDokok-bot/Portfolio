@@ -14,9 +14,14 @@
 
 <header class="topbar">
   <button class="topbar__btn" onclick="window.location.href='index.html'">HOME</button>
-  <nav class="areas" id="areas" aria-label="Filter by direction"></nav>
+  <nav class="modes" aria-label="View mode">
+    <a class="modes__btn is-on" href="home.html" aria-current="page">GALLERY</a>
+    <a class="modes__btn" href="grid.html">GRID</a>
+  </nav>
   <button class="topbar__btn" onclick="window.location.href='cv.html'">ABOUT</button>
 </header>
+
+<nav class="areas" id="areas" aria-label="Filter by direction"></nav>
 
 <main class="stage">
   <div class="transition" id="transition" aria-hidden="true">

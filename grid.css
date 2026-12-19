@@ -1,0 +1,228 @@
+/*
+  Grid mode (grid.html): an image-only feed, one picture per project at its
+  own shape. Name and tags appear on hover. Content lives in projects.js.
+*/
+
+:root{
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --paper:#f3f2ee;
+  --ink:#141414;
+  --inkSoft:rgba(20,20,20,.55);
+  --gap:14px;
+  --side:clamp(16px, 3.2vw, 48px);
+}
+
+*{ box-sizing:border-box; }
+
+html,body{ margin:0; }
+
+body.grid-page{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- top bar ---------- */
+
+.gtop{
+  position:fixed;
+  inset:12px 12px auto 12px;
+  height:44px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:50;
+  pointer-events:none;
+}
+
+.gtop__btn{
+  pointer-events:auto;
+  border:1px solid rgba(0,0,0,.18);
+  background:rgba(255,255,255,.75);
+  color:rgba(0,0,0,.85);
+  padding:10px 14px;
+  border-radius:999px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-decoration:none;
+}
+
+.modes{
+  pointer-events:auto;
+  display:flex;
+  gap:2px;
+  padding:3px;
+  border-radius:999px;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(0,0,0,.18);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+
+.modes__btn{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.08em;
+  color:rgba(0,0,0,.55);
+  text-decoration:none;
+  padding:8px 14px;
+  border-radius:999px;
+  transition:background 200ms ease, color 200ms ease;
+}
+
+.modes__btn:hover{ color:rgba(0,0,0,.9); }
+
+.modes__btn.is-on{
+  background:rgba(0,0,0,.86);
+  color:#fff;
+}
+
+/* ---------- intro ---------- */
+
+.gwrap{
+  padding:0 var(--side) 64px;
+}
+
+.intro{
+  padding-top:clamp(120px, 20vh, 220px);
+  padding-bottom:clamp(28px, 4vw, 48px);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:32px;
+}
+
+.intro__lead{
+  margin:0;
+  max-width:760px;
+  font-size:clamp(22px, 2.3vw, 34px);
+  line-height:1.18;
+  font-weight:500;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+
+.intro__facts{
+  margin:0;
+  display:grid;
+  grid-template-columns:auto auto;
+  column-gap:18px;
+  row-gap:5px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  line-height:1.4;
+  letter-spacing:.02em;
+  flex-shrink:0;
+}
+
+.intro__facts dt{ color:var(--inkSoft); }
+.intro__facts dd{ margin:0; }
+.intro__facts a{ color:inherit; text-underline-offset:3px; }
+
+/* ---------- feed (masonry columns are built in grid.js) ---------- */
+
+.feed{
+  display:flex;
+  align-items:flex-start;
+  gap:var(--gap);
+}
+
+.feed__col{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+}
+
+.tile{
+  position:relative;
+  display:block;
+  overflow:hidden;
+  border-radius:6px;
+  background:#e4e2dc;
+  cursor:pointer;
+  color:#fff;
+  text-decoration:none;
+}
+
+.tile__img{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:transform 600ms cubic-bezier(.2,.7,.2,1), filter 400ms ease;
+}
+
+/* fade the picture back, then the name and tags come up at bottom left */
+.tile__info{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:clamp(14px, 1.4vw, 22px);
+  background:linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,.18) 60%, rgba(0,0,0,.08));
+  opacity:0;
+  transition:opacity 320ms ease;
+}
+
+.tile__title{
+  font-size:clamp(17px, 1.35vw, 22px);
+  font-weight:600;
+  letter-spacing:-.01em;
+  line-height:1.15;
+  transform:translateY(6px);
+  transition:transform 380ms cubic-bezier(.2,.7,.2,1);
+}
+
+.tile__tags{
+  margin-top:6px;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  opacity:.82;
+  transform:translateY(6px);
+  transition:transform 380ms cubic-bezier(.2,.7,.2,1) 40ms;
+}
+
+@media (hover:hover){
+  .tile:hover .tile__img,
+  .tile:focus-visible .tile__img{ transform:scale(1.025); filter:saturate(.85); }
+  .tile:hover .tile__info,
+  .tile:focus-visible .tile__info{ opacity:1; }
+  .tile:hover .tile__title,
+  .tile:hover .tile__tags,
+  .tile:focus-visible .tile__title,
+  .tile:focus-visible .tile__tags{ transform:none; }
+}
+
+.tile:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 900px){
+  .intro{ flex-direction:column; align-items:flex-start; gap:22px; }
+}
+
+@media (max-width: 640px){
+  :root{ --gap:8px; }
+  .gtop{ inset:10px 10px auto 10px; height:40px; }
+  .gtop__btn{ padding:9px 12px; font-size:11px; }
+  .modes__btn{ padding:7px 10px; font-size:10px; }
+  .intro{ padding-top:96px; padding-bottom:24px; }
+  .intro__lead{ font-size:21px; }
+  .intro__facts{ font-size:10.5px; column-gap:12px; }
+  .tile{ border-radius:4px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .tile__img, .tile__info, .tile__title, .tile__tags{ transition:none; }
+}

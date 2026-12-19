@@ -376,6 +376,7 @@ function onStampClick(e){
   const imgSrc = img.currentSrc || img.src;
 
   sessionStorage.setItem("TRANSITION_TO", JSON.stringify({ idx, imgSrc }));
+  sessionStorage.removeItem("WORK_FROM");
 
   flyImage(imgSrc, from, fullscreenBox(), OPEN_MS, () => {
     window.location.href = workUrl;

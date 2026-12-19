@@ -60,7 +60,10 @@ btnBack.addEventListener("click", () => {
     imgSrc: realSrc
   }));
 
+  // came from grid mode: go back there, at the same scroll position
+  const backTo = sessionStorage.getItem("WORK_FROM") === "grid" ? "grid.html" : "home.html";
+
   setTimeout(() => {
-    window.location.href = "home.html";
+    window.location.href = backTo;
   }, 220);
 });
