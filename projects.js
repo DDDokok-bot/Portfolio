@@ -68,7 +68,6 @@ const PROJECTS = [
     area: "Physical Computing",
     bg: "#706e75",
     img: "reference/flower.webp",
-    grid: "reference/FlowerProcess1.webp",
     work: "work-4.html"
   },
   {
