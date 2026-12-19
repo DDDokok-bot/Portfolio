@@ -1752,3 +1752,21 @@ body.cv-page{
   background:#fff;
   color:#111;
 }
+
+/* Live game embed (work-15) */
+.detail__gameFrame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+}
+.detail__gameFrame > img,
+.detail__gameFrame > iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  object-fit:cover;
+  display:block;
+}

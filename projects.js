@@ -106,8 +106,8 @@ const PROJECTS = [
   },
   {
     title: "WindowBreeze",
-    hook: "A flat painting you can reach into: pull wind-blown curtains aside to see the saturated view behind.",
-    tags: "Game Design · Interactive painting · Cloth simulation · Unity",
+    hook: "Interacting with a 2D image as if it were a space: a painting whose wind-blown curtains you can pull aside.",
+    tags: "Game Design · 2D × 3D interaction · Cloth simulation · Unity",
     area: "Game Design",
     bg: "#4e7193",
     img: "reference/windowbreeze-cover.webp",

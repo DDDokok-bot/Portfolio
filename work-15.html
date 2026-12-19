@@ -10,7 +10,6 @@
 
 <main class="detail" id="detail">
   <section class="detail__hero" id="detailHero">
-    <!-- TODO: add reference/windowbreeze-cover.webp (a frame with the wind-blown gap open) -->
     <img class="detail__bg" id="detailBg" src="reference/windowbreeze-cover.webp" alt="">
 
     <div class="detail__veil"></div>
@@ -29,14 +28,15 @@
       </h1>
 
       <p class="detail__lead">
-        My own flat painting of a seaside window, rebuilt in Unity as a living scene: wind moves sheer
-        curtains, and you can pull them aside with the mouse to see more of the view behind.
+        A first step toward interacting with 2D images as if they were spaces. My own flat painting of a
+        seaside window, rebuilt in Unity: wind moves the sheer curtains, and you can pull them aside to see
+        more of the view behind.
       </p>
 
       <div class="detail__heroMeta">
         <span>Game Design</span>
         <span>Unity</span>
-        <span>Cloth Simulation</span>
+        <span>2D × 3D Interaction</span>
       </div>
 
       <a class="detail__play" href="https://jydddd.itch.io/windowbreeze-v2" target="_blank" rel="noopener">
@@ -81,17 +81,21 @@
       </section>
 
       <section class="detail__section">
-        <div class="detail__sectionLabel">Demo</div>
+        <div class="detail__sectionLabel">Live Scene</div>
         <div class="detail__sectionBody">
-          <!-- TODO: add reference/windowbreeze-demo.mp4 (pulling a curtain, 10–30 s) -->
-          <div class="detail__mediaCard">
-            <video class="detail__mediaVideo" autoplay muted controls loop playsinline preload="metadata"
-              poster="reference/windowbreeze-cover.webp">
-              <source src="reference/windowbreeze-demo.mp4" type="video/mp4">
-            </video>
+          <div class="detail__mediaCard detail__game" id="wbGame">
+            <!--
+              Live Unity web build. Set data-src to the build's index.html (self-hosted under play/
+              or an itch.io embed-upload URL). Until then the cover image and a play link show instead.
+            -->
+            <div class="detail__gameFrame" data-src="">
+              <img class="detail__mediaImage--cover" src="reference/windowbreeze-cover.webp"
+                alt="The window scene: yellow and blue sheer curtains over a sunlit hillside town and sea, with a bright gap between the yellow and right blue curtain">
+            </div>
           </div>
           <p class="detail__mediaNote">
-            Drag a curtain to open the view. Let go and it swings back and covers it again.
+            The scene runs on its own: the wind keeps moving the curtains and the gap keeps opening and closing.
+            Drag a curtain with the mouse to open the view; let go and it swings back.
           </p>
         </div>
       </section>
@@ -176,6 +180,24 @@
       </section>
 
       <section class="detail__section">
+        <div class="detail__sectionLabel">Where This Leads</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">From one painting to any 2D image</h3>
+          <p>
+            WindowBreeze is an early test of a bigger idea: <b>letting people interact with a flat image as if
+            it were a space</b>. Here I split the layers and decided what could move by hand. The next step I want
+            to explore is a tool that works it out from the image itself, for example reading the motion in a
+            phone&rsquo;s Live Photo to find which parts of a scene can move, filling them in, and making them
+            respond to touch.
+          </p>
+          <p>
+            It is still a concept. What this project proved is the core of it: a still image can stay true to
+            how it looks and still answer your hand.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
         <div class="detail__sectionLabel">What I Cut</div>
         <div class="detail__sectionBody">
           <h3 class="detail__subhead">Curtain shadows on the wall</h3>
@@ -192,5 +214,19 @@
 </main>
 
 <script src="work.js"></script>
+<script>
+  // Swap the cover for the live build once a URL is set in data-src.
+  (function () {
+    var frame = document.querySelector("#wbGame .detail__gameFrame");
+    var src = frame && frame.dataset.src;
+    if (!src) return;
+    var iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.title = "WindowBreeze live scene";
+    iframe.loading = "lazy";
+    iframe.allow = "autoplay; fullscreen";
+    frame.replaceChildren(iframe);
+  })();
+</script>
 </body>
 </html>
