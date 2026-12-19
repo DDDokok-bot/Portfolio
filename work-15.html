@@ -84,11 +84,8 @@
         <div class="detail__sectionLabel">Live Scene</div>
         <div class="detail__sectionBody">
           <div class="detail__mediaCard detail__game" id="wbGame">
-            <!--
-              Live Unity web build. Set data-src to the build's index.html (self-hosted under play/
-              or an itch.io embed-upload URL). Until then the cover image and a play link show instead.
-            -->
-            <div class="detail__gameFrame" data-src="">
+            <!-- Live Unity web build (desktop). Phones keep the cover image; see the script at the bottom. -->
+            <div class="detail__gameFrame" data-src="play/windowbreeze/index.html">
               <img class="detail__mediaImage--cover" src="reference/windowbreeze-cover.webp"
                 alt="The window scene: yellow and blue sheer curtains over a sunlit hillside town and sea, with a bright gap between the yellow and right blue curtain">
             </div>
@@ -220,6 +217,8 @@
     var frame = document.querySelector("#wbGame .detail__gameFrame");
     var src = frame && frame.dataset.src;
     if (!src) return;
+    // The build is a ~49 MB desktop (mouse) version: keep the still image on phones and tablets.
+    if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) return;
     var iframe = document.createElement("iframe");
     iframe.src = src;
     iframe.title = "WindowBreeze live scene";
