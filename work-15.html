@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WindowBreeze</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="detail-page">
+
+<main class="detail" id="detail">
+  <section class="detail__hero" id="detailHero">
+    <!-- TODO: add reference/windowbreeze-cover.webp (a frame with the wind-blown gap open) -->
+    <img class="detail__bg" id="detailBg" src="reference/windowbreeze-cover.webp" alt="">
+
+    <div class="detail__veil"></div>
+    <div class="detail__noise"></div>
+
+    <div class="detail__chrome">
+      <button class="detail__back" id="btnBack" type="button">BACK</button>
+    </div>
+
+    <div class="detail__heroInner">
+      <div class="detail__eyebrow">INTERACTIVE PAINTING · 2.5D</div>
+
+      <h1 class="detail__title">
+        Window<br>
+        Breeze
+      </h1>
+
+      <p class="detail__lead">
+        My own flat painting of a seaside window, rebuilt in Unity as a living scene: wind moves sheer
+        curtains, and you can pull them aside with the mouse to see more of the view behind.
+      </p>
+
+      <div class="detail__heroMeta">
+        <span>Game Design</span>
+        <span>Unity</span>
+        <span>Cloth Simulation</span>
+      </div>
+
+      <a class="detail__play" href="https://jydddd.itch.io/windowbreeze-v2" target="_blank" rel="noopener">
+        Play in browser ↗
+      </a>
+
+      <div class="detail__scrollCue">
+        <span>SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail__contentWrap">
+    <div class="detail__content">
+
+      <section class="detail__section detail__section--intro">
+        <div class="detail__sectionLabel">At a Glance</div>
+        <div class="detail__sectionBody">
+          <dl class="detail__facts">
+            <div><dt>Role</dt><dd>Solo project: painting, scene setup, cloth simulation, shaders and web build</dd></div>
+            <div><dt>Time</dt><dd>Design 2, ArtCenter, Fall 2026</dd></div>
+            <div><dt>What</dt><dd>A 2D painting split into depth layers, with three simulated curtains you can grab and drag</dd></div>
+            <div><dt>Tools</dt><dd>Unity 6 (URP), C#, custom shaders, Photoshop</dd></div>
+            <div><dt>Outcome</dt><dd>A playable browser build, published on itch.io</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Question</div>
+        <div class="detail__sectionBody">
+          <p class="detail__question">
+            Can a flat painting feel like a space you could reach into, without losing the look of the painting?
+          </p>
+          <p>
+            The assignment was <b>Emphasis by Saturation</b>: lead the eye with color intensity. The idea came
+            from a balcony on the Amalfi Coast, where sea wind kept moving the curtains and I only ever saw
+            part of the view. I kept the painting&rsquo;s flat color and composition exactly as drawn, and made
+            it respond to <b>wind</b> and to <b>your hand</b>.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Demo</div>
+        <div class="detail__sectionBody">
+          <!-- TODO: add reference/windowbreeze-demo.mp4 (pulling a curtain, 10–30 s) -->
+          <div class="detail__mediaCard">
+            <video class="detail__mediaVideo" autoplay muted controls loop playsinline preload="metadata"
+              poster="reference/windowbreeze-cover.webp">
+              <source src="reference/windowbreeze-demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="detail__mediaNote">
+            Drag a curtain to open the view. Let go and it swings back and covers it again.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Saturation as Focus</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">The same view, at two saturations</h3>
+          <p>
+            The view outside is the most saturated thing in the scene; the wall and frame are muted grey-beige.
+            The curtains are semi-transparent: a shader samples whatever is behind each curtain,
+            <b>desaturates it and tints it</b> with the cloth color, and overlapping curtains reduce it further.
+          </p>
+          <p>
+            Between the yellow and right blue curtains, the wind opens a <b>triangle gap</b> where the view stays
+            at full color. That gap is the focal point. Its position stays put while its size keeps changing
+            with the wind, so your eye keeps returning to it.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">How the 3D Feel Works</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Flat layers at real depths</h3>
+          <p>
+            The painting is cut into layers (view, window and wall, curtains, foreground grass) and each is placed
+            at a different distance from the camera, scaled so it still lines up with the original drawing.
+            Because the layers really are at different depths, curtains blown toward you swell in perspective
+            and pass in front of the window frame, while the painting itself never looks rendered.
+          </p>
+          <ol class="detail__steps">
+            <li><b>View</b><span>The sea, hillside town and sky, furthest back. Birds fly between it and the window.</span></li>
+            <li><b>Window and wall</b><span>The frame, with the glass cut out so the view shows through.</span></li>
+            <li><b>Curtains</b><span>Left blue, yellow and right blue, hung just in front of the window and free to move toward the camera.</span></li>
+            <li><b>Grass</b><span>Five foreground layers that drift with the wind, closest to you.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">The Curtain</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Why I wrote my own cloth instead of Unity Cloth</h3>
+          <p>
+            Unity&rsquo;s built-in cloth could not grab one exact point of the fabric or spring back reliably.
+            So each curtain is a <b>custom simulation</b>: a grid of particles joined by distance constraints,
+            pinned along the top, pushed by wind along each face so it billows, and gently pulled back toward
+            the shape in the painting.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">A grip that feels like fabric</h3>
+          <p>
+            Dragging is shaped to feel like real cloth in your hand. The hem moves easily, the top resists,
+            stretching downward is kept small, and if you hold on for about 2.5 seconds the fabric slips out of
+            your grip. The scene is always moving on its own; the hand is a second force acting on it,
+            not the only one.
+          </p>
+          <h3 class="detail__subhead" style="margin-top:40px">Correcting with the painter&rsquo;s eye</h3>
+          <p>
+            Early versions looked wrong because I first drew the curtains as slanted shapes. They are really
+            vertical rectangles that only look slanted in perspective. Moving the hanging point above the frame,
+            out of view, fixed the way the yellow curtain&rsquo;s corner seemed to snag when blown toward the camera.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">Wind &amp; Atmosphere</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">One wind field drives everything</h3>
+          <p>
+            A shared wind blows toward the camera with slow, random gusts and drifting stronger patches.
+            The curtains, the grass and the size of the focal gap all read from it, so the whole scene breathes
+            together. Peak gusts last only about 1.6 seconds, so the view opens in moments instead of staying open.
+          </p>
+          <p>
+            Small details stay quiet on purpose: flat seagull silhouettes cross the sky now and then, grass
+            sways more as the wind rises, and waves and birdsong loop in the background. None of them compete
+            with the gap.
+          </p>
+        </div>
+      </section>
+
+      <section class="detail__section">
+        <div class="detail__sectionLabel">What I Cut</div>
+        <div class="detail__sectionBody">
+          <h3 class="detail__subhead">Curtain shadows on the wall</h3>
+          <p>
+            I tried physically projected shadows, then hand-shaped flat light patches that followed the curtain
+            opening. Neither matched the painting&rsquo;s style well enough, so the final desktop version has no
+            shadows. Keeping the image true to the painting mattered more than adding another effect.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<script src="work.js"></script>
+</body>
+</html>

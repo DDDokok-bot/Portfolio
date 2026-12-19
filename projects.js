@@ -105,6 +105,15 @@ const PROJECTS = [
     work: "work-5.html"
   },
   {
+    title: "WindowBreeze",
+    hook: "A flat painting you can reach into: pull wind-blown curtains aside to see the saturated view behind.",
+    tags: "Game Design · Interactive painting · Cloth simulation · Unity",
+    area: "Game Design",
+    bg: "#4e7193",
+    img: "reference/windowbreeze-cover.webp",
+    work: "work-15.html"
+  },
+  {
     title: "Duck Puzzle Adventure",
     hook: "Learning game development: triggers and condition‑based input that carry a player from one level to the next.",
     tags: "Game Design · Level design · Unity",
