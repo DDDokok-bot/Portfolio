@@ -1,7 +1,7 @@
 /*
   Grid mode (grid.html): an image-only feed, one picture per project at its
   own shape. It shares the gallery's language: the paper texture, the
-  signal line, the card corners and shadow, the hook + mono tag type, and
+  card corners and shadow, the hook + mono tag type, and
   the page colour that turns to the project in focus (lighter here than in
   the gallery). Content lives in projects.js.
 */
@@ -115,6 +115,7 @@ body.grid-page{
 
 .intro{
   padding-top:clamp(120px, 19vh, 210px);
+  padding-bottom:clamp(40px, 5vw, 72px);
   display:flex;
   justify-content:space-between;
   align-items:flex-end;
@@ -159,28 +160,6 @@ body.grid-page{
 .intro__facts a{ color:inherit; text-decoration:none; border-bottom:1px solid rgba(0,0,0,.35); }
 .intro__facts a:hover{ border-bottom-color:var(--ink); }
 .intro__facts dd:has(a[href^="mailto"]){ text-transform:none; letter-spacing:.04em; }
-
-/* ---------- signal line (the gallery's route, horizontal) ---------- */
-
-.signal{
-  display:block;
-  width:100%;
-  height:56px;
-  margin:clamp(24px, 3.4vw, 44px) 0;
-  overflow:visible;
-}
-
-.signal__path{
-  fill:none;
-  stroke:rgba(0,0,0,.32);
-  stroke-width:2;
-  stroke-linejoin:round;
-  stroke-dasharray:1400;
-  stroke-dashoffset:1400;
-  animation:signalDraw 2.4s cubic-bezier(.4,.1,.2,1) .3s forwards;
-}
-
-@keyframes signalDraw{ to{ stroke-dashoffset:0; } }
 
 /* ---------- feed (masonry columns are built in grid.js) ---------- */
 
@@ -278,15 +257,13 @@ body.grid-page{
   .gtop{ inset:10px 10px auto 10px; height:40px; }
   .gtop__btn{ padding:9px 12px; font-size:11px; }
   .modes__btn{ padding:7px 10px; font-size:10px; }
-  .intro{ padding-top:100px; }
+  .intro{ padding-top:100px; padding-bottom:32px; }
   .intro__lead{ font-size:22px; }
   .intro__tags{ font-size:10px; margin-top:12px; }
   .intro__facts{ font-size:10px; column-gap:14px; }
-  .signal{ height:40px; margin:22px 0; }
   .tile{ border-radius:8px; }
 }
 
 @media (prefers-reduced-motion: reduce){
   body.grid-page, .tile, .tile__info, .tile__title, .tile__tags{ transition:none; }
-  .signal__path{ animation:none; stroke-dashoffset:0; }
 }
