@@ -230,21 +230,42 @@ body.grid-page{
   transition:transform 380ms cubic-bezier(.2,.7,.2,1) 40ms;
 }
 
-/* focus works like the gallery: the others step back, the page takes the project's colour */
-@media (hover:hover){
-  .feed.has-focus .tile{ opacity:.4; filter:blur(.8px) saturate(.6); }
-  .feed.has-focus .tile.is-focus{
-    opacity:1;
-    filter:none;
-    transform:scale(1.02);
-    box-shadow:0 22px 40px rgba(0,0,0,.24), 0 6px 14px rgba(0,0,0,.12);
-  }
-  .tile.is-focus .tile__info{ opacity:1; }
-  .tile.is-focus .tile__title,
-  .tile.is-focus .tile__tags{ transform:none; }
+/* focus works like the gallery: the others step back, the page takes the project's colour.
+   Desktop: the tile under the mouse. Phone: the tile in the middle of the screen (grid.js). */
+.feed.has-focus .tile{ opacity:.4; filter:blur(.8px) saturate(.6); }
+.feed.has-focus .tile.is-focus{
+  opacity:1;
+  filter:none;
+  transform:scale(1.02);
+  box-shadow:0 22px 40px rgba(0,0,0,.24), 0 6px 14px rgba(0,0,0,.12);
 }
+.tile.is-focus .tile__info{ opacity:1; }
+.tile.is-focus .tile__title,
+.tile.is-focus .tile__tags{ transform:none; }
 
 .tile:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+
+/* ---------- phones: one project at a time (grid.js adds .is-touch) ---------- */
+
+html.is-touch{ scroll-snap-type:y mandatory; }
+.is-touch .intro{ scroll-snap-align:start; }
+.is-touch .tile{ scroll-snap-align:center; scroll-snap-stop:always; }
+/* room so the first and last projects can reach the middle of the screen */
+.is-touch .gwrap{ padding-bottom:50vh; }
+
+/* the middle project grows (transform set per frame in grid.js); the text keeps its size */
+.is-touch .tile{
+  transition:box-shadow 260ms ease;   /* transform and opacity follow the finger, no easing */
+  will-change:transform;
+}
+.is-touch .tile__info{ opacity:var(--open, 0); transition:none; }
+.is-touch .tile__info{ padding:calc(16px * var(--unzoom, 1)); }
+.is-touch .tile__title{ font-size:calc(19px * var(--unzoom, 1)); transform:none; }
+.is-touch .tile__tags{
+  font-size:calc(10px * var(--unzoom, 1));
+  margin-top:calc(6px * var(--unzoom, 1));
+  transform:none;
+}
 
 /* ---------- smaller screens ---------- */
 

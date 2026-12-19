@@ -65,15 +65,82 @@ function applyFocus(el, bg){
   setBg(el ? bg : START_BG);
 }
 
-/* touch screens have no hover: the tile crossing the middle of the screen sets the colour */
-if (!canHover && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && window.scrollY >= 80) setBg(tiles.find(t => t.el === e.target)?.bg);
+/* phones have no hover: the feed snaps one project at a time (scroll snap, see grid.css).
+   As you scroll, the project nearest the middle of the screen grows towards the full screen
+   width, right where it sits in the grid, and shrinks again as the next one takes its place.
+   The growth follows the finger, so it feels continuous; at rest one project is fully open
+   with the hover look: info, page colour, the others step back. */
+if (!canHover) {
+  document.documentElement.classList.add("is-touch");
+
+  /* the tile's box in the page, ignoring its current zoom */
+  function layoutBox(el){
+    let top = 0, left = 0, node = el;
+    while (node) { top += node.offsetTop; left += node.offsetLeft; node = node.offsetParent; }
+    return { top, left, width: el.offsetWidth, height: el.offsetHeight };
+  }
+
+  let boxes = [];
+  function measure(){ boxes = tiles.map(t => layoutBox(t.el)); }
+
+  let ticking = false;
+  let lastFocus = null;
+
+  function render(){
+    ticking = false;
+    measure();   // cheap for a dozen tiles, and stays right when fonts or images shift the layout
+
+    const vw = document.documentElement.clientWidth;
+    const side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--side")) || 16;
+    const mid = window.scrollY + window.innerHeight / 2;
+    const intro = window.scrollY < 80;
+
+    // Snap points are the tile centres, in scroll order. Between two neighbours the
+    // current one closes over the first half of the way and the next opens over the second,
+    // so only one project is ever open: grow, shrink, next grows.
+    const amt = new Array(boxes.length).fill(0);
+    if (!intro) {
+      const order = boxes.map((r, i) => ({ i, c: r.top + r.height / 2 })).sort((a, b) => a.c - b.c);
+      const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+      let j = order.findIndex(o => o.c > mid);
+      if (j === -1) j = order.length;           // past the last centre
+      const prev = order[j - 1], next = order[j];
+      if (prev && next) {
+        const p = (mid - prev.c) / (next.c - prev.c);
+        amt[prev.i] = ease(1 - 2 * p);
+        amt[next.i] = ease(2 * p - 1);
+      } else if (next) {                         // above the first centre
+        amt[next.i] = ease(1 - (next.c - mid) / (boxes[next.i].height * 0.8));
+      } else if (prev) {                         // below the last centre
+        amt[prev.i] = ease(1 - (mid - prev.c) / (boxes[prev.i].height * 0.8));
+      }
+    }
+    const strongest = Math.max(0, ...amt);
+
+    tiles.forEach((t, i) => {
+      const r = boxes[i], k = amt[i];
+      const full = (vw - side * 2) / r.width;
+      const scale = 1 + (full - 1) * k;
+      const dx = (vw / 2 - (r.left + r.width / 2)) * k;
+      const s = t.el.style;
+      s.transform = k > 0.001 ? `translateX(${dx}px) scale(${scale})` : "";
+      s.zIndex = k > 0.001 ? String(1 + Math.round(k * 10)) : "";
+      s.opacity = String(1 - 0.6 * strongest * (1 - k));
+      s.setProperty("--open", k.toFixed(3));
+      s.setProperty("--unzoom", (1 / scale).toFixed(4));
     });
-  }, { rootMargin: "-50% 0px -50% 0px" });
-  tiles.forEach(t => io.observe(t.el));
-  window.addEventListener("scroll", () => { if (window.scrollY < 80) setBg(START_BG); }, { passive: true });
+
+    const best = strongest > 0.5 ? tiles[amt.indexOf(strongest)] : null;
+    if (best !== lastFocus) {
+      lastFocus = best;
+      setBg(best ? best.bg : START_BG);
+    }
+  }
+
+  function request(){ if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", () => { measure(); request(); });
+  window.addEventListener("grid:layout", () => { measure(); request(); });
 }
 
 /* ---------- masonry: each tile goes into the shortest column, keeping order ---------- */
@@ -107,6 +174,7 @@ function layout(force = false){
   });
 
   feed.replaceChildren(...cols);
+  window.dispatchEvent(new Event("grid:layout"));
 }
 
 /* read each image's real shape, then lay out once they are all known */
