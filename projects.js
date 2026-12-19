@@ -105,6 +105,15 @@ const PROJECTS = [
     work: "work-5.html"
   },
   {
+    title: "WindowBreeze",
+    hook: "Interacting with a 2D image as if it were a space: a painting whose wind-blown curtains you can pull aside.",
+    tags: "Game Design · 2D × 3D interaction · Cloth simulation · Unity",
+    area: "Game Design",
+    bg: "#4e7193",
+    img: "reference/windowbreeze-cover.webp",
+    work: "work-15.html"
+  },
+  {
     title: "Duck Puzzle Adventure",
     hook: "Learning game development: triggers and condition‑based input that carry a player from one level to the next.",
     tags: "Game Design · Level design · Unity",

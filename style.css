@@ -1731,3 +1731,42 @@ body.cv-page{
 @media (max-width: 640px){
   .detail__sectionBody p{ font-size:16.5px; line-height:1.6; }
 }
+
+/* "Play in browser" link on detail heroes (e.g. work-15) */
+.detail__play{
+  display:inline-block;
+  align-self:flex-start;
+  width:max-content;
+  margin-top:22px;
+  padding:10px 18px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:999px;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  letter-spacing:.06em;
+  transition:background .2s, color .2s;
+}
+.detail__play:hover,
+.detail__play:focus-visible{
+  background:#fff;
+  color:#111;
+}
+
+/* Live game embed (work-15) */
+.detail__gameFrame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+}
+.detail__gameFrame > img,
+.detail__gameFrame > iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  object-fit:cover;
+  display:block;
+}
