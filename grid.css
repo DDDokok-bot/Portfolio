@@ -265,6 +265,8 @@ body.grid-page{
 /* room so the last project can reach the middle of the screen */
 .is-touch .gwrap{ padding-bottom:45vh; }
 .is-touch .tile__info{ transition-delay:200ms; }
+/* on phones the other projects stay as they are, no fading */
+.is-touch .feed.has-focus .tile{ opacity:1; filter:none; }
 
 /* ---------- smaller screens ---------- */
 
