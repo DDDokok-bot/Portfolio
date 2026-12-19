@@ -33,8 +33,48 @@ const tiles = items.map(p => {
     sessionStorage.setItem("GRID_SCROLL", String(window.scrollY));
   });
 
-  return { el: a, img, ratio: 0.66 };
+  // hover: this tile comes forward and the page takes its colour (as in the gallery)
+  a.addEventListener("mouseenter", () => focusTile(a, p.bg));
+  a.addEventListener("mouseleave", () => focusTile(null));
+  a.addEventListener("focus", () => focusTile(a, p.bg));
+  a.addEventListener("blur", () => focusTile(null));
+
+  return { el: a, img, ratio: 0.66, bg: p.bg };
 });
+
+/* ---------- page colour follows the project in focus ---------- */
+
+const START_BG = "var(--paper)";   // plain paper until a project is in focus
+const canHover = window.matchMedia("(hover: hover)").matches;
+
+function setBg(c){ document.documentElement.style.setProperty("--bg", c || START_BG); }
+
+let leaveTimer = 0;
+
+function focusTile(el, bg){
+  if (!canHover) return;
+  clearTimeout(leaveTimer);
+  // small wait on leave so crossing the gap between tiles doesn't flash the colour back
+  if (!el) { leaveTimer = setTimeout(() => applyFocus(null), 120); return; }
+  applyFocus(el, bg);
+}
+
+function applyFocus(el, bg){
+  tiles.forEach(t => t.el.classList.toggle("is-focus", t.el === el));
+  feed.classList.toggle("has-focus", !!el);
+  setBg(el ? bg : START_BG);
+}
+
+/* touch screens have no hover: the tile crossing the middle of the screen sets the colour */
+if (!canHover && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setBg(tiles.find(t => t.el === e.target)?.bg);
+    });
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  tiles.forEach(t => io.observe(t.el));
+  window.addEventListener("scroll", () => { if (window.scrollY < 80) setBg(START_BG); }, { passive: true });
+}
 
 /* ---------- masonry: each tile goes into the shortest column, keeping order ---------- */
 

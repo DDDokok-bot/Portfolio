@@ -1,15 +1,19 @@
 /*
   Grid mode (grid.html): an image-only feed, one picture per project at its
-  own shape. Name and tags appear on hover. Content lives in projects.js.
+  own shape. It shares the gallery's language: the graph-paper base, the
+  signal line, the card corners and shadow, mono tags, and a light tint of
+  the project in focus. Content lives in projects.js.
 */
 
 :root{
   --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --paper:#f3f2ee;
-  --ink:#141414;
-  --inkSoft:rgba(20,20,20,.55);
-  --gap:14px;
+  --paper:#efeee9;       /* same base and tint as the gallery (gallery.css) */
+  --ink:#161616;
+  --inkSoft:rgba(22,22,22,.52);
+  --tint:12%;
+  --bg:var(--paper);
+  --gap:18px;
   --side:clamp(16px, 3.2vw, 48px);
 }
 
@@ -18,13 +22,27 @@
 html,body{ margin:0; }
 
 body.grid-page{
-  background:var(--paper);
+  background:color-mix(in srgb, var(--bg) var(--tint), var(--paper));
   color:var(--ink);
   font-family:var(--font-sans);
   -webkit-font-smoothing:antialiased;
+  transition:background-color 600ms ease;
 }
 
-/* ---------- top bar ---------- */
+/* same graph paper as the gallery stage */
+.paper{
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,0,0,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ---------- top bar (same as the gallery) ---------- */
 
 .gtop{
   position:fixed;
@@ -84,47 +102,82 @@ body.grid-page{
   color:#fff;
 }
 
-/* ---------- intro ---------- */
+/* ---------- intro: the home page's name + the gallery's hook and tag type ---------- */
 
 .gwrap{
-  padding:0 var(--side) 64px;
+  position:relative;
+  z-index:1;
+  padding:0 var(--side) 72px;
 }
 
 .intro{
-  padding-top:clamp(120px, 20vh, 220px);
-  padding-bottom:clamp(28px, 4vw, 48px);
+  padding-top:clamp(120px, 19vh, 210px);
   display:flex;
   justify-content:space-between;
   align-items:flex-end;
-  gap:32px;
+  gap:40px;
+}
+
+.intro__name{
+  margin:0;
+  font-weight:800;
+  font-size:clamp(44px, 6vw, 92px);
+  line-height:.98;
+  letter-spacing:.04em;
 }
 
 .intro__lead{
-  margin:0;
-  max-width:760px;
-  font-size:clamp(22px, 2.3vw, 34px);
-  line-height:1.18;
-  font-weight:500;
-  letter-spacing:-.015em;
+  margin:18px 0 0;
+  max-width:640px;
+  font-size:clamp(18px, 1.6vw, 24px);
+  line-height:1.25;
+  font-weight:600;
+  letter-spacing:-.005em;
   text-wrap:balance;
+  opacity:.95;
 }
 
 .intro__facts{
   margin:0;
   display:grid;
   grid-template-columns:auto auto;
-  column-gap:18px;
-  row-gap:5px;
+  column-gap:20px;
+  row-gap:7px;
   font-family:var(--font-mono);
   font-size:11.5px;
-  line-height:1.4;
-  letter-spacing:.02em;
+  line-height:1.35;
+  letter-spacing:.08em;
+  text-transform:uppercase;
   flex-shrink:0;
 }
 
 .intro__facts dt{ color:var(--inkSoft); }
 .intro__facts dd{ margin:0; }
-.intro__facts a{ color:inherit; text-underline-offset:3px; }
+.intro__facts a{ color:inherit; text-decoration:none; border-bottom:1px solid rgba(0,0,0,.35); }
+.intro__facts a:hover{ border-bottom-color:var(--ink); }
+.intro__facts dd:has(a[href^="mailto"]){ text-transform:none; letter-spacing:.04em; }
+
+/* ---------- signal line (the gallery's route, horizontal) ---------- */
+
+.signal{
+  display:block;
+  width:100%;
+  height:56px;
+  margin:clamp(24px, 3.4vw, 44px) 0;
+  overflow:visible;
+}
+
+.signal__path{
+  fill:none;
+  stroke:rgba(0,0,0,.32);
+  stroke-width:2;
+  stroke-linejoin:round;
+  stroke-dasharray:1400;
+  stroke-dashoffset:1400;
+  animation:signalDraw 2.4s cubic-bezier(.4,.1,.2,1) .3s forwards;
+}
+
+@keyframes signalDraw{ to{ stroke-dashoffset:0; } }
 
 /* ---------- feed (masonry columns are built in grid.js) ---------- */
 
@@ -142,25 +195,27 @@ body.grid-page{
   gap:var(--gap);
 }
 
+/* tiles use the gallery card's corner and shadow */
 .tile{
   position:relative;
   display:block;
   overflow:hidden;
-  border-radius:6px;
-  background:#e4e2dc;
+  border-radius:10px;
+  background:rgba(0,0,0,.08);
+  box-shadow:0 14px 24px rgba(0,0,0,.18), 0 4px 10px rgba(0,0,0,.10);
   cursor:pointer;
   color:#fff;
   text-decoration:none;
+  transition:opacity 260ms ease, filter 260ms ease, transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms ease;
 }
 
 .tile__img{
   display:block;
   width:100%;
   height:auto;
-  transition:transform 600ms cubic-bezier(.2,.7,.2,1), filter 400ms ease;
 }
 
-/* fade the picture back, then the name and tags come up at bottom left */
+/* the picture fades back, then the name and tags come up at bottom left */
 .tile__info{
   position:absolute;
   inset:0;
@@ -168,15 +223,15 @@ body.grid-page{
   flex-direction:column;
   justify-content:flex-end;
   padding:clamp(14px, 1.4vw, 22px);
-  background:linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,.18) 60%, rgba(0,0,0,.08));
+  background:linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,.15) 55%, rgba(0,0,0,.05));
   opacity:0;
   transition:opacity 320ms ease;
 }
 
 .tile__title{
   font-size:clamp(17px, 1.35vw, 22px);
-  font-weight:600;
-  letter-spacing:-.01em;
+  font-weight:700;
+  letter-spacing:-.005em;
   line-height:1.15;
   transform:translateY(6px);
   transition:transform 380ms cubic-bezier(.2,.7,.2,1);
@@ -186,22 +241,25 @@ body.grid-page{
   margin-top:6px;
   font-family:var(--font-mono);
   font-size:10.5px;
-  letter-spacing:.07em;
+  letter-spacing:.08em;
   text-transform:uppercase;
-  opacity:.82;
+  opacity:.8;
   transform:translateY(6px);
   transition:transform 380ms cubic-bezier(.2,.7,.2,1) 40ms;
 }
 
+/* focus works like the gallery: the others step back, the page takes the project's colour */
 @media (hover:hover){
-  .tile:hover .tile__img,
-  .tile:focus-visible .tile__img{ transform:scale(1.025); filter:saturate(.85); }
-  .tile:hover .tile__info,
-  .tile:focus-visible .tile__info{ opacity:1; }
-  .tile:hover .tile__title,
-  .tile:hover .tile__tags,
-  .tile:focus-visible .tile__title,
-  .tile:focus-visible .tile__tags{ transform:none; }
+  .feed.has-focus .tile{ opacity:.4; filter:blur(.8px) saturate(.6); }
+  .feed.has-focus .tile.is-focus{
+    opacity:1;
+    filter:none;
+    transform:scale(1.02);
+    box-shadow:0 22px 40px rgba(0,0,0,.24), 0 6px 14px rgba(0,0,0,.12);
+  }
+  .tile.is-focus .tile__info{ opacity:1; }
+  .tile.is-focus .tile__title,
+  .tile.is-focus .tile__tags{ transform:none; }
 }
 
 .tile:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
@@ -209,20 +267,23 @@ body.grid-page{
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 900px){
-  .intro{ flex-direction:column; align-items:flex-start; gap:22px; }
+  .intro{ flex-direction:column; align-items:flex-start; gap:26px; }
 }
 
 @media (max-width: 640px){
-  :root{ --gap:8px; }
+  :root{ --gap:10px; }
   .gtop{ inset:10px 10px auto 10px; height:40px; }
   .gtop__btn{ padding:9px 12px; font-size:11px; }
   .modes__btn{ padding:7px 10px; font-size:10px; }
-  .intro{ padding-top:96px; padding-bottom:24px; }
-  .intro__lead{ font-size:21px; }
-  .intro__facts{ font-size:10.5px; column-gap:12px; }
-  .tile{ border-radius:4px; }
+  .intro{ padding-top:100px; }
+  .intro__name{ font-size:44px; }
+  .intro__lead{ font-size:17px; margin-top:12px; }
+  .intro__facts{ font-size:10px; column-gap:14px; }
+  .signal{ height:40px; margin:22px 0; }
+  .tile{ border-radius:8px; }
 }
 
 @media (prefers-reduced-motion: reduce){
-  .tile__img, .tile__info, .tile__title, .tile__tags{ transition:none; }
+  body.grid-page, .tile, .tile__info, .tile__title, .tile__tags{ transition:none; }
+  .signal__path{ animation:none; stroke-dashoffset:0; }
 }
