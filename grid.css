@@ -241,6 +241,28 @@ body.grid-page{
 
 .tile:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 
+/* ---------- arriving from home / the gallery (grid.js) ---------- */
+
+/* hidden until grid.js brings them in; set by the inline script in grid.html */
+.is-arriving .intro,
+.is-arriving .tile{ opacity:0; }
+/* home photo breaking up into the dot matrix; sits over the dots, under the content */
+.gdissolve{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+/* the project flying between the gallery card and its place in the grid */
+.gfly{
+  position:fixed;
+  z-index:40;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 18px 40px rgba(0,0,0,.18);
+  pointer-events:none;
+}
+
 /* ---------- phones: the project in the middle of the screen is highlighted (grid.js) ---------- */
 
 .is-touch .tile__info{ opacity:0; transition:opacity .35s ease; }

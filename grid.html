@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="grid.css" />
+  <script>
+    // coming from home or the gallery: keep the content hidden until grid.js brings it in
+    if (sessionStorage.getItem("HOME_TO_GRID") || sessionStorage.getItem("GALLERY_TO_GRID"))
+      document.documentElement.classList.add("is-arriving");
+  </script>
 </head>
 <body class="grid-page">
 

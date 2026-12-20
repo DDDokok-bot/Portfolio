@@ -460,6 +460,47 @@ function tryPlayEntry(key, coverImmediately){
   return true;
 }
 
+/* GRID_TO_GALLERY: coming from grid mode. The project that was in focus there flies from
+   its place in the grid to its card here. */
+function tryPlayFromGrid(){
+  const p = takeSession("GRID_TO_GALLERY");
+  if (!p || !p.imgSrc || !p.rect) return false;
+  const idx = Number(p.idx || 0);
+  jumpTo(idx);
+  showIndex(idx);
+  applyLayout(posRender);
+  coverWith(p.imgSrc, { ...p.rect, radius: CARD_RADIUS });
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const to = getStampBox(idx);
+      if (!to) { endTransition(); return; }
+      // its own card stays hidden until the flying copy lands on it
+      const card = stamps[idx];
+      card.style.visibility = "hidden";
+      flyImage(p.imgSrc, { ...p.rect, radius: CARD_RADIUS }, to, OPEN_MS, () => {
+        card.style.visibility = "";
+        endTransition();
+      }, "50% 50%", data[idx].pos);
+    });
+  });
+  return true;
+}
+
+/* to grid mode: the card in front flies to its place in the grid */
+document.querySelector('.modes__btn[href="grid.html"]')?.addEventListener("click", e => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  e.preventDefault();
+  const idx = mod(Math.round(pos), N);
+  const box = getStampBox(idx);
+  if (box) {
+    sessionStorage.setItem("GALLERY_TO_GRID", JSON.stringify({
+      idx, imgSrc: data[idx].img, pos: data[idx].pos,
+      rect: { left: box.left, top: box.top, width: box.width, height: box.height },
+    }));
+  }
+  window.location.href = "grid.html";
+});
+
 /* ---------- main loop ---------- */
 
 let lastTick = performance.now();
@@ -496,7 +537,7 @@ requestAnimationFrame(() => {
   showIndex(0);
   applyLayout(posRender);
 
-  if (!tryPlayEntry("TRANSITION_HOME", true)) {
+  if (!tryPlayFromGrid() && !tryPlayEntry("TRANSITION_HOME", true)) {
     tryPlayEntry("TRANSITION_BACK", false);
   }
 
