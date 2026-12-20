@@ -8,10 +8,7 @@ btnWorks.addEventListener("click", () => {
 
   const imgSrc = homeBg.currentSrc || homeBg.src;
 
-  sessionStorage.setItem("TRANSITION_HOME", JSON.stringify({
-    idx: 0,
-    imgSrc
-  }));
+  sessionStorage.setItem("HOME_TO_GRID", JSON.stringify({ imgSrc }));
 
   setTimeout(() => {
     window.location.href = "grid.html";   // grid mode first; the gallery is one tap away
