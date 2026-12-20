@@ -85,11 +85,21 @@ function touchMetrics(){
   const w = feed.clientWidth;
   const gap = parseFloat(getComputedStyle(feed).columnGap || getComputedStyle(feed).gap) || 10;
   const colW = (w - gap) / 2;
-  return { w, gap, colW, rowH: colW * 0.75 };
+  return { w, gap, colW, rowH: colW * 0.75, step: colW + gap };
 }
 
-/* slot index -> row of the open tile when project i is fully open */
-const openRow = i => (i % 2 === 0 ? i / 2 : (i + 1) / 2);
+/* A "state" is the layout with project o fully open (o = -1: nothing open).
+   The open project takes a whole row. If it sits in the left place it pushes everything
+   after it along one place; if it sits in the right place it moves down to its own row,
+   leaving that place empty, so everything after it moves along two. */
+const openRow = o => (o % 2 === 0 ? o / 2 : (o + 1) / 2);
+const shiftOf = o => (o < 0 ? 0 : o % 2 === 0 ? 1 : 2);
+const slotOf = (j, o) => (o < 0 || j < o ? j : j + shiftOf(o));
+
+const HOLD = 0.2;   // share of each step at either end where the open project just stays open
+const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+const blend = p => ease((p - HOLD) / (1 - 2 * HOLD));
 
 function touchMeasure(){
   const M = touchMetrics();
@@ -97,100 +107,113 @@ function touchMeasure(){
   const ft = feed.offsetTop;
   const n = tiles.length;
   const openH = tiles.map(t => M.w * t.ratio);
-  const O = tiles.map((_, i) => ft + openRow(i) * (M.rowH + M.gap) + openH[i] / 2 - vh / 2);
-  const SEG = Math.max(300, vh * 0.6);
-  const V0 = Math.max(SEG / 2, O[0]);
-  const V = tiles.map((_, i) => V0 + i * SEG);
+  const rowStep = M.rowH + M.gap;
+  // scroll position at which project o is open and centred on screen
+  const O = tiles.map((_, o) => ft + openRow(o) * rowStep + openH[o] / 2 - vh / 2);
+  const SEG = Math.max(640, vh * 1.25);            // scrolling it takes to move on one project
+  const V0 = (1 - HOLD) * SEG;
+  const V = tiles.map((_, o) => V0 + o * SEG);
   const last = n - 1;
   const rows = Math.ceil((n + 2) / 2);
-  const feedH = rows * (M.rowH + M.gap) + Math.max(...openH);
-  feed.style.height = `${feedH}px`;
-  const bottom = Math.max(O[last], ft + feedH + 40 - vh * 0.55);
-  const total = V[last] + (bottom - O[last]) + SEG / 2;
-  document.body.style.height = `${total + vh}px`;
-  T = { M, O, V, SEG, V0, last, bottom, openH };
+  feed.style.height = `${rows * rowStep + Math.max(...openH)}px`;
+  const bottom = Math.max(O[last], ft + Math.ceil(n / 2) * rowStep + 40 - vh);
+  const maxY = V[last] + Math.max(SEG, bottom - O[last]);
+  document.body.style.height = `${maxY + vh}px`;
+  T = { M, O, V, SEG, V0, last, bottom, openH, rowStep };
+  wrote.clear();
 }
 
-const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
-const mix = (a, b, t) => a + (b - a) * t;
-
-/* fully open for a short hold around its anchor, closed by the half-way point */
-const HOLD = 0.2;
-function openAmount(d){ return 1 - ease((Math.abs(d) - HOLD) / (0.5 - HOLD)); }
-
-/* which project is opening, how far, and where the layer sits for this scroll */
+/* for this scroll: blending from state a to state b by t, and where the layer sits */
 function touchState(){
-  const y = window.scrollY;
+  const y = Math.max(0, window.scrollY);
   const { O, V, SEG, V0, last, bottom } = T;
-  if (y <= V0) return { i: 0, k: openAmount(Math.min(0, (y - V0) / SEG)), offset: y - V0 + O[0] };
-  if (y >= V[last]) { const q = y - V[last]; return { i: last, k: openAmount(q / SEG), offset: Math.min(O[last] + q, bottom) }; }
-  const i = Math.floor((y - V0) / SEG);
+  if (y < V0) return { a: -1, b: 0, t: blend(1 - (V0 - y) / SEG), offset: mix(0, O[0], y / V0) };
+  if (y >= V[last]) {
+    const q = y - V[last];
+    return { a: last, b: -1, t: blend(q / SEG), offset: Math.min(O[last] + q, bottom) };
+  }
+  const i = Math.min(last - 1, Math.floor((y - V0) / SEG));
   const p = (y - V[i]) / SEG;
-  const j = p < 0.5 ? i : i + 1;
-  return { i: j, k: openAmount(p < 0.5 ? p : p - 1), offset: mix(O[i], O[i + 1], p) };
+  return { a: i, b: i + 1, t: blend(p), offset: mix(O[i], O[i + 1], p) };
 }
 
-/* x, y of a (fractional) slot. Between the right place of one row and the left place of
-   the next, a tile slides out past the right edge and back in from the left. */
-function slotXY(s, rowY, M){
-  const r = Math.floor(s / 2);
-  const c = s - r * 2;                       // 0 left, 1 right, (1,2) wrapping
-  const step = M.colW + M.gap;
-  if (c <= 1) return { x: c * step, y: rowY(r) };
-  const f = c - 1;
-  if (f < 0.5) return { x: step + (f / 0.5) * (M.w + M.gap - step + 24), y: rowY(r) };
-  return { x: -step - 24 + ((f - 0.5) / 0.5) * (step + 24), y: rowY(r + 1) };
+/* only touch the styles that actually changed since the last frame */
+const wrote = new Map();
+function put(el, prop, val){
+  let m = wrote.get(el);
+  if (!m) { m = {}; wrote.set(el, m); }
+  if (m[prop] === val) return;
+  m[prop] = val;
+  if (prop[0] === "-") el.style.setProperty(prop, val); else el.style[prop] = val;
 }
 
 let lastBg = null;
 
 function touchRender(){
   if (!T) return;
-  const { M, openH } = T;
-  const { i, k, offset } = touchState();
-  gwrap.style.transform = `translate3d(0, ${-Math.max(0, offset)}px, 0)`;
+  const { M, openH, rowStep } = T;
+  const { a, b, t, offset } = touchState();
+  put(gwrap, "transform", `translate3d(0, ${(-Math.max(0, offset)).toFixed(1)}px, 0)`);
 
-  const odd = i % 2 === 1;
-  // an open project in the right place first wraps to the next row, then grows
-  const move = odd ? ease(k * 2) : 0;
-  const grow = odd ? ease(k * 2 - 1) : k;
-  const R = odd ? (i + 1) / 2 : i / 2;       // row the open project ends up on
-  const extra = (mix(M.rowH, openH[i], grow) - M.rowH);
-  const rowY = r => r * (M.rowH + M.gap) + (r > R ? extra : 0);
+  const Ra = a < 0 ? Infinity : openRow(a), Ea = a < 0 ? 0 : openH[a] - M.rowH;
+  const Rb = b < 0 ? Infinity : openRow(b), Eb = b < 0 ? 0 : openH[b] - M.rowH;
+  // the closing project gets out of the way a little ahead of the opening one, so the two
+  // don't land on top of each other while they share a row
+  const tA = ease(t * 1.5), tB = ease(t * 1.5 - 0.5);
+  const rowY = r => r * rowStep + (r > Ra ? Ea : 0) * (1 - tA) + (r > Rb ? Eb : 0) * tB;
 
-  tiles.forEach((t, j) => {
-    const st = t.el.style;
-    let slot = j;
-    if (j > i) {
-      // pushed along by one (or two) places; rows further down follow a little later,
-      // so the push travels down the page like a chain instead of everything at once
-      const ra = Math.min(4, Math.floor((j - i) / 2));
-      const lag = t => Math.min(1, Math.max(0, t * (1 + 0.22 * 4) - 0.22 * ra));
-      slot += odd ? lag(move) + lag(grow) : lag(grow);
+  // where a (fractional) place is. Past the right place of a row a project slides out
+  // of the right edge, and exactly as much of it comes back in at the left of the next row.
+  const slotRect = s => {
+    const r = Math.floor(s / 2), c = s - r * 2;
+    return { x: c * M.step, y: rowY(r), wrap: c > 1 ? { x: (c - 2) * M.step, y: rowY(r + 1) } : null };
+  };
+  const fullRect = o => ({ x: 0, y: rowY(openRow(o)), w: M.w, h: openH[o] });
+
+  tiles.forEach((tile, j) => {
+    const el = tile.el;
+    let x, y, w = M.colW, h = M.rowH, wrap = null, open = 0;
+    if (j === a || j === b) {
+      // the project closing (a) or opening (b) changes size between its place and a full row
+      const A = j === a ? fullRect(j) : { ...slotRect(slotOf(j, a)), w: M.colW, h: M.rowH };
+      const B = j === b ? fullRect(j) : { ...slotRect(slotOf(j, b)), w: M.colW, h: M.rowH };
+      const k = j === a ? tA : tB;
+      x = mix(A.x, B.x, k); y = mix(A.y, B.y, k);
+      w = mix(A.w, B.w, k); h = mix(A.h, B.h, k);
+      open = j === a ? 1 - tA : tB;
+    } else {
+      const p = slotRect(mix(slotOf(j, a), slotOf(j, b), t));
+      x = p.x; y = p.y; wrap = p.wrap;
     }
-    if (j === i) {
-      const base = slotXY(j + move, rowY, M);
-      const w = mix(M.colW, M.w, grow);
-      const h = mix(M.rowH, openH[i], grow);
-      st.width = `${w}px`; st.height = `${h}px`;
-      st.transform = `translate3d(${mix(base.x, 0, grow)}px, ${base.y}px, 0)`;
-      st.zIndex = "2";
-      st.setProperty("--open", grow.toFixed(3));
-      return;
+    put(el, "width", `${w.toFixed(1)}px`);
+    put(el, "height", `${h.toFixed(1)}px`);
+    put(el, "transform", `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`);
+    put(el, "zIndex", open > 0 ? "2" : "");
+    put(el, "--open", open.toFixed(2));
+    const c = tile.clone;
+    put(c, "visibility", wrap ? "visible" : "hidden");
+    if (wrap) {
+      put(c, "width", `${M.colW.toFixed(1)}px`); put(c, "height", `${M.rowH.toFixed(1)}px`);
+      put(c, "transform", `translate3d(${wrap.x.toFixed(1)}px, ${wrap.y.toFixed(1)}px, 0)`);
     }
-    const p = slotXY(slot, rowY, M);
-    st.width = `${M.colW}px`; st.height = `${M.rowH}px`;
-    st.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
-    st.zIndex = "";
-    st.setProperty("--open", "0");
   });
 
-  const best = grow > 0.5 ? tiles[i] : null;
+  const lead = t < 0.5 ? a : b;
+  const best = lead >= 0 ? tiles[lead] : null;
   if (best !== lastBg) { lastBg = best; setBg(best ? best.bg : START_BG); }
 }
 
 if (isTouch) {
   document.documentElement.classList.add("is-touch");
+  // the copy that shows the part of a project wrapping into the next row
+  tiles.forEach(tile => {
+    const c = tile.el.cloneNode(true);
+    c.classList.add("tile--wrap");
+    c.setAttribute("aria-hidden", "true");
+    c.tabIndex = -1;
+    c.addEventListener("click", e => { e.preventDefault(); tile.el.click(); });
+    tile.clone = c;
+  });
   let ticking = false;
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; touchRender(); }); } };
   window.addEventListener("scroll", request, { passive: true });
@@ -211,7 +234,7 @@ let lastCols = 0;
 function layout(force = false){
   if (isTouch) {
     if (feed.firstElementChild?.classList.contains("feed__col") || !feed.firstElementChild)
-      feed.replaceChildren(...tiles.map(t => t.el));
+      feed.replaceChildren(...tiles.map(t => t.el), ...tiles.map(t => t.clone));
     touchMeasure();
     touchRender();
     return;

@@ -250,7 +250,12 @@ body.grid-page{
   will-change:transform;
 }
 /* tiles are placed by grid.js; the opening one spans both columns and the rest re-flow */
-.is-touch .feed{ display:block; position:relative; }
+.is-touch .feed{
+  display:block; position:relative;
+  /* a project leaving at the right edge is cut there, and its copy at the left edge */
+  clip-path:inset(-80px 0 -80px 0);
+}
+.is-touch .tile--wrap{ visibility:hidden; }
 .is-touch .tile{
   position:absolute;
   left:0; top:0;
