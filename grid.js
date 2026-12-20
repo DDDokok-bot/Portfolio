@@ -115,7 +115,7 @@ function touchMeasure(){
   const vh = window.innerHeight;
   const ft = feed.offsetTop;                         // feed top inside the fixed layer
   const O = open.map((L, i) => ft + L.pos[i].y + L.pos[i].h / 2 - vh / 2);   // layer offset with i centred
-  const SEG = Math.max(240, vh * 0.5);              // scroll distance per project
+  const SEG = Math.max(300, vh * 0.6);              // scroll distance per project
   const V0 = Math.max(SEG / 2, O[0]);
   const V = tiles.map((_, i) => V0 + i * SEG);
   const last = tiles.length - 1;
@@ -123,7 +123,10 @@ function touchMeasure(){
   const total = V[last] + (bottom - O[last]) + SEG / 2;
 
   document.body.style.height = `${total + vh}px`;
+  const full = touchMetrics().w;
+  tiles.forEach(t => { t.el.style.width = `${full}px`; t.el.style.height = `${full * t.ratio}px`; });
   T = { none, open, O, V, SEG, V0, last, bottom, total };
+  springs = null;
 }
 
 const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
@@ -132,53 +135,87 @@ const mix = (a, b, t) => a + (b - a) * t;
 function blend(A, B, t){
   return A.pos.map((p, i) => {
     const q = B.pos[i];
-    return { x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), w: mix(p.w, q.w, t), h: mix(p.h, q.h, t) };
+    return { x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), w: mix(p.w, q.w, t) };
   });
 }
 
-let lastBg = null;
+/* how open project i is, from its distance to its anchor (in stretches):
+   fully open for a short hold around the anchor, then it closes by the half-way point */
+const HOLD = 0.2;
+function openAmount(d){ return 1 - ease((Math.abs(d) - HOLD) / (0.5 - HOLD)); }
 
-function touchRender(){
-  if (!T) return;
+/* Where everything should be for the current scroll: tile targets + layer offset. */
+function touchTargets(){
   const y = window.scrollY;
   const { none, open, O, V, SEG, V0, last, bottom } = T;
   const amt = new Array(tiles.length).fill(0);
-  let pos, offset;
+  let target, offset;
 
   if (y <= V0) {
-    // intro scrolls normally; the first project opens over the last half-stretch
-    const k = ease((y - (V0 - SEG / 2)) / (SEG / 2));
-    pos = blend(none, open[0], k);
-    amt[0] = k;
+    const k = openAmount(Math.min(0, (y - V0) / SEG));
+    target = blend(none, open[0], k); amt[0] = k;
     offset = y - V0 + O[0];
   } else if (y >= V[last]) {
-    // after the last project: it closes, then the page scrolls on to the end
     const q = y - V[last];
-    const k = 1 - ease(q / (SEG / 2));
-    pos = blend(none, open[last], k);
-    amt[last] = k;
+    const k = openAmount(q / SEG);
+    target = blend(none, open[last], k); amt[last] = k;
     offset = Math.min(O[last] + q, bottom);
   } else {
     const i = Math.floor((y - V0) / SEG);
     const p = (y - V[i]) / SEG;
     offset = mix(O[i], O[i + 1], p);
-    if (p < 0.5) { const k = 1 - ease(p * 2); pos = blend(none, open[i], k); amt[i] = k; }
-    else { const k = ease(p * 2 - 1); pos = blend(none, open[i + 1], k); amt[i + 1] = k; }
+    const j = p < 0.5 ? i : i + 1;
+    const k = openAmount(p < 0.5 ? p : p - 1);
+    target = blend(none, open[j], k); amt[j] = k;
   }
+  return { target, offset, amt };
+}
 
+/* Tiles chase their targets with a spring, like icons making room on a phone home
+   screen: they glide and settle instead of sliding in lock-step with the finger.
+   Tiles further from the opening one react a touch later, so the re-flow ripples out. */
+const SPRING = { stiffness: 260, damping: 26 };
+let springs = null, lastTime = 0, running = false, lastBg = null;
+
+function touchRender(){
+  if (!T) return;
+  const { target, offset, amt } = touchTargets();
   gwrap.style.transform = `translate3d(0, ${-Math.max(0, offset)}px, 0)`;
+
+  const active = amt.indexOf(Math.max(...amt));
+  if (!springs) springs = target.map(p => ({ x: p.x, y: p.y, w: p.w, vx: 0, vy: 0, vw: 0 }));
   tiles.forEach((t, i) => {
-    const p = pos[i], s = t.el.style;
-    s.width = `${p.w}px`;
-    s.height = `${p.h}px`;
-    s.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
-    s.zIndex = amt[i] > 0.01 ? "2" : "";
-    s.setProperty("--open", amt[i].toFixed(3));
+    springs[i].tx = target[i].x; springs[i].ty = target[i].y; springs[i].tw = target[i].w;
+    // ripple: neighbours of the opening tile in the order follow fastest
+    springs[i].k = SPRING.stiffness * Math.max(0.45, 1 - 0.09 * Math.abs(i - active));
+    t.el.style.setProperty("--open", amt[i].toFixed(3));
+    t.el.style.zIndex = amt[i] > 0.01 ? "2" : "";
   });
 
   const strongest = Math.max(...amt);
-  const best = strongest > 0.5 ? tiles[amt.indexOf(strongest)] : null;
+  const best = strongest > 0.5 ? tiles[active] : null;
   if (best !== lastBg) { lastBg = best; setBg(best ? best.bg : START_BG); }
+
+  if (!running) { running = true; lastTime = performance.now(); requestAnimationFrame(step); }
+}
+
+function step(now){
+  const dt = Math.min(0.032, (now - lastTime) / 1000);
+  lastTime = now;
+  const full = touchMetrics().w;
+  let moving = false;
+  springs.forEach((s, i) => {
+    for (const [p, v, tgt] of [["x", "vx", "tx"], ["y", "vy", "ty"], ["w", "vw", "tw"]]) {
+      const a = s.k * (s[tgt] - s[p]) - SPRING.damping * s[v];
+      s[v] += a * dt;
+      s[p] += s[v] * dt;
+      if (Math.abs(s[tgt] - s[p]) > 0.3 || Math.abs(s[v]) > 0.3) moving = true;
+      else { s[p] = s[tgt]; s[v] = 0; }
+    }
+    // only transforms change per frame (no re-layout): each tile is full width, scaled down
+    tiles[i].el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) scale(${s.w / full})`;
+  });
+  if (moving) requestAnimationFrame(step); else running = false;
 }
 
 if (isTouch) {
