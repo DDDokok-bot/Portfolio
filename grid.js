@@ -65,15 +65,20 @@ function applyFocus(el, bg){
   setBg(el ? bg : START_BG);
 }
 
-/* ---------- phones: one project open at a time, the rest make room ----------
-   Phones have no hover, so the feed moves one project at a time. The open project
-   takes the full width in its place in the grid and the others are pushed aside and
-   re-flow around it (like icons making room on a phone home screen). Each swipe opens
-   the next or previous project; the page then settles with it in the middle. */
+/* ---------- phones: projects open and close as you scroll ----------
+   Phones have no hover. While you scroll, the project in the middle of the screen
+   grows to the full width and the others are pushed aside and re-flow around it;
+   scrolling on, it shrinks back as the next one grows. Everything follows the finger
+   and stops wherever you stop: no snapping.
+
+   How: the page keeps its normal (native) scroll, but the content is drawn in a fixed
+   layer. Each project gets an equal stretch of scroll. Within a stretch the layout is
+   blended between "this one open" -> "none open" -> "next one open", and the layer is
+   moved so the opening project stays in the middle of the screen. */
 
 const isTouch = !canHover;
-let openIdx = -1;          // -1: intro in view, nothing open
-let settling = false;      // true while we scroll the page ourselves
+const gwrap = document.querySelector(".gwrap");
+let T = null;              // cached layouts and scroll anchors
 
 function touchMetrics(){
   const w = feed.clientWidth;
@@ -81,7 +86,7 @@ function touchMetrics(){
   return { w, gap, colW: (w - gap) / 2 };
 }
 
-/* positions for every tile when project `f` is open (two columns, open one spans both) */
+/* positions for every tile when project `f` is open (-1: none). Two columns; the open one spans both. */
 function touchLayout(f){
   const { w, gap, colW } = touchMetrics();
   const h = [0, 0];
@@ -101,69 +106,87 @@ function touchLayout(f){
   return { pos, height: Math.max(h[0], h[1]) };
 }
 
-function touchApply(f, animate){
-  const { pos, height } = touchLayout(f);
-  feed.classList.toggle("is-animating", !!animate);
-  feed.style.height = `${height}px`;
+function touchMeasure(){
+  const none = touchLayout(-1);
+  const open = tiles.map((_, i) => touchLayout(i));
+  const feedH = Math.max(none.height, ...open.map(L => L.height));
+  feed.style.height = `${feedH}px`;
+
+  const vh = window.innerHeight;
+  const ft = feed.offsetTop;                         // feed top inside the fixed layer
+  const O = open.map((L, i) => ft + L.pos[i].y + L.pos[i].h / 2 - vh / 2);   // layer offset with i centred
+  const SEG = Math.max(240, vh * 0.5);              // scroll distance per project
+  const V0 = Math.max(SEG / 2, O[0]);
+  const V = tiles.map((_, i) => V0 + i * SEG);
+  const last = tiles.length - 1;
+  const bottom = Math.max(O[last], ft + feedH + 40 - vh * 0.55);
+  const total = V[last] + (bottom - O[last]) + SEG / 2;
+
+  document.body.style.height = `${total + vh}px`;
+  T = { none, open, O, V, SEG, V0, last, bottom, total };
+}
+
+const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+
+function blend(A, B, t){
+  return A.pos.map((p, i) => {
+    const q = B.pos[i];
+    return { x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), w: mix(p.w, q.w, t), h: mix(p.h, q.h, t) };
+  });
+}
+
+let lastBg = null;
+
+function touchRender(){
+  if (!T) return;
+  const y = window.scrollY;
+  const { none, open, O, V, SEG, V0, last, bottom } = T;
+  const amt = new Array(tiles.length).fill(0);
+  let pos, offset;
+
+  if (y <= V0) {
+    // intro scrolls normally; the first project opens over the last half-stretch
+    const k = ease((y - (V0 - SEG / 2)) / (SEG / 2));
+    pos = blend(none, open[0], k);
+    amt[0] = k;
+    offset = y - V0 + O[0];
+  } else if (y >= V[last]) {
+    // after the last project: it closes, then the page scrolls on to the end
+    const q = y - V[last];
+    const k = 1 - ease(q / (SEG / 2));
+    pos = blend(none, open[last], k);
+    amt[last] = k;
+    offset = Math.min(O[last] + q, bottom);
+  } else {
+    const i = Math.floor((y - V0) / SEG);
+    const p = (y - V[i]) / SEG;
+    offset = mix(O[i], O[i + 1], p);
+    if (p < 0.5) { const k = 1 - ease(p * 2); pos = blend(none, open[i], k); amt[i] = k; }
+    else { const k = ease(p * 2 - 1); pos = blend(none, open[i + 1], k); amt[i + 1] = k; }
+  }
+
+  gwrap.style.transform = `translate3d(0, ${-Math.max(0, offset)}px, 0)`;
   tiles.forEach((t, i) => {
     const p = pos[i], s = t.el.style;
     s.width = `${p.w}px`;
     s.height = `${p.h}px`;
-    s.transform = `translate(${p.x}px, ${p.y}px)`;
-    t.pos = p;
+    s.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
+    s.zIndex = amt[i] > 0.01 ? "2" : "";
+    s.setProperty("--open", amt[i].toFixed(3));
   });
-  if (f >= 0) applyFocus(tiles[f].el, tiles[f].bg); else applyFocus(null);
-  return pos;
-}
 
-function feedTop(){ return feed.getBoundingClientRect().top + window.scrollY; }
-
-function centreOn(f, smooth){
-  settling = true;
-  const top = f < 0 ? 0 : feedTop() + tiles[f].pos.y + tiles[f].pos.h / 2 - window.innerHeight / 2;
-  window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
-  clearTimeout(centreOn.t);
-  centreOn.t = setTimeout(() => { settling = false; }, smooth ? 650 : 60);
-}
-
-function openAt(f){
-  f = Math.max(-1, Math.min(tiles.length - 1, f));
-  const changed = f !== openIdx;
-  openIdx = f;
-  if (changed) touchApply(f, true);
-  centreOn(f, true);
-}
-
-/* after each swipe: step to the next / previous project, or settle back */
-function onSwipeEnd(){
-  if (settling) return;
-  const mid = window.scrollY + window.innerHeight / 2;
-  if (openIdx < 0) {
-    if (window.scrollY > 60) openAt(0);
-    return;
-  }
-  const p = tiles[openIdx].pos;
-  const delta = mid - (feedTop() + p.y + p.h / 2);
-  const step = Math.max(40, p.h * 0.12);
-  if (delta > step) {
-    // a long fling can pass several projects
-    openAt(openIdx + Math.max(1, Math.round(delta / (p.h * 0.9))));
-  } else if (delta < -step) {
-    const back = Math.max(1, Math.round(-delta / (p.h * 0.9)));
-    openAt(openIdx === 0 && window.scrollY < feedTop() - window.innerHeight * 0.3 ? -1 : openIdx - back);
-  } else {
-    centreOn(openIdx, true);
-  }
+  const strongest = Math.max(...amt);
+  const best = strongest > 0.5 ? tiles[amt.indexOf(strongest)] : null;
+  if (best !== lastBg) { lastBg = best; setBg(best ? best.bg : START_BG); }
 }
 
 if (isTouch) {
   document.documentElement.classList.add("is-touch");
-  let fingerDown = false, endTimer = 0;
-  const schedule = () => { clearTimeout(endTimer); endTimer = setTimeout(() => { if (!fingerDown) onSwipeEnd(); }, 140); };
-  window.addEventListener("touchstart", () => { fingerDown = true; clearTimeout(endTimer); }, { passive: true });
-  window.addEventListener("touchend", () => { fingerDown = false; schedule(); }, { passive: true });
-  window.addEventListener("scroll", () => { if (!settling) schedule(); }, { passive: true });
-  window.addEventListener("resize", () => { touchApply(openIdx, false); });
+  let ticking = false;
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; touchRender(); }); } };
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", () => { touchMeasure(); touchRender(); });
 }
 
 /* ---------- masonry: each tile goes into the shortest column, keeping order ---------- */
@@ -181,7 +204,8 @@ function layout(force = false){
   if (isTouch) {
     if (feed.firstElementChild?.classList.contains("feed__col") || !feed.firstElementChild)
       feed.replaceChildren(...tiles.map(t => t.el));
-    touchApply(openIdx, false);
+    touchMeasure();
+    touchRender();
     return;
   }
   const n = columnCount();

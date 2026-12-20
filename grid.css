@@ -241,27 +241,27 @@ body.grid-page{
 
 .tile:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 
-/* ---------- phones: one project open at a time (grid.js adds .is-touch) ---------- */
+/* ---------- phones: projects open and close as you scroll (grid.js adds .is-touch) ---------- */
 
-/* tiles are placed by grid.js; the open one spans both columns and the rest re-flow */
+/* the content is drawn in a fixed layer that grid.js moves with the page scroll */
+.is-touch .gwrap{
+  position:fixed;
+  top:0; left:0; right:0;
+  will-change:transform;
+}
+/* tiles are placed by grid.js; the opening one spans both columns and the rest re-flow */
 .is-touch .feed{ display:block; position:relative; }
 .is-touch .tile{
   position:absolute;
   left:0; top:0;
-  transform-origin:0 0;
-}
-.is-touch .feed.is-animating .tile{
-  transition:
-    transform 520ms cubic-bezier(.2,.8,.2,1),
-    width 520ms cubic-bezier(.2,.8,.2,1),
-    height 520ms cubic-bezier(.2,.8,.2,1),
-    opacity 300ms ease, filter 300ms ease;
+  transition:none;
+  will-change:transform, width, height;
 }
 .is-touch .tile__img{ width:100%; height:100%; object-fit:cover; }
-/* room so the last project can reach the middle of the screen */
-.is-touch .gwrap{ padding-bottom:45vh; }
-.is-touch .tile__info{ transition-delay:200ms; }
-/* on phones the other projects stay as they are, no fading */
+.is-touch .tile__info{ opacity:var(--open, 0); transition:none; }
+.is-touch .tile__title,
+.is-touch .tile__tags{ transform:none; transition:none; }
+/* no fading of the other projects on phones */
 .is-touch .feed.has-focus .tile{ opacity:1; filter:none; }
 
 /* ---------- smaller screens ---------- */
