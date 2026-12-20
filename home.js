@@ -14,6 +14,6 @@ btnWorks.addEventListener("click", () => {
   }));
 
   setTimeout(() => {
-    window.location.href = "home.html";
+    window.location.href = "grid.html";   // grid mode first; the gallery is one tap away
   }, 220);
 });
