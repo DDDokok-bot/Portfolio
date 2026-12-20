@@ -71,8 +71,8 @@
 
   function start(){ if (!running) { running = true; requestAnimationFrame(tick); } }
 
-  window.addEventListener("pointermove", e => poke(e.clientX, e.clientY), { passive: true });
-  window.addEventListener("touchmove", e => { const t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
+  window.addEventListener("pointermove", e => { if (e.pointerType !== "touch") poke(e.clientX, e.clientY); }, { passive: true });
+  // phones: react to the touch only, not every scroll frame (keeps scrolling smooth)
   window.addEventListener("touchstart", e => { const t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
   window.addEventListener("resize", resize);
   resize();
