@@ -19,15 +19,51 @@ body{ font-family: var(--font-sans); }
   cursor:pointer;
 }
 
-/* ---------- direction filter ---------- */
+/* ---------- view mode toggle (top centre) ---------- */
 
-.areas{
+.modes{
   pointer-events:auto;
   display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:6px;
-  max-width:calc(100% - 240px);
+  gap:2px;
+  padding:3px;
+  border-radius:999px;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(0,0,0,.18);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+
+.modes__btn{
+  font-family: var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.08em;
+  color:rgba(0,0,0,.55);
+  text-decoration:none;
+  padding:8px 14px;
+  border-radius:999px;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.modes__btn:hover{ color:rgba(0,0,0,.9); }
+
+.modes__btn.is-on{
+  background:rgba(0,0,0,.86);
+  color:#fff;
+}
+
+/* ---------- direction filter (left column) ---------- */
+
+.areas{
+  position:fixed;
+  left:24px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
 }
 
 .areas__btn{
@@ -134,8 +170,12 @@ body{ font-family: var(--font-sans); }
   .bigtype__bottom{ margin-bottom:22px; }
 }
 
-@media (max-width: 1100px){
+@media (max-width: 900px){
   .areas{ display:none; }
+}
+
+@media (max-width: 640px){
+  .modes__btn{ padding:7px 10px; font-size:10px; }
 }
 
 @media (max-width: 640px){
@@ -199,3 +239,41 @@ body{ font-family: var(--font-sans); }
 
 /* cap the card by screen height too (value set in script.js), so short windows don't push text off screen */
 .stamp{ max-width:var(--card-max-w, none); }
+
+/* signal line sits on the right, so the category column has the left side */
+.route{ left:auto; right:clamp(14px, 4vw, 56px); }
+
+/* ---------- background: dot matrix + project backdrop ---------- */
+
+/* same dot matrix as grid mode (dots.js), light dots on the project colour */
+.stage .dots{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.backdrop{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+.backdrop__layer{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 700ms ease;
+}
+
+/* lines: the project's line art drawn into the colour */
+.bg-lines .backdrop__layer{ mix-blend-mode:multiply; }
+.bg-lines .backdrop__layer.is-on{ opacity:.22; }
+
+/* wash: the colour lets some white through, line art on top */
+.bg-wash .stage{ background:color-mix(in srgb, var(--bg) 72%, #fff); }
+.bg-wash .backdrop__layer{ mix-blend-mode:multiply; }
+.bg-wash .backdrop__layer.is-on{ opacity:.2; }
+
+/* photo: the cover photo, blurred and soft, under the colour */
+.bg-photo .backdrop__layer{ filter:blur(36px) saturate(1.1); transform:scale(1.15); mix-blend-mode:luminosity; }
+.bg-photo .backdrop__layer.is-on{ opacity:.45; }

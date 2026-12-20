@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jiyao Duan · Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="grid.css" />
+</head>
+<body class="grid-page">
+
+<header class="gtop">
+  <a class="gtop__btn" href="index.html">HOME</a>
+  <nav class="modes" aria-label="View mode">
+    <a class="modes__btn" href="home.html">GALLERY</a>
+    <a class="modes__btn is-on" href="grid.html" aria-current="page">GRID</a>
+  </nav>
+  <a class="gtop__btn" href="cv.html">ABOUT</a>
+</header>
+
+<canvas class="dots" id="dots" aria-hidden="true"></canvas>
+
+<main class="gwrap">
+  <section class="intro">
+    <div class="intro__who">
+      <p class="intro__lead">
+        An interaction designer exploring how small finger movements, muscle signals and pressure
+        could replace the keyboard and mouse.
+      </p>
+    </div>
+    <dl class="intro__facts">
+      <dt>Based</dt><dd>Pasadena · ArtCenter College of Design</dd>
+      <dt>Email</dt><dd><a href="mailto:jduan4@inside.artcenter.edu">jduan4@inside.artcenter.edu</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+16265294220">+1 626 529 4220</a></dd>
+      <dt>CV</dt><dd><a href="cv.html">View →</a></dd>
+    </dl>
+  </section>
+
+  <section class="feed" id="feed" aria-label="Projects">
+    <!-- tiles are generated from projects.js -->
+  </section>
+</main>
+
+<script src="projects.js"></script>
+<script src="grid.js"></script>
+<script src="dots.js"></script>
+</body>
+</html>

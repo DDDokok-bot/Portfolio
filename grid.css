@@ -1,0 +1,287 @@
+/*
+  Grid mode (grid.html): an image-only feed, one picture per project at its
+  own shape. It shares the gallery's language: the
+  card corners and shadow, the hook + mono tag type, and
+  the page colour that turns to the project in focus (lighter here than in
+  the gallery). Content lives in projects.js.
+*/
+
+:root{
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --paper:#efeee9;       /* same base and tint as the gallery (gallery.css) */
+  --ink:#161616;
+  --inkSoft:rgba(22,22,22,.52);
+  --tint:38%;            /* how much of the project colour shows on hover */
+  --bg:var(--paper);
+  --gap:18px;
+  --side:clamp(16px, 3.2vw, 48px);
+}
+
+*{ box-sizing:border-box; }
+
+html,body{ margin:0; }
+
+body.grid-page{
+  background:color-mix(in srgb, var(--bg) var(--tint), var(--paper));
+  color:var(--ink);
+  font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+  transition:background-color 600ms ease;
+}
+
+/* background: a sparse dot matrix, like a touch / pressure sensor.
+   Dots near the cursor or finger swell (dots.js), a small nod to the input work. */
+.dots{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ---------- top bar (same as the gallery) ---------- */
+
+.gtop{
+  position:fixed;
+  inset:12px 12px auto 12px;
+  height:44px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:50;
+  pointer-events:none;
+}
+
+.gtop__btn{
+  pointer-events:auto;
+  border:1px solid rgba(0,0,0,.18);
+  background:rgba(255,255,255,.75);
+  color:rgba(0,0,0,.85);
+  padding:10px 14px;
+  border-radius:999px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-decoration:none;
+}
+
+.modes{
+  pointer-events:auto;
+  display:flex;
+  gap:2px;
+  padding:3px;
+  border-radius:999px;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(0,0,0,.18);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+
+.modes__btn{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.08em;
+  color:rgba(0,0,0,.55);
+  text-decoration:none;
+  padding:8px 14px;
+  border-radius:999px;
+  transition:background 200ms ease, color 200ms ease;
+}
+
+.modes__btn:hover{ color:rgba(0,0,0,.9); }
+
+.modes__btn.is-on{
+  background:rgba(0,0,0,.86);
+  color:#fff;
+}
+
+/* ---------- intro: set like a gallery caption (hook + mono tags) ---------- */
+
+.gwrap{
+  position:relative;
+  z-index:1;
+  padding:0 var(--side) 72px;
+}
+
+.intro{
+  padding-top:clamp(120px, 19vh, 210px);
+  padding-bottom:clamp(20px, 2vw, 28px);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:40px;
+}
+
+.intro__lead{
+  margin:0;
+  max-width:620px;
+  font-size:clamp(22px, 2vw, 30px);
+  line-height:1.18;
+  font-weight:600;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+}
+
+.intro__tags{
+  margin:16px 0 0;
+  font-family:var(--font-mono);
+  font-size:clamp(11px, .9vw, 13px);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--inkSoft);
+}
+
+.intro__facts{
+  margin:0;
+  display:grid;
+  grid-template-columns:auto auto;
+  column-gap:20px;
+  row-gap:7px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  line-height:1.35;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  flex-shrink:0;
+}
+
+.intro__facts dt{ color:var(--inkSoft); }
+.intro__facts dd{ margin:0; }
+.intro__facts a{ color:inherit; text-decoration:none; border-bottom:1px solid rgba(0,0,0,.35); }
+.intro__facts a:hover{ border-bottom-color:var(--ink); }
+.intro__facts dd:has(a[href^="mailto"]){ text-transform:none; letter-spacing:.04em; }
+
+/* ---------- feed (masonry columns are built in grid.js) ---------- */
+
+.feed{
+  display:flex;
+  align-items:flex-start;
+  gap:var(--gap);
+}
+
+.feed__col{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+}
+
+/* tiles use the gallery card's corner and shadow */
+.tile{
+  position:relative;
+  display:block;
+  overflow:hidden;
+  border-radius:10px;
+  background:rgba(0,0,0,.08);
+  box-shadow:0 14px 24px rgba(0,0,0,.18), 0 4px 10px rgba(0,0,0,.10);
+  cursor:pointer;
+  color:#fff;
+  text-decoration:none;
+  transition:opacity 260ms ease, filter 260ms ease, transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms ease;
+}
+
+.tile__img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* the picture fades back, then the name and tags come up at bottom left */
+.tile__info{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:clamp(14px, 1.4vw, 22px);
+  background:linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,.15) 55%, rgba(0,0,0,.05));
+  opacity:0;
+  transition:opacity 320ms ease;
+}
+
+.tile__title{
+  font-size:clamp(17px, 1.35vw, 22px);
+  font-weight:700;
+  letter-spacing:-.005em;
+  line-height:1.15;
+  transform:translateY(6px);
+  transition:transform 380ms cubic-bezier(.2,.7,.2,1);
+}
+
+.tile__tags{
+  margin-top:6px;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  opacity:.8;
+  transform:translateY(6px);
+  transition:transform 380ms cubic-bezier(.2,.7,.2,1) 40ms;
+}
+
+/* focus works like the gallery: the others step back, the page takes the project's colour.
+   Desktop: the tile under the mouse. Phone: the tile in the middle of the screen (grid.js). */
+.feed.has-focus .tile{ opacity:.4; filter:blur(.8px) saturate(.6); }
+.feed.has-focus .tile.is-focus{
+  opacity:1;
+  filter:none;
+  transform:scale(1.02);
+  box-shadow:0 22px 40px rgba(0,0,0,.24), 0 6px 14px rgba(0,0,0,.12);
+}
+.tile.is-focus .tile__info{ opacity:1; }
+.tile.is-focus .tile__title,
+.tile.is-focus .tile__tags{ transform:none; }
+
+.tile:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+
+/* ---------- phones: one project open at a time (grid.js adds .is-touch) ---------- */
+
+/* tiles are placed by grid.js; the open one spans both columns and the rest re-flow */
+.is-touch .feed{ display:block; position:relative; }
+.is-touch .tile{
+  position:absolute;
+  left:0; top:0;
+  transform-origin:0 0;
+}
+.is-touch .feed.is-animating .tile{
+  transition:
+    transform 520ms cubic-bezier(.2,.8,.2,1),
+    width 520ms cubic-bezier(.2,.8,.2,1),
+    height 520ms cubic-bezier(.2,.8,.2,1),
+    opacity 300ms ease, filter 300ms ease;
+}
+.is-touch .tile__img{ width:100%; height:100%; object-fit:cover; }
+/* room so the last project can reach the middle of the screen */
+.is-touch .gwrap{ padding-bottom:45vh; }
+.is-touch .tile__info{ transition-delay:200ms; }
+/* on phones the other projects stay as they are, no fading */
+.is-touch .feed.has-focus .tile{ opacity:1; filter:none; }
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 900px){
+  .intro{ flex-direction:column; align-items:flex-start; gap:26px; }
+}
+
+@media (max-width: 640px){
+  :root{ --gap:10px; }
+  .gtop{ inset:10px 10px auto 10px; height:40px; }
+  .gtop__btn{ padding:9px 12px; font-size:11px; }
+  .modes__btn{ padding:7px 10px; font-size:10px; }
+  .intro{ padding-top:100px; padding-bottom:18px; }
+  .intro__lead{ font-size:22px; }
+  .intro__tags{ font-size:10px; margin-top:12px; }
+  .intro__facts{ font-size:10px; column-gap:14px; }
+  .tile{ border-radius:8px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  body.grid-page, .tile, .tile__info, .tile__title, .tile__tags{ transition:none; }
+}

@@ -9,6 +9,8 @@
   bg    – page background color while this card is in focus
   img   – card image (also used for the full-screen transition)
   work  – page opened when the card is clicked
+  grid  – optional image for grid mode (grid.html), e.g. a portrait shot
+          for a different shape in the feed; falls back to img
 
   To add a project: create its work-N.html page, then add an entry here.
 */
@@ -102,6 +104,7 @@ const PROJECTS = [
     area: "UI/UX",
     bg: "#b8736a",
     img: "reference/forkcast-hero.webp",
+    grid: "reference/Kitchen.webp",
     work: "work-5.html"
   },
   {
