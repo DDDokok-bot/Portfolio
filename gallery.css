@@ -242,3 +242,38 @@ body{ font-family: var(--font-sans); }
 
 /* signal line sits on the right, so the category column has the left side */
 .route{ left:auto; right:clamp(14px, 4vw, 56px); }
+
+/* ---------- background: dot matrix + project backdrop ---------- */
+
+/* same dot matrix as grid mode (dots.js), light dots on the project colour */
+.stage .dots{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.backdrop{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+.backdrop__layer{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 700ms ease;
+}
+
+/* lines: the project's line art drawn into the colour */
+.bg-lines .backdrop__layer{ mix-blend-mode:multiply; }
+.bg-lines .backdrop__layer.is-on{ opacity:.22; }
+
+/* wash: the colour lets some white through, line art on top */
+.bg-wash .stage{ background:color-mix(in srgb, var(--bg) 72%, #fff); }
+.bg-wash .backdrop__layer{ mix-blend-mode:multiply; }
+.bg-wash .backdrop__layer.is-on{ opacity:.2; }
+
+/* photo: the cover photo, blurred and soft, under the colour */
+.bg-photo .backdrop__layer{ filter:blur(36px) saturate(1.1); transform:scale(1.15); mix-blend-mode:luminosity; }
+.bg-photo .backdrop__layer.is-on{ opacity:.45; }

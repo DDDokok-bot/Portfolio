@@ -130,6 +130,32 @@ const areaButtons = AREAS
     return btn;
   });
 
+/* ---------- project backdrop ----------
+   Variants for testing, picked with ?bg= in the address:
+   solid (default) · lines (line art over the colour) · wash (lighter colour + line art)
+   · photo (soft blurred cover photo under the colour) */
+
+const BG_VARIANTS = ["solid", "lines", "wash", "photo"];
+const bgVariant = BG_VARIANTS.find(v => new URLSearchParams(location.search).get("bg") === v) || "solid";
+document.body.classList.add(`bg-${bgVariant}`);
+
+const backdropLayers = [...document.querySelectorAll(".backdrop__layer")];
+let backdropFront = 0;
+
+function lineArtOf(src){
+  return src.replace(/^reference\//, "reference/lineart/").replace(/\.[a-z0-9]+$/i, ".webp");
+}
+
+function setBackdrop(i){
+  if (bgVariant === "solid" || !backdropLayers.length) return;
+  const src = bgVariant === "photo" ? data[i].img : lineArtOf(data[i].img);
+  const next = backdropLayers[1 - backdropFront];
+  next.style.backgroundImage = `url("${src}")`;
+  next.classList.add("is-on");
+  backdropLayers[backdropFront].classList.remove("is-on");
+  backdropFront = 1 - backdropFront;
+}
+
 /* ---------- rendering ---------- */
 
 function updateUI(i){
@@ -146,6 +172,7 @@ function updateUI(i){
   areaButtons.forEach(b => b.classList.toggle("is-on", b.dataset.area === d.area));
 
   document.documentElement.style.setProperty("--bg", d.bg);
+  setBackdrop(i);
 }
 
 let lastLayoutKey = "";

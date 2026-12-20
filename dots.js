@@ -6,6 +6,7 @@
   const canvas = document.getElementById("dots");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  const light = canvas.dataset.ink === "light";   // light dots on a coloured page
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const GAP = 22;         // px between dots
@@ -37,7 +38,9 @@
           const d = Math.hypot(x - px, y - py);
           if (d < REACH) { const t = 1 - d / REACH; k = t * t * strength; }
         }
-        ctx.fillStyle = `rgba(20,20,20,${0.16 + 0.34 * k})`;
+        ctx.fillStyle = light
+          ? `rgba(255,255,255,${0.2 + 0.45 * k})`
+          : `rgba(20,20,20,${0.16 + 0.34 * k})`;
         ctx.beginPath();
         ctx.arc(x, y, BASE + (PEAK - BASE) * k, 0, Math.PI * 2);
         ctx.fill();
