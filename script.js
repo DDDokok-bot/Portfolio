@@ -22,6 +22,8 @@ const MOVE_LERP = 0.35;
 const TOUCH_SENS_X = 0.0036;
 const TOUCH_SENS_Y = 0.0030;
 const TAP_MOVE_TOL = 10;
+const FLING_FRICTION = 0.94;   // per 16ms after the finger lifts; a quick flick runs past several
+const FLING_STOP = 0.0005;     // positions per ms below which the fling ends and it settles
 
 const EASE = "cubic-bezier(0.12,0.9,0.2,1)";
 const OPEN_MS = 520;   // card -> full screen
@@ -272,6 +274,9 @@ let touchStartY = 0;
 let touchLastX = 0;
 let touchLastY = 0;
 let touchMoved = false;
+let touchVel = 0;      // positions per ms, smoothed, while the finger moves
+let touchLastT = 0;
+let flingVel = 0;      // keeps moving after the finger lifts
 
 function canSwipeGallery(){
   return (
@@ -291,6 +296,9 @@ function onTouchStart(e){
   touchMoved = false;
   touchStartX = touchLastX = t.clientX;
   touchStartY = touchLastY = t.clientY;
+  touchLastT = performance.now();
+  touchVel = 0;
+  flingVel = 0;
 }
 
 function onTouchMove(e){
@@ -307,11 +315,17 @@ function onTouchMove(e){
 
   e.preventDefault();
 
-  if (Math.abs(totalDx) >= Math.abs(totalDy)) {
-    pos += (t.clientX - touchLastX) * TOUCH_SENS_X;
-  } else {
-    pos -= (t.clientY - touchLastY) * TOUCH_SENS_Y;
-  }
+  // like pushing a physical strip: drag left (or up) and the next project comes in from the right
+  const d = Math.abs(totalDx) >= Math.abs(totalDy)
+    ? -(t.clientX - touchLastX) * TOUCH_SENS_X
+    : -(t.clientY - touchLastY) * TOUCH_SENS_Y;
+  pos += d;
+  posRender = pos;   // follow the finger exactly
+
+  const now = performance.now();
+  const dt = Math.max(1, now - touchLastT);
+  touchVel = touchVel * 0.6 + (d / dt) * 0.4;
+  touchLastT = now;
 
   touchLastX = t.clientX;
   touchLastY = t.clientY;
@@ -319,6 +333,7 @@ function onTouchMove(e){
 }
 
 function onTouchEnd(){
+  if (touchActive && touchMoved && performance.now() - touchLastT < 80) flingVel = touchVel;
   touchActive = false;
 }
 
@@ -447,8 +462,21 @@ function tryPlayEntry(key, coverImmediately){
 
 /* ---------- main loop ---------- */
 
+let lastTick = performance.now();
+
 function tick(){
-  const idle = (performance.now() - lastInputAt) > IDLE_SNAP_MS;
+  const now = performance.now();
+  const dt = Math.min(50, now - lastTick);
+  lastTick = now;
+
+  if (flingVel && !isTransitioning) {
+    pos += flingVel * dt;
+    flingVel *= Math.pow(FLING_FRICTION, dt / 16);
+    lastInputAt = now;
+    if (Math.abs(flingVel) < FLING_STOP) flingVel = 0;
+  }
+
+  const idle = (now - lastInputAt) > IDLE_SNAP_MS;
 
   if (!isTransitioning) {
     if (idle) pos = lerp(pos, Math.round(pos), SNAP_LERP);
