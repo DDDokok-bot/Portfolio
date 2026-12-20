@@ -69,10 +69,9 @@ function applyFocus(el, bg){
    No hover on a phone, so as you scroll, the project nearest the middle of the screen
    shows its title and tags and the page takes its colour. Nothing changes size: the
    page scrolls natively and only an opacity and a colour change, so it keeps up with
-   the finger at any speed. Two columns by default; grid.html?cols=1 shows one. */
+   the finger at any speed. One column on phones. */
 
 const isTouch = !canHover;
-const oneCol = new URLSearchParams(location.search).get("cols") === "1";
 let live = null;
 let centers = [];
 
@@ -99,7 +98,6 @@ function updateLive(){
 
 if (isTouch) {
   document.documentElement.classList.add("is-touch");
-  if (oneCol) document.documentElement.classList.add("one-col");
   let ticking = false;
   window.addEventListener("scroll", () => {
     if (ticking) return;
@@ -112,9 +110,10 @@ if (isTouch) {
 
 function columnCount(){
   const w = window.innerWidth;
-  if (w <= 640) return isTouch && oneCol ? 1 : 2;
-  if (w <= 1500) return 3;
-  return 4;
+  if (w <= 640) return isTouch ? 1 : 2;
+  if (w <= 900) return 3;
+  if (w <= 1500) return 4;
+  return 5;
 }
 
 let lastCols = 0;
