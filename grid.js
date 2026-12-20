@@ -82,7 +82,10 @@ function measureCenters(){
   });
 }
 
+let pinned = false;   // after arriving from the gallery, keep its project lit until you scroll
+
 function updateLive(){
+  if (pinned) return;
   // the focus line sits in the middle of the screen, but over the last stretch of the page
   // it slides down to the lowest project, so the last ones also get their turn
   const vh = window.innerHeight;
@@ -306,7 +309,17 @@ function arrive(){
       window.scrollTo(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
       r = tile.el.getBoundingClientRect();
     }
-    if (isTouch) updateLive();
+    if (isTouch) {
+      // the project you were looking at in the gallery stays the lit one
+      if (live) live.el.classList.remove("is-live");
+      live = tile;
+      tile.el.classList.add("is-live");
+      setBg(tile.bg);
+      pinned = true;
+      const unpin = () => { pinned = false; };
+      window.addEventListener("touchstart", unpin, { once: true, passive: true });
+      window.addEventListener("wheel", unpin, { once: true, passive: true });
+    }
     const g = fromGallery.rect;
     tile.el.style.opacity = "0";
     galleryFlyer.animate([
