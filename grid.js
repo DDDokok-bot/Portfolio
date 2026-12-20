@@ -69,7 +69,7 @@ function applyFocus(el, bg){
    No hover on a phone, so as you scroll, the project nearest the middle of the screen
    shows its title and tags and the page takes its colour. Nothing changes size: the
    page scrolls natively and only an opacity and a colour change, so it keeps up with
-   the finger at any speed. One column on phones. */
+   the finger at any speed. Two columns on phones. */
 
 const isTouch = !canHover;
 let live = null;
@@ -110,10 +110,8 @@ if (isTouch) {
 
 function columnCount(){
   const w = window.innerWidth;
-  if (w <= 640) return isTouch ? 1 : 2;
-  if (w <= 900) return 3;
-  if (w <= 1500) return 4;
-  return 5;
+  if (w <= 640) return 2;
+  return 3;
 }
 
 let lastCols = 0;

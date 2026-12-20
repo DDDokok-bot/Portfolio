@@ -245,6 +245,10 @@ body.grid-page{
 
 .is-touch .tile__info{ opacity:0; transition:opacity .35s ease; }
 .is-touch .tile.is-live .tile__info{ opacity:1; }
+/* two narrow columns: smaller label so it fits the tile */
+.is-touch .tile__info{ padding:10px 11px; }
+.is-touch .tile__title{ font-size:14px !important; line-height:1.2; }
+.is-touch .tile__tags{ font-size:8.5px !important; }
 .is-touch .tile__title,
 .is-touch .tile__tags{ transform:none; }
 
