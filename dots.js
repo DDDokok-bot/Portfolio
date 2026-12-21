@@ -13,33 +13,11 @@
   const BASE = 1.05;      // resting radius
   const PEAK = 3.4;       // radius right under the pointer
   const REACH = 150;      // px of influence around the pointer
-  const CLEAR = 36;       // px around text over which the swell fades out
 
   // opacity at rest, and how much the pointer adds
   const dim = canvas.dataset.ink === "dim";       // light dots on black, kept well below white text
   const [REST, LIFT] = dim ? [0.13, 0.2] : light ? [0.2, 0.45] : [0.16, 0.34];
   const RGB = light || dim ? "255,255,255" : "20,20,20";
-
-  // data-avoid: dots behind this text never swell, so they don't compete with reading
-  const texts = canvas.dataset.avoid ? [...document.querySelectorAll(canvas.dataset.avoid)] : [];
-  const range = document.createRange();
-
-  function textNearPointer(){
-    return texts
-      .map(el => { range.selectNodeContents(el); return range.getBoundingClientRect(); })
-      .filter(r => r.width && r.right > px - REACH - CLEAR && r.left < px + REACH + CLEAR
-        && r.bottom > py - REACH - CLEAR && r.top < py + REACH + CLEAR);
-  }
-
-  /* 0 on the text, rising to 1 once a dot is CLEAR px away from it */
-  function awayFromText(x, y, rects){
-    let k = 1;
-    for (const r of rects) {
-      const d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
-      k = Math.min(k, Math.max(0, d - 6) / (CLEAR - 6));
-    }
-    return k;
-  }
 
   let w = 0, h = 0, dpr = 1;
   let px = -9999, py = -9999;      // pointer, eased
@@ -58,13 +36,12 @@
   function draw(){
     ctx.clearRect(0, 0, w, h);
     const ox = (w % GAP) / 2, oy = (h % GAP) / 2;
-    const rects = strength > 0.001 ? textNearPointer() : [];
     for (let y = oy; y < h; y += GAP) {
       for (let x = ox; x < w; x += GAP) {
         let k = 0;
         if (strength > 0.001) {
           const d = Math.hypot(x - px, y - py);
-          if (d < REACH) { const t = 1 - d / REACH; k = t * t * strength * awayFromText(x, y, rects); }
+          if (d < REACH) { const t = 1 - d / REACH; k = t * t * strength; }
         }
         ctx.fillStyle = `rgba(${RGB},${REST + LIFT * k})`;
         ctx.beginPath();
@@ -101,8 +78,6 @@
   // phones: react to the touch only, not every scroll frame (keeps scrolling smooth)
   window.addEventListener("touchstart", e => { const t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
   window.addEventListener("resize", resize);
-  // the text moves under a still pointer while scrolling
-  if (texts.length) window.addEventListener("scroll", () => { if (strength > 0.001) start(); }, { passive: true });
   resize();
 
   // data-clip: only show the dots over that element (e.g. below the photo on a work page)

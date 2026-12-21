@@ -315,7 +315,6 @@ body{
   }
 
   .detail__contentWrap{
-    margin-top:-8vh;
     padding-bottom:96px;
   }
 
@@ -427,10 +426,6 @@ body{
 
   .stamp{
     width:clamp(254px, 23.6vw, 342px);
-  }
-
-  .detail__hero{
-    min-height:160vh;
   }
 
   .detail__heroInner{
@@ -559,10 +554,17 @@ body.detail-page{
   color:#fff;
 }
 
+/* The hero text stays pinned while the write-up slides up over it. --hero-cover (work.js)
+   is how far it slides before both move on together: enough to hide the tags and leave
+   the title and description. */
 .detail__hero{
   position:relative;
-  min-height:180vh;
   background:#000;
+}
+.detail__hero::after{
+  content:"";
+  display:block;
+  height:var(--hero-cover, 160px);
 }
 
 .detail__bg{
@@ -644,8 +646,9 @@ body.detail-page{
 
 .detail__heroInner{
   position:sticky;
-  top:0;
+  top:var(--hero-top, 0px);
   min-height:100vh;
+  min-height:100svh;
   display:flex;
   flex-direction:column;
   justify-content:flex-end;
@@ -656,9 +659,8 @@ body.detail-page{
   z-index:5;
   width:min(920px, calc(100% - 40px));
   margin:0;
-  transform: translateY(calc(var(--detail-progress) * -36px));
   opacity:calc(1 - (var(--detail-progress) * 0.42));
-  will-change: transform, opacity;
+  will-change: opacity;
 }
 
 .detail__eyebrow{
@@ -722,7 +724,7 @@ body.detail-page{
   position:relative;
   z-index:10;
   background:#000;
-  margin-top:-10vh;
+  margin-top:calc(var(--hero-cover, 160px) * -1);
   padding-bottom:120px;
 }
 
@@ -1301,7 +1303,6 @@ body.cv-page{
   }
 
   .detail__contentWrap{
-    margin-top:-14vh;
     padding-bottom:80px;
   }
 
