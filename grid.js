@@ -2,7 +2,7 @@
 
 const feed = document.getElementById("feed");
 const items = PROJECTS
-  .map((p, idx) => ({ ...p, idx, bg: p.gridBg || p.bg }))
+  .map((p, idx) => ({ ...p, idx }))
   .filter(p => p.title && p.work && p.work !== "index.html");
 
 /* ---------- build tiles ---------- */
@@ -239,7 +239,7 @@ function flyer(src, box, pos){
 const galleryFlyer = fromGallery && !reduceMotion ? flyer(fromGallery.imgSrc, fromGallery.rect, fromGallery.pos) : null;
 if (fromGallery) {
   const p = PROJECTS[fromGallery.idx];
-  if (p) setBg(p.gridBg || p.bg);
+  if (p) setBg(p.bg);
 }
 
 /* home photo -> dot matrix */

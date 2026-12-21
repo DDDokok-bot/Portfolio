@@ -11,8 +11,6 @@
   work  – page opened when the card is clicked
   grid  – optional image for grid mode (grid.html), e.g. a portrait shot
           for a different shape in the feed; falls back to img
-  gridBg – optional page colour for grid mode. It is mixed lightly into the paper there, so
-          dark or similar bg colours end up looking alike; falls back to bg
 
   To add a project: create its work-N.html page, then add an entry here.
 */
@@ -41,7 +39,6 @@ const PROJECTS = [
     tags: "Wearable & EMG · Gesture training · Unreal Engine",
     area: "Wearable & EMG",
     bg: "#3f5560",
-    gridBg: "#3f62c9",
     img: "reference/captain-cover.webp",
     work: "work-12.html"
   },
@@ -51,7 +48,6 @@ const PROJECTS = [
     tags: "Spatial & XR · Passthrough · Hand tracking · Unity",
     area: "Spatial & XR",
     bg: "#26242a",
-    gridBg: "#9150b8",
     img: "reference/AR4.webp",
     pos: "54% 50%",
     work: "work-11.html"
@@ -62,7 +58,6 @@ const PROJECTS = [
     tags: "Spatial & XR · Spatial audio · Gaussian Splatting · Unity",
     area: "Spatial & XR",
     bg: "#d6b187",
-    gridBg: "#d8b035",
     img: "reference/map.webp",
     work: "work-8.html"
   },
@@ -108,7 +103,6 @@ const PROJECTS = [
     tags: "UI/UX · Web · HTML / CSS / JavaScript",
     area: "UI/UX",
     bg: "#b8736a",
-    gridBg: "#c2524c",
     img: "reference/forkcast-hero.webp",
     grid: "reference/Kitchen.webp",
     work: "work-5.html"
@@ -119,7 +113,6 @@ const PROJECTS = [
     tags: "Game Design · 2D × 3D interaction · Cloth simulation · Unity",
     area: "Game Design",
     bg: "#4e7193",
-    gridBg: "#4f9fe3",
     img: "reference/windowbreeze-cover.webp",
     work: "work-15.html"
   },
@@ -138,7 +131,6 @@ const PROJECTS = [
     tags: "Game Design · Level design · Unity",
     area: "Game Design",
     bg: "#eea771",
-    gridBg: "#f08038",
     img: "reference/Car.webp",
     work: "work-9.html"
   },
@@ -148,7 +140,6 @@ const PROJECTS = [
     tags: "Creative Coding · p5.js",
     area: "Creative Coding",
     bg: "#6394d4",
-    gridBg: "#2fb4c0",
     img: "reference/air.png",
     work: "work-13.html"
   }

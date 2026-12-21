@@ -11,8 +11,8 @@
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --paper:#efeee9;       /* same base and tint as the gallery (gallery.css) */
   --ink:#161616;
-  --inkSoft:rgba(22,22,22,.52);
-  --tint:38%;            /* how much of the project colour shows on hover */
+  --inkSoft:rgba(22,22,22,.62);
+  --tint:50%;            /* how much of the project colour shows on hover */
   --bg:var(--paper);
   --gap:18px;
   --side:clamp(16px, 3.2vw, 48px);
