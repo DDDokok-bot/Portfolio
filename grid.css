@@ -229,19 +229,67 @@ body.grid-page{
 
 /* focus works like the gallery: the others step back, the page takes the project's colour.
    Desktop: the tile under the mouse. Phone: the tile in the middle of the screen (grid.js). */
-/* the others go slightly misty: a little fade and a soft blur inside the card, edges stay crisp */
-.feed.has-focus .tile:not(.is-focus){ opacity:.54; box-shadow:0 6px 12px rgba(0,0,0,.08); }
-.feed.has-focus .tile:not(.is-focus) .tile__img{
+/* three takes on "this one is picked", chosen by data-pick on <html> (grid.html?pick=a|b|c) */
+
+/* a, b: the others go slightly misty: a little fade and a soft blur inside the card, edges stay crisp */
+html:not([data-pick="c"]) .feed.has-focus .tile:not(.is-focus){ opacity:.54; box-shadow:0 6px 12px rgba(0,0,0,.08); }
+html:not([data-pick="c"]) .feed.has-focus .tile:not(.is-focus) .tile__img{
   filter:blur(2.4px) saturate(.75);
   transform:scale(1.025);   /* hides the soft rim the blur leaves at the card's edge */
 }
-.feed.has-focus .tile.is-focus{
-  opacity:1;
-  filter:none;
+.feed.has-focus .tile.is-focus{ z-index:1; }
+
+/* a: larger, with a deeper shadow */
+[data-pick="a"] .feed.has-focus .tile.is-focus{
   transform:scale(1.045);
-  z-index:1;
   box-shadow:0 30px 56px rgba(0,0,0,.34), 0 10px 20px rgba(0,0,0,.18);
 }
+
+/* b: picked up, like one card lifted off a table of flat ones (grid.js drives the numbers).
+   --lift 0..1 height, --rx/--ry lean in degrees. The shadow stays on the table: the higher
+   the card, the wider and softer it gets, and it slides the opposite way to the lean. */
+.tile.is-lifted{
+  z-index:2;
+  transition:opacity 260ms ease;
+  transform-origin:50% 100%;   /* the lower edge stays put, so the card can't slip from under the mouse */
+  transform:perspective(900px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg))
+    scale(calc(1 + var(--lift, 0) * .05));
+  box-shadow:
+    0 0 calc(4px + var(--lift, 0) * 26px) rgba(0,0,0,calc(.10 + var(--lift, 0) * .14)),
+    calc(var(--ry, 0) * -2.4px) calc(14px + var(--lift, 0) * 24px + var(--rx, 0) * 2.4px)
+      calc(24px + var(--lift, 0) * 26px) calc(var(--lift, 0) * -6px) rgba(0,0,0,calc(.18 + var(--lift, 0) * .20));
+}
+/* a soft light that follows the mouse over the picked-up card */
+[data-pick="b"] .tile::after{
+  content:"";
+  position:absolute; inset:0;
+  pointer-events:none;
+  opacity:var(--lift, 0);
+  background:radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.18), transparent 55%);
+}
+
+/* c: the picked one doesn't move. Every other picture turns into a one-colour print in the
+   project's own colour and slides aside a little, so the pick is the only full-colour picture. */
+[data-pick="c"] .tile{
+  isolation:isolate;
+  transition:opacity 420ms ease, transform 520ms cubic-bezier(.2,.8,.2,1), box-shadow 420ms ease;
+}
+[data-pick="c"] .tile::after{
+  content:"";
+  position:absolute; inset:0;
+  pointer-events:none;
+  background:var(--bg);
+  mix-blend-mode:color;
+  opacity:0;
+  transition:opacity 420ms ease;
+}
+[data-pick="c"] .feed.has-focus .tile:not(.is-focus){
+  opacity:.5;
+  transform:translate(var(--mx, 0), var(--my, 0));
+  box-shadow:none;
+}
+[data-pick="c"] .feed.has-focus .tile:not(.is-focus)::after{ opacity:1; }
+
 .tile.is-focus .tile__info{ opacity:1; }
 .tile.is-focus .tile__title,
 .tile.is-focus .tile__tags{ transform:none; }
@@ -301,4 +349,5 @@ body.grid-page{
 
 @media (prefers-reduced-motion: reduce){
   body.grid-page, .tile, .tile__info, .tile__title, .tile__tags{ transition:none; }
+  [data-pick="c"] .tile, [data-pick="c"] .tile::after{ transition:none; }
 }

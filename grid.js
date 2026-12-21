@@ -34,8 +34,9 @@ const tiles = items.map(p => {
   });
 
   // hover: this tile comes forward and the page takes its colour (as in the gallery)
-  a.addEventListener("mouseenter", () => focusTile(a, p.bg));
-  a.addEventListener("mouseleave", () => focusTile(null));
+  a.addEventListener("mouseenter", () => { if (PICK !== "c") focusTile(a, p.bg); });
+  a.addEventListener("mouseleave", () => { if (PICK !== "c") focusTile(null); });
+  a.addEventListener("mousemove", e => lean(a, e));
   a.addEventListener("focus", () => focusTile(a, p.bg));
   a.addEventListener("blur", () => focusTile(null));
 
@@ -63,6 +64,118 @@ function applyFocus(el, bg){
   tiles.forEach(t => t.el.classList.toggle("is-focus", t.el === el));
   feed.classList.toggle("has-focus", !!el);
   setBg(el ? bg : START_BG);
+  if (PICK === "b") pickUp(el);
+  if (PICK === "c" && el) makeWay(el);
+}
+
+/* ---------- desktop: how the project under the mouse shows it is picked (grid.css) ---------- */
+
+const PICK = document.documentElement.dataset.pick = new URLSearchParams(location.search).get("pick") || "a";
+
+/* c: the others slide a few pixels away from the picked one, which stays where it is */
+const ASIDE = 9;
+function makeWay(el){
+  const x = el.offsetLeft, y = el.offsetTop;
+  tiles.forEach(t => {
+    const dx = Math.sign(Math.round(t.el.offsetLeft - x));
+    const dy = dx ? 0 : Math.sign(t.el.offsetTop - y);
+    t.el.style.setProperty("--mx", `${dx * ASIDE}px`);
+    t.el.style.setProperty("--my", `${dy * ASIDE}px`);
+  });
+}
+
+// the tiles move aside, so the mouse is matched to where each one normally sits, not where it is drawn
+let mouse = null, over = null;
+function findOver(){
+  if (PICK !== "c" || !canHover) return;
+  let hit = null;
+  if (mouse) hit = tiles.find(({ el }) => {
+    const col = el.offsetParent.getBoundingClientRect();
+    const x = mouse.x - col.left - el.offsetLeft, y = mouse.y - col.top - el.offsetTop;
+    return x >= 0 && y >= 0 && x <= el.offsetWidth && y <= el.offsetHeight;
+  }) || null;
+  if (hit === over) return;
+  over = hit;
+  focusTile(hit && hit.el, hit && hit.bg);
+}
+document.addEventListener("mousemove", e => {
+  mouse = feed.contains(e.target) ? { x: e.clientX, y: e.clientY } : null;
+  findOver();
+});
+document.documentElement.addEventListener("mouseleave", () => { mouse = null; findOver(); });
+window.addEventListener("scroll", findOver, { passive: true });
+
+/* b: it rises on a spring like a card off a table, leans with the mouse and drops back on leave */
+const LEAN = 10;                                 // most a card leans, in degrees
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cards = new Map();                         // tile element -> its springs while off the table
+let cardFrame = 0, cardTime = 0;
+
+const spring = () => ({ x: 0, v: 0, to: 0 });
+function stepSpring(s, stiff, damp, dt){
+  s.v += ((s.to - s.x) * stiff - s.v * damp) * dt;
+  s.x += s.v * dt;
+}
+const settled = s => Math.abs(s.to - s.x) < 0.004 && Math.abs(s.v) < 0.02;
+
+function pickUp(el){
+  cards.forEach((c, e) => { if (e !== el) c.lift.to = c.rx.to = c.ry.to = 0; });
+  if (el) {
+    let c = cards.get(el);
+    if (!c) {
+      c = { lift: spring(), rx: spring(), ry: spring() };
+      cards.set(el, c);
+      el.classList.add("is-lifted");
+    }
+    c.lift.to = 1;
+  }
+  if (calm) {
+    cards.forEach((c, e) => { c.lift.x = c.lift.to; e.style.setProperty("--lift", c.lift.x); if (!c.lift.to) putDown(e); });
+    return;
+  }
+  if (!cardFrame) { cardTime = performance.now(); cardFrame = requestAnimationFrame(moveCards); }
+}
+
+function putDown(el){
+  cards.delete(el);
+  el.classList.remove("is-lifted");
+  ["--lift", "--rx", "--ry", "--gx", "--gy"].forEach(k => el.style.removeProperty(k));
+}
+
+function lean(el, e){
+  const c = cards.get(el);
+  if (!c || !c.lift.to || calm) return;
+  // offsets inside the flat tile: the leaning box itself would feed back into the lean
+  const col = el.offsetParent.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - col.left - el.offsetLeft) / el.offsetWidth));
+  const y = Math.min(1, Math.max(0, (e.clientY - col.top - el.offsetTop) / el.offsetHeight));
+  c.ry.to = (x - 0.5) * 2 * LEAN;
+  c.rx.to = (0.5 - y) * 2 * LEAN;
+  el.style.setProperty("--gx", `${x * 100}%`);
+  el.style.setProperty("--gy", `${y * 100}%`);
+  if (!cardFrame) { cardTime = performance.now(); cardFrame = requestAnimationFrame(moveCards); }
+}
+
+function moveCards(now){
+  let left = Math.min(0.05, Math.max(0.001, (now - cardTime) / 1000));
+  cardTime = now;
+  while (left > 0) {                             // small fixed steps keep the springs steady
+    const dt = Math.min(0.008, left);
+    left -= dt;
+    cards.forEach(c => {
+      stepSpring(c.lift, 320, 24, dt);
+      stepSpring(c.rx, 180, 20, dt);
+      stepSpring(c.ry, 180, 20, dt);
+    });
+  }
+  let busy = false;
+  cards.forEach((c, el) => {
+    const still = settled(c.lift) && settled(c.rx) && settled(c.ry);
+    if (still && !c.lift.to) { putDown(el); return; }
+    ["lift", "rx", "ry"].forEach(k => el.style.setProperty(`--${k}`, (still ? c[k].to : c[k].x).toFixed(3)));
+    if (!still) busy = true;
+  });
+  cardFrame = busy ? requestAnimationFrame(moveCards) : 0;
 }
 
 /* ---------- phones: projects are highlighted in turn as you scroll ----------
