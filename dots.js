@@ -76,4 +76,16 @@
   window.addEventListener("touchstart", e => { const t = e.touches[0]; if (t) poke(t.clientX, t.clientY); }, { passive: true });
   window.addEventListener("resize", resize);
   resize();
+
+  // data-clip: only show the dots over that element (e.g. below the photo on a work page)
+  const clipTo = canvas.dataset.clip && document.querySelector(canvas.dataset.clip);
+  if (clipTo) {
+    const clip = () => {
+      const top = Math.max(0, Math.min(h, clipTo.getBoundingClientRect().top));
+      canvas.style.clipPath = `inset(${top}px 0 0 0)`;
+    };
+    window.addEventListener("scroll", clip, { passive: true });
+    window.addEventListener("resize", clip);
+    clip();
+  }
 })();
