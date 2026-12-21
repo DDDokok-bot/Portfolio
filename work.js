@@ -42,8 +42,27 @@ function requestScrollUpdate() {
   });
 }
 
+/* how far the write-up slides over the pinned hero text: up to just under the description,
+   so the tags and the scroll cue end up fully covered */
+const heroInner = detailHero.querySelector(".detail__heroInner");
+const heroLead = detailHero.querySelector(".detail__lead");
+const LEAD_GAP = 14;   // px left between the description and the write-up
+
+function measureHero() {
+  const inner = heroInner.getBoundingClientRect();
+  const lead = heroLead.getBoundingClientRect();
+  detail.style.setProperty("--hero-cover", `${Math.max(0, Math.round(inner.bottom - lead.bottom - LEAD_GAP))}px`);
+  // text taller than the screen: let it scroll to its end before it pins
+  const spare = document.documentElement.clientHeight - heroInner.offsetHeight;
+  detail.style.setProperty("--hero-top", `${Math.min(0, spare)}px`);
+}
+
+measureHero();
+new ResizeObserver(measureHero).observe(heroInner);
+document.fonts?.ready.then(measureHero);
+
 window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-window.addEventListener("resize", requestScrollUpdate);
+window.addEventListener("resize", () => { measureHero(); requestScrollUpdate(); });
 
 updateDetailScrollState();
 
