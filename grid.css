@@ -230,16 +230,17 @@ body.grid-page{
 /* focus works like the gallery: the others step back, the page takes the project's colour.
    Desktop: the tile under the mouse. Phone: the tile in the middle of the screen (grid.js). */
 /* the others go slightly misty: a little fade and a soft blur inside the card, edges stay crisp */
-.feed.has-focus .tile:not(.is-focus){ opacity:.74; }
+.feed.has-focus .tile:not(.is-focus){ opacity:.54; box-shadow:0 6px 12px rgba(0,0,0,.08); }
 .feed.has-focus .tile:not(.is-focus) .tile__img{
-  filter:blur(1.6px) saturate(.85);
-  transform:scale(1.015);   /* hides the soft rim the blur leaves at the card's edge */
+  filter:blur(2.4px) saturate(.75);
+  transform:scale(1.025);   /* hides the soft rim the blur leaves at the card's edge */
 }
 .feed.has-focus .tile.is-focus{
   opacity:1;
   filter:none;
-  transform:scale(1.02);
-  box-shadow:0 22px 40px rgba(0,0,0,.24), 0 6px 14px rgba(0,0,0,.12);
+  transform:scale(1.045);
+  z-index:1;
+  box-shadow:0 30px 56px rgba(0,0,0,.34), 0 10px 20px rgba(0,0,0,.18);
 }
 .tile.is-focus .tile__info{ opacity:1; }
 .tile.is-focus .tile__title,
