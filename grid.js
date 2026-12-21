@@ -82,6 +82,7 @@ function measureCenters(){
   });
 }
 
+const TOP_REST = 24;  // px of scrolling before the first project lights up
 let pinned = false;   // after arriving from the gallery, keep its project lit until you scroll
 
 function updateLive(){
@@ -94,10 +95,14 @@ function updateLive(){
   const lowest = centers.length ? Math.max(...centers) : 0;
   const shift = Math.max(0, lowest - (maxY + vh * 0.5));
   const t = Math.min(1, Math.max(0, 1 - remaining / (vh * 0.6)));
-  const mid = window.scrollY + vh * 0.5 + shift * t;
+  // likewise at the top: it starts on the highest project and slides down to the middle
+  const y = window.scrollY;
+  const highest = centers.length ? Math.min(...centers) : 0;
+  const lift = Math.max(0, vh * 0.5 - highest) * (1 - Math.min(1, Math.max(0, y - TOP_REST) / (vh * 0.6)));
+  const mid = y + vh * 0.5 + shift * t - lift;
   let best = null, bestD = Infinity;
-  // only once the feed is reached; above it the page stays plain
-  if (centers.length && mid > centers[0] - window.innerHeight * 0.25) {
+  // at the top of the page nothing is lit; the first project lights once you scroll
+  if (centers.length && y > TOP_REST && mid > highest - vh * 0.25) {
     centers.forEach((c, i) => { const d = Math.abs(c - mid); if (d < bestD) { bestD = d; best = tiles[i]; } });
   }
   if (best === live) return;
