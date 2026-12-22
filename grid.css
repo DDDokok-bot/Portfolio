@@ -12,6 +12,7 @@
   --paper:#efeee9;       /* same base and tint as the gallery (gallery.css) */
   --ink:#161616;
   --inkSoft:rgba(22,22,22,.62);
+  --tint:50%;            /* how much of the project colour shows on hover */
   --bg:var(--paper);
   --gap:18px;
   --side:clamp(16px, 3.2vw, 48px);
@@ -22,7 +23,7 @@
 html,body{ margin:0; }
 
 body.grid-page{
-  background:var(--page, var(--paper));
+  background:color-mix(in srgb, var(--bg) var(--tint), var(--paper));
   color:var(--ink);
   font-family:var(--font-sans);
   -webkit-font-smoothing:antialiased;
@@ -183,14 +184,14 @@ body.grid-page{
   cursor:pointer;
   color:#fff;
   text-decoration:none;
-  transition:opacity 420ms ease, box-shadow 420ms ease, background-color 420ms ease;
+  transition:opacity 260ms ease, filter 260ms ease, transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms ease;
 }
 
 .tile__img{
   display:block;
   width:100%;
   height:auto;
-  transition:clip-path 420ms cubic-bezier(.2,.8,.2,1);
+  transition:filter 260ms ease, transform 260ms ease;
 }
 
 /* the picture fades back, then the name and tags come up at bottom left */
@@ -228,34 +229,19 @@ body.grid-page{
 
 /* focus works like the gallery: the others step back, the page takes the project's colour.
    Desktop: the tile under the mouse. Phone: the tile in the middle of the screen (grid.js). */
-/* the picked project doesn't move. Every other picture turns into a one-colour print in a quiet
-   version of the project's colour and gives way a little, so the pick is the only full-colour one.
-   Every page colour is evened out to the same light, dusty tone. */
-:root{ --quiet:oklch(from var(--bg) l min(c * .3, .028) h); }
-.has-colour{ --page:oklch(from var(--bg) .85 min(c * .4, .032) h); }
-
-.tile{ isolation:isolate; }
-.tile::after{
-  content:"";
-  position:absolute; inset:0;
-  pointer-events:none;
-  background:var(--quiet);
-  mix-blend-mode:color;
-  opacity:0;
-  transition:opacity 420ms ease, clip-path 420ms cubic-bezier(.2,.8,.2,1);
+/* the others go slightly misty: a little fade and a soft blur inside the card, edges stay crisp */
+.feed.has-focus .tile:not(.is-focus){ opacity:.54; box-shadow:0 6px 12px rgba(0,0,0,.08); }
+.feed.has-focus .tile:not(.is-focus) .tile__img{
+  filter:blur(2.4px) saturate(.75);
+  transform:scale(1.025);   /* hides the soft rim the blur leaves at the card's edge */
 }
-.tile__img, .tile::after{ clip-path:inset(0 0 0 0 round 10px); }
-
-.feed.has-focus .tile.is-focus{ z-index:1; }
-.feed.has-focus .tile:not(.is-focus){ opacity:.5; box-shadow:none; background-color:transparent; }
-.feed.has-focus .tile:not(.is-focus)::after{ opacity:1; }
-
-/* trimmed inside the card, so the outer edges of the grid and the page margins never change */
-.feed.has-focus .tile:not(.is-focus) .tile__img,
-.feed.has-focus .tile:not(.is-focus)::after{
-  clip-path:inset(var(--ct, 0px) var(--cr, 0px) var(--cb, 0px) var(--cl, 0px) round 10px);
+.feed.has-focus .tile.is-focus{
+  opacity:1;
+  filter:none;
+  transform:scale(1.045);
+  z-index:1;
+  box-shadow:0 30px 56px rgba(0,0,0,.34), 0 10px 20px rgba(0,0,0,.18);
 }
-
 .tile.is-focus .tile__info{ opacity:1; }
 .tile.is-focus .tile__title,
 .tile.is-focus .tile__tags{ transform:none; }
@@ -314,5 +300,5 @@ body.grid-page{
 }
 
 @media (prefers-reduced-motion: reduce){
-  body.grid-page, .tile, .tile::after, .tile__img, .tile__info, .tile__title, .tile__tags{ transition:none; }
+  body.grid-page, .tile, .tile__info, .tile__title, .tile__tags{ transition:none; }
 }

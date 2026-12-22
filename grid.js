@@ -47,11 +47,7 @@ const tiles = items.map(p => {
 const START_BG = "var(--paper)";   // plain paper until a project is in focus
 const canHover = window.matchMedia("(hover: hover)").matches;
 
-function setBg(c){
-  const root = document.documentElement;
-  root.style.setProperty("--bg", c || START_BG);
-  root.classList.toggle("has-colour", !!c && c !== START_BG);
-}
+function setBg(c){ document.documentElement.style.setProperty("--bg", c || START_BG); }
 
 let leaveTimer = 0;
 
@@ -67,23 +63,6 @@ function applyFocus(el, bg){
   tiles.forEach(t => t.el.classList.toggle("is-focus", t.el === el));
   feed.classList.toggle("has-focus", !!el);
   setBg(el ? bg : START_BG);
-  if (el) makeWay(el);
-}
-
-/* ---------- desktop: the others give way to the project under the mouse (grid.css) ---------- */
-
-const TRIM = 12;     // px taken off the side of a neighbour that faces the picked one
-function makeWay(el){
-  const cols = [...feed.children];
-  const col = cols.indexOf(el.parentElement), row = [...el.parentElement.children].indexOf(el);
-  cols.forEach((c, i) => [...c.children].forEach((t, j) => {
-    const dx = i - col, dy = dx ? 0 : j - row;
-    const set = (k, v) => t.style.setProperty(k, `${v}px`);
-    set("--cr", dx === -1 ? TRIM : 0);
-    set("--cl", dx === 1 ? TRIM : 0);
-    set("--cb", dy === -1 ? TRIM : 0);
-    set("--ct", dy === 1 ? TRIM : 0);
-  }));
 }
 
 /* ---------- phones: projects are highlighted in turn as you scroll ----------
