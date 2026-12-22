@@ -34,8 +34,8 @@ const tiles = items.map(p => {
   });
 
   // hover: this tile comes forward and the page takes its colour (as in the gallery)
-  a.addEventListener("mouseenter", () => { if (PICK !== "1") focusTile(a, p.bg); });
-  a.addEventListener("mouseleave", () => { if (PICK !== "1") focusTile(null); });
+  a.addEventListener("mouseenter", () => focusTile(a, p.bg));
+  a.addEventListener("mouseleave", () => focusTile(null));
   a.addEventListener("focus", () => focusTile(a, p.bg));
   a.addEventListener("blur", () => focusTile(null));
 
@@ -47,11 +47,7 @@ const tiles = items.map(p => {
 const START_BG = "var(--paper)";   // plain paper until a project is in focus
 const canHover = window.matchMedia("(hover: hover)").matches;
 
-function setBg(c){
-  const root = document.documentElement;
-  root.style.setProperty("--bg", c || START_BG);
-  root.classList.toggle("has-colour", !!c && c !== START_BG);
-}
+function setBg(c){ document.documentElement.style.setProperty("--bg", c || START_BG); }
 
 let leaveTimer = 0;
 
@@ -67,50 +63,7 @@ function applyFocus(el, bg){
   tiles.forEach(t => t.el.classList.toggle("is-focus", t.el === el));
   feed.classList.toggle("has-focus", !!el);
   setBg(el ? bg : START_BG);
-  if (el) makeWay(el);
 }
-
-/* ---------- desktop: the others give way to the project under the mouse (grid.css) ---------- */
-
-const PICK = document.documentElement.dataset.pick = new URLSearchParams(location.search).get("pick") || "2";
-
-const ASIDE = 9;     // 1: px the others slide away
-const TRIM = 12;     // 2, 3: px taken off the side of a neighbour that faces the picked one
-function makeWay(el){
-  const cols = [...feed.children];
-  const col = cols.indexOf(el.parentElement), row = [...el.parentElement.children].indexOf(el);
-  cols.forEach((c, i) => [...c.children].forEach((t, j) => {
-    const dx = i - col, dy = dx ? 0 : j - row;
-    const set = (k, v) => t.style.setProperty(k, `${v}px`);
-    set("--mx", Math.sign(dx) * ASIDE);
-    set("--my", Math.sign(dy) * ASIDE);
-    set("--cr", dx === -1 ? TRIM : 0);
-    set("--cl", dx === 1 ? TRIM : 0);
-    set("--cb", dy === -1 ? TRIM : 0);
-    set("--ct", dy === 1 ? TRIM : 0);
-  }));
-}
-
-// 1: the tiles move aside, so the mouse is matched to where each one normally sits, not where it is drawn
-let mouse = null, over = null;
-function findOver(){
-  if (PICK !== "1" || !canHover) return;
-  let hit = null;
-  if (mouse) hit = tiles.find(({ el }) => {
-    const col = el.offsetParent.getBoundingClientRect();
-    const x = mouse.x - col.left - el.offsetLeft, y = mouse.y - col.top - el.offsetTop;
-    return x >= 0 && y >= 0 && x <= el.offsetWidth && y <= el.offsetHeight;
-  }) || null;
-  if (hit === over) return;
-  over = hit;
-  focusTile(hit && hit.el, hit && hit.bg);
-}
-document.addEventListener("mousemove", e => {
-  mouse = feed.contains(e.target) ? { x: e.clientX, y: e.clientY } : null;
-  findOver();
-});
-document.documentElement.addEventListener("mouseleave", () => { mouse = null; findOver(); });
-window.addEventListener("scroll", findOver, { passive: true });
 
 /* ---------- phones: projects are highlighted in turn as you scroll ----------
    No hover on a phone, so the projects light up one after another: the lit one
