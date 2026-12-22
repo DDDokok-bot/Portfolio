@@ -104,7 +104,6 @@ const PROJECTS = [
     area: "UI/UX",
     bg: "#b8736a",
     img: "reference/forkcast-hero.webp",
-    grid: "reference/Kitchen.webp",
     work: "work-5.html"
   },
   {
