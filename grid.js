@@ -65,51 +65,63 @@ function applyFocus(el, bg){
   setBg(el ? bg : START_BG);
 }
 
-/* ---------- phones: the project in the middle of the screen is highlighted ----------
-   No hover on a phone, so as you scroll, the project nearest the middle of the screen
+/* ---------- phones: projects are highlighted in turn as you scroll ----------
+   No hover on a phone, so the projects light up one after another: the lit one
    shows its title and tags and the page takes its colour. Nothing changes size: the
    page scrolls natively and only an opacity and a colour change, so it keeps up with
    the finger at any speed. Two columns on phones. */
 
 const isTouch = !canHover;
 let live = null;
-let centers = [];
-
-function measureCenters(){
-  centers = tiles.map(t => {
-    const r = t.el.getBoundingClientRect();
-    return r.top + window.scrollY + r.height / 2;
-  });
-}
+let order = [];       // tiles as they read on screen: by row, left before right
 
 const TOP_REST = 24;  // px of scrolling before the first project lights up
+const STEP_MS = 110;  // shortest time each project stays lit when a quick scroll runs past it
+const MAX_LAG = 3;    // but never trail the finger by more than this many projects
 let pinned = false;   // after arriving from the gallery, keep its project lit until you scroll
+let lastStep = 0, stepTimer = 0;
 
-function updateLive(){
-  if (pinned) return;
-  // the focus line sits in the middle of the screen, but over the last stretch of the page
-  // it slides down to the lowest project, so the last ones also get their turn
-  const vh = window.innerHeight;
-  const maxY = document.documentElement.scrollHeight - vh;
-  const remaining = Math.max(0, maxY - window.scrollY);
-  const lowest = centers.length ? Math.max(...centers) : 0;
-  const shift = Math.max(0, lowest - (maxY + vh * 0.5));
-  const t = Math.min(1, Math.max(0, 1 - remaining / (vh * 0.6)));
-  // likewise at the top: it starts on the highest project and slides down to the middle
-  const y = window.scrollY;
-  const highest = centers.length ? Math.min(...centers) : 0;
-  const lift = Math.max(0, vh * 0.5 - highest) * (1 - Math.min(1, Math.max(0, y - TOP_REST) / (vh * 0.6)));
-  const mid = y + vh * 0.5 + shift * t - lift;
-  let best = null, bestD = Infinity;
-  // at the top of the page nothing is lit; the first project lights once you scroll
-  if (centers.length && y > TOP_REST && mid > highest - vh * 0.25) {
-    centers.forEach((c, i) => { const d = Math.abs(c - mid); if (d < bestD) { bestD = d; best = tiles[i]; } });
-  }
-  if (best === live) return;
+function measureOrder(){
+  // offsets, not on-screen boxes: tiles may still be rising in when this runs
+  order = tiles
+    .map(t => ({ t, top: t.el.offsetTop, left: t.el.offsetLeft }))
+    .sort((a, b) => Math.abs(a.top - b.top) > 4 ? a.top - b.top : a.left - b.left)
+    .map(o => o.t);
+}
+
+/* The scroll is shared out equally: every project gets the same stretch, in reading order,
+   so the light moves down the page with the finger and none is easier to miss. */
+function slice(){
+  const maxY = document.documentElement.scrollHeight - window.innerHeight;
+  return Math.max(1, maxY - TOP_REST) / order.length;
+}
+
+function setLive(tile){
+  if (tile === live) return;
   if (live) live.el.classList.remove("is-live");
-  live = best;
+  live = tile;
   if (live) live.el.classList.add("is-live");
   setBg(live ? live.bg : START_BG);
+}
+
+function updateLive(){
+  if (pinned || !order.length) return;
+  clearTimeout(stepTimer);
+  const y = window.scrollY;
+  if (y <= TOP_REST) { setLive(null); return; }   // nothing is lit at the top of the page
+
+  const want = Math.min(order.length - 1, Math.floor((y - TOP_REST) / slice()));
+  const cur = live ? order.indexOf(live) : -1;
+  if (want === cur) return;
+
+  // pass through the projects in between one by one instead of jumping over them
+  const wait = lastStep + STEP_MS - performance.now();
+  if (wait > 0) { stepTimer = setTimeout(updateLive, wait); return; }
+  const dir = Math.sign(want - cur);
+  const next = Math.abs(want - cur) > MAX_LAG ? want - dir * MAX_LAG : cur + dir;
+  lastStep = performance.now();
+  setLive(order[next]);
+  if (next !== want) stepTimer = setTimeout(updateLive, STEP_MS);
 }
 
 if (isTouch) {
@@ -134,7 +146,7 @@ let lastCols = 0;
 
 function layout(force = false){
   const n = columnCount();
-  if (!force && n === lastCols) { if (isTouch) { measureCenters(); updateLive(); } return; }
+  if (!force && n === lastCols) { if (isTouch) { measureOrder(); updateLive(); } return; }
   lastCols = n;
 
   const cols = Array.from({ length: n }, () => {
@@ -152,7 +164,7 @@ function layout(force = false){
   });
 
   feed.replaceChildren(...cols);
-  if (isTouch) { measureCenters(); updateLive(); }
+  if (isTouch) { measureOrder(); updateLive(); }
 }
 
 /* read each image's real shape, then lay out once they are all known */
@@ -310,16 +322,18 @@ function arrive(){
     if (!tile || !galleryFlyer) { galleryFlyer?.remove(); riseIn(0, null); return; }
     // bring its place into view, then fly the card there
     let r = tile.el.getBoundingClientRect();
-    if (r.bottom > window.innerHeight - 20) {
+    if (isTouch) {
+      // land in the middle of its own stretch of the scroll, so it is still the lit one
+      // when you start scrolling from here
+      window.scrollTo(0, TOP_REST + (order.indexOf(tile) + 0.5) * slice());
+      r = tile.el.getBoundingClientRect();
+    } else if (r.bottom > window.innerHeight - 20) {
       window.scrollTo(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
       r = tile.el.getBoundingClientRect();
     }
     if (isTouch) {
       // the project you were looking at in the gallery stays the lit one
-      if (live) live.el.classList.remove("is-live");
-      live = tile;
-      tile.el.classList.add("is-live");
-      setBg(tile.bg);
+      setLive(tile);
       pinned = true;
       const unpin = () => { pinned = false; };
       window.addEventListener("touchstart", unpin, { once: true, passive: true });
@@ -366,4 +380,4 @@ document.querySelector('.modes__btn[href="home.html"]')?.addEventListener("click
 
 layout(true);
 window.addEventListener("resize", () => layout());
-window.addEventListener("load", () => { if (isTouch) { measureCenters(); updateLive(); } });
+window.addEventListener("load", () => { if (isTouch) { measureOrder(); updateLive(); } });

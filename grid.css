@@ -11,8 +11,8 @@
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --paper:#efeee9;       /* same base and tint as the gallery (gallery.css) */
   --ink:#161616;
-  --inkSoft:rgba(22,22,22,.52);
-  --tint:38%;            /* how much of the project colour shows on hover */
+  --inkSoft:rgba(22,22,22,.62);
+  --tint:50%;            /* how much of the project colour shows on hover */
   --bg:var(--paper);
   --gap:18px;
   --side:clamp(16px, 3.2vw, 48px);
@@ -191,6 +191,7 @@ body.grid-page{
   display:block;
   width:100%;
   height:auto;
+  transition:filter 260ms ease, transform 260ms ease;
 }
 
 /* the picture fades back, then the name and tags come up at bottom left */
@@ -228,12 +229,18 @@ body.grid-page{
 
 /* focus works like the gallery: the others step back, the page takes the project's colour.
    Desktop: the tile under the mouse. Phone: the tile in the middle of the screen (grid.js). */
-.feed.has-focus .tile{ opacity:.4; filter:blur(.8px) saturate(.6); }
+/* the others go slightly misty: a little fade and a soft blur inside the card, edges stay crisp */
+.feed.has-focus .tile:not(.is-focus){ opacity:.54; box-shadow:0 6px 12px rgba(0,0,0,.08); }
+.feed.has-focus .tile:not(.is-focus) .tile__img{
+  filter:blur(2.4px) saturate(.75);
+  transform:scale(1.025);   /* hides the soft rim the blur leaves at the card's edge */
+}
 .feed.has-focus .tile.is-focus{
   opacity:1;
   filter:none;
-  transform:scale(1.02);
-  box-shadow:0 22px 40px rgba(0,0,0,.24), 0 6px 14px rgba(0,0,0,.12);
+  transform:scale(1.045);
+  z-index:1;
+  box-shadow:0 30px 56px rgba(0,0,0,.34), 0 10px 20px rgba(0,0,0,.18);
 }
 .tile.is-focus .tile__info{ opacity:1; }
 .tile.is-focus .tile__title,
