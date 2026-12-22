@@ -103,8 +103,7 @@ const PROJECTS = [
     tags: "UI/UX · Web · HTML / CSS / JavaScript",
     area: "UI/UX",
     bg: "#b8736a",
-    img: "reference/forkcast-hero.webp",
-    grid: "reference/Kitchen.webp",
+    img: "reference/forkcast-cover.webp",
     work: "work-5.html"
   },
   {
@@ -140,7 +139,7 @@ const PROJECTS = [
     tags: "Creative Coding · p5.js",
     area: "Creative Coding",
     bg: "#6394d4",
-    img: "reference/air.png",
+    img: "reference/creative-coding-cover.webp",
     work: "work-13.html"
   }
 ];
