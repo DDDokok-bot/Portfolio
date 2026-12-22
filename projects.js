@@ -139,7 +139,7 @@ const PROJECTS = [
     tags: "Creative Coding · p5.js",
     area: "Creative Coding",
     bg: "#6394d4",
-    img: "reference/air.png",
+    img: "reference/creative-coding-cover.webp",
     work: "work-13.html"
   }
 ];
